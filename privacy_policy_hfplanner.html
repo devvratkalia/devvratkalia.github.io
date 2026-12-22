@@ -63,102 +63,137 @@
 <body>
 
 <h1>Privacy Policy</h1>
-<p class="last-updated">HF Planner : Ham Radio guide &middot; Last updated 2 August 2026</p>
+<p class="last-updated">HF Planner : Ham Radio guide &middot; Last updated 22 December 2026</p>
 
 <p>This policy explains what HF Planner : Ham Radio guide (&ldquo;the app&rdquo;, package
-<code>com.devvratkalia.hfplannerhamradioguide</code>) does with your information. It is written to
-describe what the app actually does, not what it might do.</p>
+<code>com.devvratkalia.hfplannerhamradioguide</code>) does with your information, including what the
+advertising software inside it collects.</p>
 
 <div class="card">
     <strong>The short version.</strong> The app has no accounts and no sign-in. Your plans, settings
-    and solar values are stored on your device only &mdash; we operate no server and cannot see them.
-    The app makes network requests to fetch public space-weather data, to load map tiles, and to serve
-    ads. Location, if you choose to use it, never leaves your device.
+    and GPS position stay on your device, and we run no server that receives them. The free version
+    shows ads. The advertising software, made by Unity, collects data about your device, your
+    approximate location and how you use the app, and that data is shared with Unity and its
+    advertising partners. If a Pro subscription is active when the app starts, the advertising
+    software does not start.
 </div>
 
 <h2>1. Information stored on your device</h2>
-<p>The following is written to your device's local storage and is never transmitted to us:</p>
+<p>The app saves the following in its local storage and does not send it to us:</p>
 <ul>
     <li><strong>Saved plans</strong> &mdash; the transmit and receive locations, time window and solar
-        snapshot for each plan you save.</li>
-    <li><strong>Preferences</strong> &mdash; theme, default grid square, distance units, UTC/local
-        display preference, and whether onboarding has been completed.</li>
-    <li><strong>Cached space-weather values</strong> &mdash; the last solar indices retrieved, so
-        planning works offline.</li>
+        values for each plan you save.</li>
+    <li><strong>Preferences</strong> &mdash; such as theme, default grid square, distance units, UTC or
+        local time, and whether you have finished the introduction.</li>
+    <li><strong>Solar values</strong> &mdash; the last ones retrieved, so planning works offline.</li>
+    <li><strong>App status</strong> &mdash; whether Pro is active and when it expires, which plan has
+        frequency-change reminders set, and how many times the app has been opened (used to decide when
+        to ask for a store review).</li>
 </ul>
-<p>Uninstalling the app removes all of it. You can also clear the cached solar data at any time from
-Settings.</p>
+<p>Reminders are scheduled on your device. If you export or share a plan as a PDF, it goes only where
+you choose to send it.</p>
 
 <h2>2. Location</h2>
-<p>The app requests location permission for exactly one optional action: the GPS button that fills in
-your transmit grid square. It is requested only at the moment you tap that button, never at startup.</p>
-<p>The position is converted to a Maidenhead locator <strong>on your device</strong> and is not
-transmitted to us or to any third party. It is not stored beyond the plan you choose to save, which
-itself stays on your device.</p>
-<p>Declining the permission is fully supported &mdash; grid-square and latitude/longitude entry remain
-available, so no feature becomes unreachable.</p>
+<p><strong>Precise location.</strong> The app asks for location permission for one optional action:
+the GPS button that fills in your transmit grid square. It asks only when you tap that button. Your
+position is used on your device and is not sent to us or to the advertising software by the app. If
+you save it in a plan, the plan stays on your device. The app does not use location in the background.
+If you refuse permission, you can type a grid square or coordinates instead.</p>
+<p><strong>Approximate location.</strong> In the free version, Unity's advertising software collects
+your approximate location. See section 4.</p>
+<p><strong>Maps.</strong> Maps in the app load images from OpenStreetMap. The requests show
+OpenStreetMap which area of the map is on screen. If you centre the map on a place you have chosen,
+that includes the general area around it, but not the exact point.</p>
 
-<h2>3. Network requests the app makes</h2>
+<h2>3. Services the app connects to</h2>
 <table>
-    <tr><th>Destination</th><th>Purpose</th><th>What is sent</th></tr>
+    <tr><th>Service</th><th>Purpose</th><th>What it receives</th></tr>
     <tr>
         <td>NOAA Space Weather Prediction Center<br><code>services.swpc.noaa.gov</code></td>
-        <td>Fetch current solar flux, sunspot number and geomagnetic indices</td>
-        <td>An unauthenticated request for a public data file. No identifiers, no account, no
-            location, no plan data.</td>
+        <td>Current solar and geomagnetic values</td>
+        <td>A request for public data files. The app adds no identifier, location or plan data.</td>
     </tr>
     <tr>
         <td>OpenStreetMap<br><code>tile.openstreetmap.org</code></td>
-        <td>Map tiles for the optional map location picker</td>
-        <td>The map area you are viewing, as standard tile coordinates, plus your IP address as with
-            any web request. Subject to the
-            <a href="https://operations.osmfoundation.org/policies/tiles/">OSM tile usage policy</a>.</td>
+        <td>Map images, on the plan screen and in the map picker</td>
+        <td>The map area being shown and the app's name. See the
+            <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation privacy
+            policy</a>.</td>
     </tr>
     <tr>
-        <td>Unity LevelPlay / ironSource and mediated ad networks</td>
-        <td>Serve advertisements in the free tier</td>
-        <td>Advertising identifiers and standard device/ad-request data collected by those SDKs. See
-            section 4.</td>
+        <td>Unity LevelPlay and Unity Ads</td>
+        <td>Ads in the free version</td>
+        <td>The data listed in section 4.</td>
     </tr>
     <tr>
-        <td>Apple App Store / Google Play</td>
-        <td>Subscription purchases and restore</td>
-        <td>Handled entirely by the platform. We never see or store your payment details.</td>
+        <td>Apple App Store or Google Play</td>
+        <td>Subscriptions, restoring purchases and store reviews</td>
+        <td>The information needed to process your purchase or review. See section 5.</td>
     </tr>
 </table>
-<p>The app is designed to keep working without any of these. With no network connection, planning, the
-frequency matrix, the RF chart, saved plans and the band reference all continue to function using
-cached or manually entered values.</p>
+<p>As with any internet connection, each service also receives your IP address. Once the app has solar
+values, or you enter them yourself, planning works without a connection.</p>
 
-<h2>4. Advertising</h2>
-<p>The free tier shows ads through Unity LevelPlay (formerly ironSource) mediation. These SDKs may
-collect advertising identifiers and device information to select and measure ads. That data is
-processed by those providers under their own policies:</p>
-<ul>
-    <li><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity / ironSource privacy policy</a></li>
-</ul>
-<p>On iOS you are asked for App Tracking Transparency permission before any advertising identifier is
-used. Declining is respected. On Android you can reset or delete your advertising ID in system
-settings. Purchasing a Pro subscription removes ads.</p>
+<h2>4. Advertising data</h2>
+<p>The free version shows ads using Unity LevelPlay and Unity Ads. According to Unity, this software
+collects the data below. It is shared with Unity, and Unity may share it with advertising partners.</p>
+<table>
+    <tr><th>Data</th><th>Used for</th></tr>
+    <tr>
+        <td>Device or other identifiers, such as your advertising ID</td>
+        <td>Advertising, analytics, fraud prevention, making the ads work</td>
+    </tr>
+    <tr>
+        <td>Approximate location</td>
+        <td>Advertising, analytics, fraud prevention, making the ads work</td>
+    </tr>
+    <tr>
+        <td>App activity, such as ads viewed and tapped, and when the app is used</td>
+        <td>Advertising, analytics, fraud prevention</td>
+    </tr>
+    <tr>
+        <td>Diagnostics about how the app and the ads perform</td>
+        <td>Advertising, analytics, fraud prevention, making the ads work</td>
+    </tr>
+    <tr>
+        <td>Purchase history</td>
+        <td>Advertising, analytics</td>
+    </tr>
+    <tr>
+        <td>User identifiers</td>
+        <td>Making the ads work</td>
+    </tr>
+</table>
+<p>The app does not give this software your saved plans, grid squares or GPS position.</p>
+<p>Unity handles this data under its own policy, which also explains how to opt out of some
+personalised ads and how to ask Unity for access or deletion:
+<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Game Player and App
+User Privacy Policy</a>.</p>
+<p>We do not sell your personal information for money. We do share the data above for advertising, and
+some laws, including California's, may call that a &ldquo;sale&rdquo; or &ldquo;sharing&rdquo; of
+personal information.</p>
 
 <h2>5. Subscriptions</h2>
-<p>Pro is sold as an auto-renewing subscription (monthly or yearly) through the Apple App Store or
-Google Play. Those platforms process the purchase and hold the payment information. The app only
-receives whether an active entitlement exists.</p>
+<p>Pro is an auto-renewing subscription sold through the Apple App Store or Google Play. The store
+handles the payment, and we never receive your card or bank details. The app checks with the store
+whether your subscription is active. The store also gives us sales records, such as the order, the
+plan and the country.</p>
 
 <h2>6. Artificial intelligence features</h2>
-<p>The app contains an optional AI explanation feature. When it is enabled, the text of your query is
-sent to the configured AI provider to generate a response. Before this can happen the app shows a
-disclosure naming the provider and its endpoint, and requires your explicit acceptance. If you do not
-accept, nothing is sent. This feature is disabled in the current release.</p>
+<p>The current release has no active AI features and sends nothing to an AI provider.</p>
 
-<h2>7. What we do not do</h2>
+<h2>7. Security, storage and deletion</h2>
 <ul>
-    <li>No accounts, no sign-in, no profile.</li>
-    <li>No analytics or crash-reporting SDK collecting your usage.</li>
-    <li>No selling or sharing of personal information.</li>
-    <li>No background location, and no location transmitted anywhere.</li>
-    <li>No server operated by us that holds your data.</li>
+    <li><strong>Security.</strong> The app's own requests use encrypted connections, and Unity
+        states that its software encrypts the data it collects in transit.</li>
+    <li><strong>On your device.</strong> Data stays until you delete it. You can delete saved plans one
+        by one, clear solar values in Settings, or uninstall the app to remove all of it. On iPhone and
+        iPad, a device backup you have made may still contain a copy.</li>
+    <li><strong>Advertising data.</strong> Unity decides how long it keeps this data. We cannot look it
+        up or delete it for you, so please send those requests to Unity using the policy linked in
+        section 4.</li>
+    <li><strong>Emails.</strong> If you write to us, we receive your email address and message. We use
+        them to reply, and you can ask us to delete them.</li>
 </ul>
 
 <h2>8. Children</h2>
@@ -167,18 +202,22 @@ from them.</p>
 
 <h2>9. Your choices</h2>
 <ul>
-    <li>Deny or revoke location permission &mdash; the app remains fully usable.</li>
-    <li>Decline App Tracking Transparency on iOS, or reset your advertising ID on Android.</li>
-    <li>Clear cached solar data from Settings.</li>
-    <li>Delete saved plans individually, or uninstall the app to remove everything.</li>
+    <li><strong>Android:</strong> reset or delete your advertising ID in your device's settings.</li>
+    <li><strong>iPhone and iPad:</strong> refuse the tracking request, or change your answer in
+        Settings &rsaquo; Privacy &amp; Security &rsaquo; Tracking.</li>
+    <li><strong>Location:</strong> refuse or withdraw location permission. The app still works.</li>
+    <li><strong>Pro:</strong> subscribe to remove ads.</li>
 </ul>
+<p>The first two choices limit personalised ads. You will still see ads, and the advertising software
+still collects other data listed in section 4.</p>
+<p>Depending on where you live, you may have legal rights to access, correct or delete your data, or
+to object to its use. Contact us at the address below or, for advertising data, contact Unity.</p>
 
 <h2>10. Changes</h2>
-<p>If this policy changes, the date at the top of this page is updated. Material changes will also be
-reflected in the in-app copy of this policy.</p>
+<p>If this policy changes, we will update this page and the date at the top.</p>
 
 <h2>11. Contact</h2>
-<p>Questions about this policy, or a request relating to your data, can be sent to
+<p>Questions about this policy or your data can be sent to
 <a href="mailto:wekstuff@gmail.com">wekstuff@gmail.com</a>.</p>
 
 <footer>
