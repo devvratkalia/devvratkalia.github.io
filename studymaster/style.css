@@ -251,6 +251,21 @@ a:focus-visible {
   color: var(--sb-cloth-ink-2);
 }
 
+/* A store that has no page for the app yet: outlined, not a link */
+.where-to-get .later {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 12.5rem;
+  padding: 0.7rem 1.2rem 0.75rem;
+  border-radius: 0.75rem;
+  box-shadow: inset 0 0 0 0.0625rem var(--sb-ink-3);
+}
+
+.where-to-get .later strong,
+.where-to-get .later span {
+  color: var(--sb-ink-2);
+}
+
 .fine {
   font-size: 0.875rem;
   color: var(--sb-ink-3);
