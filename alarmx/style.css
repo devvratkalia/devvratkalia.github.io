@@ -58,3 +58,11 @@ footer a { color: #ffd98a; margin-right: 1.25rem; }
   .card { background: #131924; border-color: #252f42; border-left-color: var(--sun); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* The hours surface and sink as the day passes. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .hour:not(.dawn) .clock { animation: hour linear both; animation-timeline: view(); }
+  @keyframes hour { 0% { opacity: 0; letter-spacing: .06em; } 32%, 72% { opacity: 1; letter-spacing: -.03em; } 100% { opacity: 0; } }
+  .hour:not(.dawn) .shot { animation: rouse linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+  @keyframes rouse { from { opacity: .1; transform: translateY(5rem) scale(.94); } }
+} }

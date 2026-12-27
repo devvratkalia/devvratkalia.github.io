@@ -173,3 +173,13 @@ footer p.small { font-size: 13px; }
 span.store.soon { display: inline-flex; flex-direction: column; padding: 12px 18px; border: 1px solid var(--muted); border-radius: 10px; color: var(--muted); }
 span.store.soon span { font-weight: 700; }
 span.store.soon small { font-weight: 500; }
+
+/* The flat sheet tilts up into the mountain. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .shots { view-timeline: --sheet; }
+  .shots .strip { perspective: 70rem; }
+  .shots .strip img { transform-origin: 50% 100%; animation: relief linear both; animation-timeline: --sheet; animation-range: entry 0% cover 45%; }
+  @keyframes relief { from { opacity: .25; transform: rotateX(58deg) scale(.92); } }
+  .features .grid > * { animation: climb linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  @keyframes climb { from { opacity: 0; transform: translateY(3.5rem); } }
+} }

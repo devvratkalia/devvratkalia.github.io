@@ -115,3 +115,12 @@ h3 { font-size: 18px; margin: 0 0 6px; }
 footer { text-align: center; color: var(--sub); font-size: 14px; padding: 24px 20px 40px; }
 footer p { margin: 4px 0; }
 footer .small { font-size: 12px; opacity: 0.8; }
+
+/* Screens arrive like plates set down one after another. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .features .grid > *, .devices .grid > * { animation: serve ease-out both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+  .features .grid > :nth-child(even) { animation-name: serve-right; }
+  @keyframes serve { from { opacity: 0; transform: translateX(-3rem) rotate(-2.5deg); } }
+  @keyframes serve-right { from { opacity: 0; transform: translateX(3rem) rotate(2.5deg); } }
+  .features, .devices { overflow-x: clip; }
+} }

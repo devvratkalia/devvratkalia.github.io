@@ -643,3 +643,10 @@ a:focus-visible {
     padding: 0;
   }
 }
+
+/* Leaves turn from the spine. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .leaves { perspective: 80rem; }
+  .leaves > * { transform-origin: 0 50%; animation: leaf linear both; animation-timeline: view(); animation-range: entry 5% cover 36%; }
+  @keyframes leaf { from { opacity: .2; transform: rotateY(-26deg); } }
+} }

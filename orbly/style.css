@@ -257,3 +257,10 @@ footer a { color: var(--muted); }
   .sky::before { top: 40px; width: 52px; height: 52px; box-shadow: 0 0 0 16px rgba(255, 255, 255, 0.35); }
   td:first-child { white-space: normal; }
 }
+
+/* Cards swing into view as if you turned your head. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .grid > .card { animation: look linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  @keyframes look { from { opacity: 0; transform: perspective(50rem) translateX(2.5rem) rotateY(-24deg); } }
+  .grid { overflow-x: clip; }
+} }

@@ -85,6 +85,12 @@
   footer { margin: 64px 0 40px; padding-top: 22px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px;
            display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
   footer a { color: var(--muted); }
+
+/* The beam finds each picture as it comes on stage. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .gallery img, .mode, .tier { animation: lit linear both; animation-timeline: view(); animation-range: entry 15% cover 40%; }
+  @keyframes lit { from { filter: brightness(.28); } to { filter: brightness(1); } }
+} }
 </style>
 </head>
 <body>

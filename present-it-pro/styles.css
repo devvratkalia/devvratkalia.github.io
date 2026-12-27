@@ -437,3 +437,8 @@ footer {
   .showcase-grid { grid-template-columns: 1fr; }
   .content-box { padding: 24px; }
 }
+
+@media (max-width: 640px) {
+  header .container { flex-wrap: wrap; height: auto; }
+  .nav-links { flex-wrap: wrap; gap: 0.4rem 1rem; }
+}

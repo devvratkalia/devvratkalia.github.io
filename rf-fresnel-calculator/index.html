@@ -747,7 +747,13 @@
         .footer-links a:hover {
             color: var(--accent-cyan);
         }
-    </style>
+    
+/* Panels open as the zone does: an ellipse between two ends. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .formula-box, .theory-card, .rule-card { animation: zone linear both; animation-timeline: view(); animation-range: entry 5% cover 36%; }
+  @keyframes zone { from { clip-path: ellipse(50% 6% at 50% 50%); } to { clip-path: ellipse(120% 120% at 50% 50%); } }
+} }
+</style>
 </head>
 <body>
 
