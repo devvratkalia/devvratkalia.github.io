@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make Your Mac Screen Look Like Paper | PaperScreen</title>
+<meta name="description" content="Drag the edge and watch a Mac screen turn into a page. PaperScreen softens white, black and colour across your whole display. One purchase, no subscription.">
+<link rel="canonical" href="https://devvratkalia.github.io/paperscreen/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/webp" href="../home/icon-paperscreen.webp">
+<link rel="preload" href="fonts/page-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devvratkalia.github.io/paperscreen/">
+<meta property="og:title" content="Make your Mac read like paper">
+<meta property="og:description" content="Half screen, half page. Drag the edge and see the difference.">
+<meta property="og:image" content="https://devvratkalia.github.io/paperscreen/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://devvratkalia.github.io/paperscreen/#app","name":"PaperScreen","operatingSystem":"macOS 12 or later","applicationCategory":"UtilitiesApplication","image":"https://devvratkalia.github.io/home/icon-paperscreen.webp","url":"https://devvratkalia.github.io/paperscreen/","author":{"@type":"Person","name":"Devvrat Kalia"},"offers":{"@type":"Offer","price":"0.99","priceCurrency":"USD"},"installUrl":"https://apps.apple.com/app/id6804133134"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dev Studios","item":"https://devvratkalia.github.io/"},{"@type":"ListItem","position":2,"name":"PaperScreen","item":"https://devvratkalia.github.io/paperscreen/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is this different from Night Shift?","acceptedAnswer":{"@type":"Answer","text":"Night Shift makes your screen warmer. PaperScreen also calms the white, softens the black and adds a texture, so the result looks like a page and not like an orange screen."}},{"@type":"Question","name":"Will it change the colours in my photos and designs?","acceptedAnswer":{"@type":"Answer","text":"While it’s on, yes: it lies over the whole display. When colour matters, turn it off from the menu bar and turn it back on after."}},{"@type":"Question","name":"Is it a treatment for tired eyes?","acceptedAnswer":{"@type":"Answer","text":"No. It isn’t a medical product and makes no such promise. It changes how bright, how sharp and how warm your screen looks. If your eyes hurt or your sight changes, see an optometrist."}},{"@type":"Question","name":"Is it a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. You buy it once. There are no ads and no account."}},{"@type":"Question","name":"Does anything I do leave my Mac?","acceptedAnswer":{"@type":"Answer","text":"No. It doesn’t read what’s on your screen; it only lies on top of it."}},{"@type":"Question","name":"Which Macs does it run on?","acceptedAnswer":{"@type":"Answer","text":"Any Mac with macOS 12 or later."}}]}]}</script>
+<style>@font-face{font-family: Page;font-weight: 400;font-display: swap;src: url(fonts/page-400.woff2) format("woff2")}@font-face{font-family: Page;font-weight: 400;font-style: italic;font-display: swap;src: url(fonts/page-400i.woff2) format("woff2")}:root{color-scheme: light;--edge: 50%;--tint: #f8edd8;--fog: rgb(96 72 44 / .07);--grain: .42;--clay: #a8481f}*{box-sizing: border-box}html{-webkit-text-size-adjust: 100%;background: #fff}body{margin: 0;background: #fff;color: #000;font: 400 1.0625rem/1.75 Page,Georgia,serif;overflow-x: clip}.m{width: min(68rem,100% - 2.75rem);margin-inline: auto}a{color: inherit;text-underline-offset: .25em}:focus-visible{outline: 3px solid #0a58ff;outline-offset: 4px}.sheet,.sheet::before,.sheet::after{position: fixed;inset: 0;pointer-events: none}.sheet{z-index: 5;clip-path: inset(0 0 0 var(--edge));mix-blend-mode: multiply;background: var(--tint);transition: background-color .5s}.fog{position: fixed;inset: 0;z-index: 6;pointer-events: none;clip-path: inset(0 0 0 var(--edge));background: var(--fog)}.sheet::before{content: "";background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .24 0 0 0 .9 -.28'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");opacity: var(--grain)}.edge{position: fixed;z-index: 7;top: 0;bottom: 0;left: var(--edge);width: 44px;margin-left: -22px;cursor: ew-resize;touch-action: none}.edge::before{content: "";position: absolute;inset: 0 21px;background: #000;box-shadow: 0 0 14px rgb(60 35 10 / .45)}.edge span{position: absolute;bottom: 14%;left: 50%;width: 58px;height: 58px;margin-left: -29px;border-radius: 50%;background: var(--clay);border: 3px solid #fff;box-shadow: 0 6px 22px rgb(60 30 5 / .4)}.edge span::before,.edge span::after{content: "";position: absolute;top: 50%;width: 11px;height: 11px;border: solid #fff;border-width: 0 0 3px 3px;margin-top: -6.5px}.edge span::before{left: 12px;transform: rotate(45deg)}.edge span::after{right: 12px;transform: rotate(225deg)}.edge:focus-visible{outline: none}.edge:focus-visible span{outline: 4px solid #0a58ff;outline-offset: 3px}.over{display: flex;flex-wrap: wrap;gap: .2rem 1.5rem;padding-block: 1.2rem;font-size: 1rem}.over a{text-decoration: none}.over a:hover{text-decoration: underline}.over a:first-child{margin-right: auto;font-style: italic;font-size: 1.15rem}h1,h2,h3{font-weight: 400;margin: 0;text-wrap: balance}h1{font-size: clamp(3.3rem,10.6vw,10.5rem);line-height: .98;letter-spacing: -.045em;margin-left: -.05em;padding-block: clamp(.8rem,3vh,3rem) clamp(1.4rem,4vh,2.5rem)}h2{font-size: clamp(2rem,4.6vw,3.6rem);line-height: 1.16;letter-spacing: -.025em}h3{font-size: 1.3rem;line-height: 1.4;font-style: italic}p{margin: 0 0 1.1rem;max-width: 36rem}.lead{font-size: 1.25rem;line-height: 1.65}.intro{display: grid;gap: 1.8rem 4rem;padding-bottom: clamp(3rem,8vh,6rem)}.papers{border: 0;padding: 0;margin: 0}.papers[hidden]{display: block;visibility: hidden}.papers legend{padding: 0;margin-bottom: .6rem}.papers div{display: flex;flex-wrap: wrap;gap: .55rem}.papers button{font: inherit;color: #000;background: #fff;border: 1.5px solid #000;min-height: 2.9rem;padding: 0 1rem;cursor: pointer}.papers button[aria-pressed=true]{background: #000;color: #fff}.buy{display: inline-block;background: var(--clay);color: #fff;text-decoration: none;padding: .85rem 1.6rem;margin-top: .4rem}.buy:hover{background: #8d3916}.leaf{border-top: 1.5px solid #000;padding-block: clamp(3rem,7vw,5.5rem)}.three,.six{display: grid;gap: 2rem 3rem;margin-top: 2.2rem}.three p,.six p{margin: .4rem 0 0}details{border-top: 1px solid #000}details:last-of-type{border-bottom: 1px solid #000}summary{cursor: pointer;padding: 1rem 0;font-size: 1.15rem}.colo{border-top: 1.5px solid #000;padding-block: 2.2rem 7rem;font-size: .97rem}.colo a{margin-right: 1.3rem}.colo p{max-width: none}@media (min-width: 54rem){.intro{grid-template-columns: 1fr 1fr;gap: 7rem}.three{grid-template-columns: repeat(3,1fr)}.six{grid-template-columns: 1fr 1fr}.pair{display: grid;grid-template-columns: .8fr 1.2fr;gap: 4rem}}@media (max-width: 53.99rem){.edge span{bottom: 1.1rem}}@media (prefers-reduced-motion: no-preference){.drift .sheet,.drift .fog{transition: clip-path 1.5s cubic-bezier(.3,.8,.25,1)}.drift .edge{transition: left 1.5s cubic-bezier(.3,.8,.25,1)}}</style>
+</head>
+<body>
+<div class="sheet" aria-hidden="true"></div><div class="fog" aria-hidden="true"></div>
+<div class="edge" role="slider" tabindex="0" aria-label="Edge between screen and paper" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50"><span></span></div>
+<nav class="over m" aria-label="Site"><a href="#does">PaperScreen</a><a href="#does">What it does</a><a href="#ask">Questions</a><a href="https://devvratkalia.github.io/">Dev Studios</a></nav>
+<main>
+  <div class="m">
+    <h1>Make your Mac read like paper</h1>
+    <div class="intro">
+      <div>
+        <p class="lead">Drag the round handle. To its left is a screen as it comes: pure white, pure black. To its right, the same words on a page.</p>
+        <p>PaperScreen lays that page over everything on your Mac, in every app and on every display.</p>
+        <p><a class="buy" href="https://apps.apple.com/app/id6804133134">Get PaperScreen on the Mac App Store</a></p>
+      </div>
+      <fieldset class="papers" hidden><legend>Try a different sheet</legend><div><button type="button" data-p="cream" aria-pressed="true">Cream</button><button type="button" data-p="news">Newsprint</button><button type="button" data-p="lamp">By lamplight</button><button type="button" data-p="grey">Grey</button></div></fieldset>
+    </div>
+  </div>
+  <section class="leaf"><div class="m">
+    <h2>Three things change, and you stop noticing the screen</h2>
+    <div class="three">
+      <div><h3>White stops being a light</h3><p>An empty document is usually the brightest thing on your desk. Here it settles down to the colour of a sheet under a lamp.</p></div>
+      <div><h3>Black turns into ink</h3><p>Printed letters are never perfectly black. Softening them a touch makes long text look set rather than lit.</p></div>
+      <div><h3>There is something to look at</h3><p>A faint grain breaks up the big flat areas, the way fibre does in a real page.</p></div>
+    </div>
+  </div></section>
+  <section class="leaf" id="does"><div class="m">
+    <h2>A sheet you forget is there</h2>
+    <div class="six">
+      <div><h3>Over everything</h3><p>Books, email, code, spreadsheets. There is nothing to set up in each app, and clicks pass straight through.</p></div>
+      <div><h3>On every display</h3><p>Plug in a second monitor and it gets a sheet too.</p></div>
+      <div><h3>From the menu bar</h3><p>Switch it on, change the paper or turn it off without leaving what you’re doing.</p></div>
+      <div><h3>As much as you like</h3><p>Pick a paper, then set the strength, the warmth and the grain. A little goes a long way.</p></div>
+      <div><h3>When evening comes</h3><p>Give it a start and an end time and it takes care of itself.</p></div>
+      <div><h3>And a word about breaks</h3><p>It can remind you to look into the distance for a moment, and to stand up now and then.</p></div>
+    </div>
+  </div></section>
+  <section class="leaf" id="ask"><div class="m pair"><h2>Before you buy</h2><div>
+    <details><summary>How is this different from Night Shift?</summary><p>Night Shift makes your screen warmer. PaperScreen also calms the white, softens the black and adds a texture, so the result looks like a page and not like an orange screen.</p></details>
+    <details><summary>Will it change the colours in my photos and designs?</summary><p>While it’s on, yes: it lies over the whole display. When colour matters, turn it off from the menu bar and turn it back on after.</p></details>
+    <details><summary>Is it a treatment for tired eyes?</summary><p>No. It isn’t a medical product and makes no such promise. It changes how bright, how sharp and how warm your screen looks. If your eyes hurt or your sight changes, see an optometrist.</p></details>
+    <details><summary>Is it a subscription?</summary><p>No. You buy it once. There are no ads and no account.</p></details>
+    <details><summary>Does anything I do leave my Mac?</summary><p>No. It doesn’t read what’s on your screen; it only lies on top of it.</p></details>
+    <details><summary>Which Macs does it run on?</summary><p>Any Mac with macOS 12 or later.</p></details>
+    <p style="margin-top:2rem"><a class="buy" href="https://apps.apple.com/app/id6804133134">Get it on the Mac App Store</a></p>
+  </div></div></section>
+</main>
+<footer class="colo"><div class="m">
+  <p><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:wekstuff@gmail.com">wekstuff@gmail.com</a><a href="https://devvratkalia.github.io/">Dev Studios</a></p>
+  <p>The paper on this page is an impression made for the web. © 2026 Devvrat Kalia. Mac and App Store are trademarks of Apple Inc.</p>
+</div></footer>
+<script src="edge.js" defer></script>
+</body>
+</html>

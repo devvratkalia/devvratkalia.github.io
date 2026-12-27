@@ -1,1191 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RF Fresnel Zone Calculator &amp; Link Budget Planner</title>
-    <meta name="description" content="Master RF line-of-sight link planning. Understand Fresnel zone physics, the 60% clearance rule, earth curvature bulge, and download the RF Fresnel Calculator app for iOS & Android with 3D terrain elevation profiling.">
-    <meta name="keywords" content="fresnel zone calculator, rf fresnel zone, first fresnel zone formula, 60 percent fresnel clearance, microwave link planning, line of sight calculation, earth curvature bulge, wisp link budget, telecom radio planner, ham radio line of sight, 3d elevation profile">
-    <meta name="author" content="Devvrat Kalia">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/">
-
-    <!-- Apple Smart App Banner -->
-    <meta name="apple-itunes-app" content="app-id=6768409821">
-
-    <!-- Open Graph / Social Meta -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/">
-    <meta property="og:title" content="RF Fresnel Zone Calculator & Link Budget Planner (iOS & Android)">
-    <meta property="og:description" content="Calculate Fresnel zone radius, 60% clearance line, earth curvature, and full 3D topographic profiles on Google Maps. Available on Google Play & App Store.">
-    <meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/">
-    <meta name="twitter:title" content="RF Fresnel Zone Calculator & Link Budget Planner">
-    <meta name="twitter:description" content="Understand Fresnel zones, 60% clearance rule, and plan microwave links with high-resolution DEM elevation on iOS and Android.">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <!-- JSON-LD Structured Data: SoftwareApplication + FAQPage + Breadcrumbs -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "SoftwareApplication",
-          "@id": "https://devvratkalia.github.io/rf-fresnel-calculator/#app",
-          "name": "RF Fresnel Calculator",
-          "operatingSystem": "Android, iOS",
-          "applicationCategory": "UtilitiesApplication",
-          "author": {
-            "@type": "Person",
-            "name": "Devvrat Kalia"
-          },
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          "description": "Professional RF Fresnel Zone calculator and link budget planner with Google Maps GIS, topographic elevation profiling, earth curvature compensation, and KMZ 3D export.",
-          "installUrl": [
-            "https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator",
-            "https://apps.apple.com/app/rf-fresnel-calculator/id6768409821"
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Dev Studios",
-              "item": "https://devvratkalia.github.io/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "RF Fresnel Calculator",
-              "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"
-            }
-          ]
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What is a Fresnel Zone in radio frequency propagation?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "A Fresnel zone is a series of concentric prolate ellipsoidal regions of space surrounding the direct line-of-sight path between a transmitter and a receiver. The first Fresnel zone (F1) contains the majority of the transmitted radio energy. Obstructions inside this zone cause out-of-phase reflections that result in severe destructive interference and signal fading."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Why is 60% Fresnel Zone clearance required for reliable radio links?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Radio propagation theory and empirical measurements establish that keeping at least 60% of the first Fresnel zone (0.6 F1) free of any physical obstructions results in virtually zero diffraction loss (equivalent to free-space path loss). If clearance drops below 60%, knife-edge diffraction attenuation rapidly increases, causing link degradation or total signal loss."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How does Earth curvature affect microwave line-of-sight links?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Because the Earth is spherical, the terrain between two towers bulges upward along the path. For radio links longer than 5 km (3 miles), this earth bulge significantly encroaches into the lower Fresnel zone. Standard link planning uses a 4/3 equivalent earth radius factor (K = 1.33) to calculate the apparent bulge height and determine necessary tower elevations."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What frequencies does the RF Fresnel Calculator mobile app support?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The RF Fresnel Calculator app supports all radio frequency bands, from HF, VHF, and UHF up to microwave and millimeter-wave bands including 900 MHz, 2.4 GHz, 5.8 GHz, 10 GHz, 24 GHz, and 60 GHz."
-              }
-            }
-          ]
-        }
-      ]
-    }
-    </script>
-
-    <style>
-        :root {
-            --bg-deep: #090d16;
-            --bg-surface: #101726;
-            --bg-card: rgba(16, 23, 38, 0.8);
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-accent: rgba(0, 210, 255, 0.35);
-            
-            --accent-cyan: #00d2ff;
-            --accent-cyan-glow: rgba(0, 210, 255, 0.2);
-            --accent-orange: #ff5e1a;
-            --accent-green: #10b981;
-            
-            --text-primary: #f9fafb;
-            --text-secondary: #9ca3af;
-            --text-muted: #6b7280;
-            
-            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --radius-full: 9999px;
-            --container-max: 1160px;
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-sans);
-            background-color: var(--bg-deep);
-            color: var(--text-primary);
-            line-height: 1.65;
-            background-image: 
-                radial-gradient(circle at 10% 10%, rgba(0, 210, 255, 0.09) 0%, transparent 40%),
-                radial-gradient(circle at 90% 25%, rgba(255, 94, 26, 0.07) 0%, transparent 45%),
-                radial-gradient(circle at 50% 70%, rgba(99, 102, 241, 0.06) 0%, transparent 55%);
-            background-attachment: fixed;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* --- Header & Breadcrumb Nav --- */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            background: rgba(9, 13, 22, 0.85);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .header-container {
-            max-width: var(--container-max);
-            margin: 0 auto;
-            padding: 1rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .breadcrumb a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.2s;
-        }
-
-        .breadcrumb a:hover {
-            color: var(--accent-cyan);
-        }
-
-        .breadcrumb-sep {
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .btn-header-store {
-            background: rgba(255, 255, 255, 0.08);
-            color: #fff;
-            text-decoration: none;
-            padding: 7px 16px;
-            border-radius: var(--radius-full);
-            font-size: 0.85rem;
-            font-weight: 700;
-            border: 1px solid var(--border-subtle);
-            transition: all 0.2s ease;
-        }
-
-        .btn-header-store:hover {
-            background: var(--accent-cyan);
-            color: #000;
-            border-color: var(--accent-cyan);
-        }
-
-        /* --- Hero Section --- */
-        .hero {
-            padding: clamp(3.5rem, 7vw, 6rem) 1.5rem clamp(2.5rem, 5vw, 4rem);
-            max-width: var(--container-max);
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 16px;
-            background: rgba(0, 210, 255, 0.1);
-            border: 1px solid rgba(0, 210, 255, 0.3);
-            border-radius: var(--radius-full);
-            color: var(--accent-cyan);
-            font-size: 0.82rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.3rem, 5.5vw, 4.2rem);
-            font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -1.2px;
-            max-width: 980px;
-            margin: 0 auto 1.5rem;
-        }
-
-        .hero h1 span.highlight {
-            color: var(--accent-cyan);
-            background: linear-gradient(135deg, #00d2ff, #70e1ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-lead {
-            font-size: clamp(1.1rem, 2vw, 1.28rem);
-            color: var(--text-secondary);
-            max-width: 780px;
-            margin: 0 auto 2.5rem;
-            line-height: 1.6;
-        }
-
-        /* --- Store Download Badges --- */
-        .cta-store-group {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 2.5rem;
-        }
-
-        .store-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: #000;
-            color: #fff;
-            text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-        }
-
-        .store-btn:hover {
-            transform: translateY(-2px);
-            border-color: rgba(255, 255, 255, 0.5);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
-        }
-
-        .store-btn svg {
-            width: 28px;
-            height: 28px;
-            flex-shrink: 0;
-        }
-
-        .store-btn-text {
-            display: flex;
-            flex-direction: column;
-            text-align: left;
-        }
-
-        .store-btn-text span.small {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #9ca3af;
-            line-height: 1;
-        }
-
-        .store-btn-text span.big {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #fff;
-            line-height: 1.2;
-            letter-spacing: -0.3px;
-        }
-
-        .meta-strip {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .meta-strip span {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* --- Content Container --- */
-        .content-section {
-            max-width: var(--container-max);
-            margin: 0 auto;
-            padding: 4rem 1.5rem;
-        }
-
-        .section-header {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto 3.5rem;
-        }
-
-        .section-tag {
-            font-size: 0.8rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: var(--accent-orange);
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-
-        .section-header h2 {
-            font-size: clamp(2rem, 4vw, 2.7rem);
-            font-weight: 800;
-            letter-spacing: -0.8px;
-            margin-bottom: 1rem;
-            color: #fff;
-        }
-
-        .section-header p {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-        }
-
-        /* --- Fresnel Zone Theory & Basics Cards --- */
-        .theory-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.75rem;
-            margin-bottom: 3.5rem;
-        }
-
-        .theory-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 2rem;
-            backdrop-filter: blur(12px);
-            position: relative;
-            transition: border-color 0.2s ease;
-        }
-
-        .theory-card:hover {
-            border-color: var(--border-accent);
-        }
-
-        .theory-num {
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--accent-cyan);
-            margin-bottom: 0.75rem;
-            display: block;
-        }
-
-        .theory-card h3 {
-            font-size: 1.45rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            letter-spacing: -0.4px;
-            color: #fff;
-        }
-
-        .theory-card p {
-            color: #d1d5db;
-            font-size: 0.98rem;
-            line-height: 1.7;
-            margin-bottom: 1rem;
-        }
-
-        /* --- Formula Showcase Box --- */
-        .formula-container {
-            background: linear-gradient(145deg, rgba(16, 23, 38, 0.95), rgba(20, 30, 50, 0.95));
-            border: 1px solid var(--border-accent);
-            border-radius: var(--radius-lg);
-            padding: clamp(2rem, 4vw, 3rem);
-            margin-bottom: 4rem;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .formula-header {
-            margin-bottom: 2rem;
-        }
-
-        .formula-header h3 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-            color: #fff;
-        }
-
-        .formula-boxes {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .formula-box {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: var(--radius-md);
-            padding: 1.5rem;
-        }
-
-        .formula-box-label {
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--accent-cyan);
-            margin-bottom: 0.75rem;
-        }
-
-        .math-display {
-            font-family: var(--font-mono);
-            font-size: clamp(1.05rem, 2vw, 1.3rem);
-            font-weight: 700;
-            color: #fff;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            text-align: center;
-            border-left: 3px solid var(--accent-cyan);
-        }
-
-        .formula-vars {
-            list-style: none;
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .formula-vars code {
-            font-family: var(--font-mono);
-            color: var(--accent-cyan);
-            font-weight: 700;
-        }
-
-        /* --- Clearance Rules Deep Dive --- */
-        .clearance-breakdown {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
-
-        @media (min-width: 860px) {
-            .clearance-breakdown {
-                grid-template-columns: 1.1fr 0.9fr;
-                align-items: center;
-            }
-        }
-
-        .clearance-info h3 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            margin-bottom: 1rem;
-            color: #fff;
-        }
-
-        .clearance-info p {
-            color: #d1d5db;
-            font-size: 1.02rem;
-            line-height: 1.7;
-            margin-bottom: 1.25rem;
-        }
-
-        .rule-card {
-            background: rgba(255, 94, 26, 0.08);
-            border: 1px solid rgba(255, 94, 26, 0.3);
-            border-radius: var(--radius-md);
-            padding: 1.25rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .rule-card h4 {
-            color: #ff854d;
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-        }
-
-        .rule-card p {
-            font-size: 0.92rem;
-            margin-bottom: 0;
-            color: #e5e7eb;
-        }
-
-        .svg-diagram-card {
-            background: rgba(10, 15, 26, 0.95);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 1.5rem;
-            text-align: center;
-        }
-
-        .svg-diagram-card svg {
-            width: 100%;
-            height: auto;
-            max-height: 280px;
-        }
-
-        .diagram-caption {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 0.75rem;
-        }
-
-        /* --- App Features Showcase --- */
-        .app-features-section {
-            background: rgba(16, 23, 38, 0.6);
-            border-top: 1px solid var(--border-subtle);
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 5rem 1.5rem;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            max-width: var(--container-max);
-            margin: 0 auto;
-        }
-
-        .feature-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 1.75rem;
-            transition: transform 0.2s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(0, 210, 255, 0.3);
-        }
-
-        .feature-icon-box {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            display: inline-block;
-        }
-
-        .feature-card h4 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: #fff;
-        }
-
-        .feature-card p {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        /* --- FAQ Accordion (<details name="rf-faq">) --- */
-        .faq-container {
-            max-width: 860px;
-            margin: 0 auto 5rem;
-        }
-
-        details.faq-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            margin-bottom: 1rem;
-            overflow: hidden;
-            transition: all 0.2s ease;
-        }
-
-        details.faq-item[open] {
-            border-color: var(--border-accent);
-            background: rgba(16, 23, 38, 0.95);
-        }
-
-        summary.faq-question {
-            padding: 1.25rem 1.5rem;
-            font-weight: 700;
-            font-size: 1.05rem;
-            cursor: pointer;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            user-select: none;
-            color: #fff;
-        }
-
-        summary.faq-question::-webkit-details-marker {
-            display: none;
-        }
-
-        summary.faq-question::after {
-            content: '+';
-            font-size: 1.4rem;
-            color: var(--accent-cyan);
-            font-family: var(--font-mono);
-            transition: transform 0.2s;
-        }
-
-        details[open] summary.faq-question::after {
-            content: '−';
-            transform: rotate(180deg);
-        }
-
-        .faq-answer {
-            padding: 0 1.5rem 1.25rem;
-            color: #d1d5db;
-            font-size: 0.96rem;
-            line-height: 1.65;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding-top: 1rem;
-        }
-
-        /* --- Bottom Conversion Banner --- */
-        .bottom-banner {
-            background: linear-gradient(145deg, #0f172a, #1e293b);
-            border: 1px solid rgba(0, 210, 255, 0.4);
-            border-radius: var(--radius-lg);
-            padding: clamp(2.5rem, 5vw, 4rem) 1.5rem;
-            text-align: center;
-            max-width: var(--container-max);
-            margin: 0 auto 5rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 210, 255, 0.1);
-        }
-
-        .bottom-banner h2 {
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            font-weight: 800;
-            margin-bottom: 1rem;
-            color: #fff;
-        }
-
-        .bottom-banner p {
-            font-size: 1.15rem;
-            color: var(--text-secondary);
-            max-width: 650px;
-            margin: 0 auto 2rem;
-        }
-
-        /* --- Footer --- */
-        footer {
-            margin-top: auto;
-            background: #060910;
-            border-top: 1px solid var(--border-subtle);
-            padding: 3rem 1.5rem 2rem;
-            color: var(--text-secondary);
-            font-size: 0.88rem;
-        }
-
-        .footer-inner {
-            max-width: var(--container-max);
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 1.5rem;
-            list-style: none;
-        }
-
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover {
-            color: var(--accent-cyan);
-        }
-    
-/* Panels open as the zone does: an ellipse between two ends. */
-@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
-  .formula-box, .theory-card, .rule-card { animation: zone linear both; animation-timeline: view(); animation-range: entry 5% cover 36%; }
-  @keyframes zone { from { clip-path: ellipse(50% 6% at 50% 50%); } to { clip-path: ellipse(120% 120% at 50% 50%); } }
-} }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresnel Zone Calculator: Radius and 60% Clearance</title>
+<meta name="description" content="Work out the first Fresnel zone radius at any point on a radio link, and the 60% to keep clear. Metric or imperial, with a size table and plain answers.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../home/icon-rf.webp">
+<link rel="preload" href="fonts/franklin-800.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/">
+<meta property="og:title" content="Fresnel Zone Calculator">
+<meta property="og:description" content="How wide is your radio link, and how much of it must stay clear?">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<noscript><style>#controls .slide,#controls .set{display:none}.ground{padding-top:2rem}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Fresnel zone calculator","url":"https://devvratkalia.github.io/rf-fresnel-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"MobileApplication","@id":"https://devvratkalia.github.io/rf-fresnel-calculator/#app","name":"RF Fresnel Calculator","operatingSystem":"Android, iOS","applicationCategory":"UtilitiesApplication","image":"https://devvratkalia.github.io/home/icon-rf.webp","author":{"@type":"Person","name":"Devvrat Kalia"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":["https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator","https://apps.apple.com/app/rf-fresnel-calculator/id6768409821"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dev Studios","item":"https://devvratkalia.github.io/"},{"@type":"ListItem","position":2,"name":"Fresnel zone calculator","item":"https://devvratkalia.github.io/rf-fresnel-calculator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I work out the first Fresnel zone by hand?","acceptedAnswer":{"@type":"Answer","text":"The textbook formula, with distances in kilometres and frequency in gigahertz, gives the radius in metres: r = 17.32 × √(d1 × d2 ÷ (f × D)). D is the whole link, d1 and d2 are the distances from your spot to each end.|Halfway along a 10 km link at 5.8 GHz that is 17.32 × √(5 × 5 ÷ (5.8 × 10)), or 11.4 metres. For miles and feet, use 72.05 in place of 17.32."}},{"@type":"Question","name":"How much of the zone has to be clear?","acceptedAnswer":{"@type":"Answer","text":"At least 60% of the radius, at every point along the link. It’s the rule of thumb most installers work to, because beyond that point an obstacle costs the signal almost nothing. For long or important links, planners leave more."}},{"@type":"Question","name":"I can see the other antenna. Isn’t that enough?","acceptedAnswer":{"@type":"Answer","text":"Not always. Your eye uses a thin line; the radio uses a wide one. A roof or a treetop just below your line of sight can still sit well inside the zone."}},{"@type":"Question","name":"Does this matter for Wi-Fi?","acceptedAnswer":{"@type":"Answer","text":"Indoors, no. For an outdoor Wi-Fi bridge between two buildings, yes: at 2.4 GHz over 1 km the zone is already 5.6 metres in radius halfway along."}},{"@type":"Question","name":"Do trees count?","acceptedAnswer":{"@type":"Answer","text":"Yes, and they grow. A link that works in winter can fade when the leaves come back, so leave room above the treetops, not just up to them."}},{"@type":"Question","name":"Is the app free?","acceptedAnswer":{"@type":"Answer","text":"It’s free to install. You get three link analyses to start with, then one short ad per analysis. Pro and Max are optional monthly or yearly plans that remove the ads and add the larger tools."}},{"@type":"Question","name":"What does the app run on?","acceptedAnswer":{"@type":"Answer","text":"Android phones, foldables and tablets, and iPhone or iPad with iOS 17 or later. It speaks 17 languages."}}]}]}</script>
+<style>@font-face{font-family: Franklin;font-weight: 400;font-display: swap;src: url(fonts/franklin-400.woff2) format("woff2")}@font-face{font-family: Franklin;font-weight: 600;font-display: swap;src: url(fonts/franklin-600.woff2) format("woff2")}@font-face{font-family: Franklin;font-weight: 800;font-display: swap;src: url(fonts/franklin-800.woff2) format("woff2")}:root{--night: #0b2138;--ground: #0c2539;--ink: #10283d;--mist: #eef4f8;--line: #c8d7e2;--clear: #6fe3b8;--dusk: #ff9b5e;--link: #0a5a9c}*{box-sizing: border-box}[hidden]{display: none !important}html{-webkit-text-size-adjust: 100%;scroll-behavior: smooth}body{margin: 0;font: 400 1.0625rem/1.6 Franklin,"Helvetica Neue",Arial,sans-serif;color: var(--ink);background: var(--mist)}.wrap{width: min(72rem,100% - 2.5rem);margin-inline: auto}a{color: var(--link);text-underline-offset: .2em}:focus-visible{outline: 3px solid var(--dusk);outline-offset: 3px;border-radius: 4px}h1,h2,h3{font-weight: 800;letter-spacing: -.025em;line-height: 1.06;text-wrap: balance;margin: 0}h2{font-size: clamp(1.9rem,4.2vw,3rem)}h3{font-size: 1.2rem;letter-spacing: -.01em;line-height: 1.25}p{margin: 0 0 1rem;max-width: 40rem}.sky{color: #e9f2fa;background: linear-gradient(#0a1d33 0,#12395a 42%,#2f6b8c 68%,#f2a873 88%,#ffcf9e 100%);position: relative}.bar{display: flex;flex-wrap: wrap;gap: .4rem 1.6rem;align-items: center;padding-block: 1.1rem;font-weight: 600}.bar a{color: inherit;text-decoration: none}.bar a:hover{text-decoration: underline}.bar a:first-child{opacity: .75}.bar a:nth-child(2){margin-right: auto}.open{padding-block: clamp(1rem,3vw,2rem) 0;position: relative;z-index: 1;display: grid;gap: 1.2rem 4rem}h1{font-size: clamp(2.6rem,7.2vw,5.2rem);letter-spacing: -.045em;line-height: .95}.scene{display: block;width: 100%;height: auto;margin: clamp(-5.5rem,-6vw,-.5rem) 0 -2px;touch-action: pan-y}.scene{-webkit-user-select: none;user-select: none}.hit{cursor: grab}.scene text{font-weight: 800}.pulse{opacity: 0}.ground{background: var(--ground);color: #e9f2fa;padding-block: .5rem clamp(3rem,6vw,5rem)}.ground .wrap{display: grid;gap: 1.2rem 4rem;position: relative;z-index: 1}.say{font-size: clamp(1.3rem,2.1vw,1.65rem);line-height: 1.8;font-weight: 600;letter-spacing: -.01em;margin: 0;max-width: 34rem;border: 0;padding: 0}.say input{font: inherit;color: var(--clear);background: none;border: 0;border-bottom: 3px solid currentColor;border-radius: 0;width: 4.1ch;text-align: center;padding: 0;appearance: textfield;-moz-appearance: textfield}.say input::-webkit-inner-spin-button{display: none}.say span{white-space: nowrap}.slide{display: block;font-size: 1rem}input[type=range]{width: 100%;height: 2.5rem;margin: 0;accent-color: var(--clear);background: none}.set{display: flex;flex-wrap: wrap;gap: .5rem;border: 0;padding: 0;margin: 0;min-width: 0}.set legend{padding: 0;margin-bottom: .5rem;opacity: .8;font-size: 1rem}.set button{font: 600 1rem/1 Franklin,sans-serif;color: inherit;background: none;border: 1.5px solid rgb(233 242 250 / .4);border-radius: 6px;min-height: 2.75rem;padding: 0 .85rem;cursor: pointer}.set button:hover{border-color: #fff}.set button[aria-pressed=true]{background: var(--clear);border-color: var(--clear);color: #06261b}.read{display: grid;grid-template-columns: 1fr 1fr;gap: 1.2rem 1.6rem;align-content: start;margin: 0}.read div{display: grid;gap: .1rem}.read dt{order: 2;max-width: 22rem}.read dd{margin: 0;font-weight: 800;font-size: clamp(2.5rem,5vw,3.7rem);line-height: 1.05;letter-spacing: -.02em;white-space: nowrap;font-variant-numeric: tabular-nums}.read .keep dd{color: var(--clear)}.next{border-top: 1px solid rgb(233 242 250 / .25);padding-top: 1.6rem;margin-top: 1rem}.next p{font-size: 1.2rem;max-width: 36rem}.get{display: inline-flex;align-items: center;min-height: 3rem;padding: .5rem 1.3rem;border-radius: 6px;font-weight: 600;text-decoration: none;background: var(--dusk);color: #2b1100}.get + .get{margin-left: .6rem}.get:hover{background: #ffb482}.part{padding-block: clamp(3.5rem,8vw,6.5rem)}.part>.wrap>h2 + *{margin-top: 1.6rem}.lead{font-size: 1.2rem}.duo{display: grid;gap: 1.5rem 4rem}.trio{display: grid;gap: 2.2rem;margin-top: 2.5rem}.trio svg{display: block;width: 100%;height: auto;border-radius: 6px;margin-bottom: 1rem}.trio p{margin-top: .5rem}.sizes{background: #fff;border-block: 1px solid var(--line)}.roll{overflow-x: auto;margin-top: 1.6rem}table{border-collapse: collapse;width: 100%;min-width: 34rem;font-variant-numeric: tabular-nums}caption{text-align: left;padding-bottom: .8rem}th,td{text-align: right;padding: .75rem .6rem;border-bottom: 1px solid var(--line)}th:first-child{text-align: left}tbody th{font-weight: 600;white-space: nowrap}td small{display: block;color: #4d6579;font-size: .88rem}.app{background: var(--night);color: #e9f2fa}.does{list-style: none;margin: 2.5rem 0;padding: 0;display: grid;gap: 0 4rem}.does li{padding: 1.3rem 0;border-top: 1px solid rgb(233 242 250 / .22)}.does strong{display: block;font-weight: 800;font-size: 1.45rem;line-height: 1.2;letter-spacing: -.02em;margin-bottom: .35rem}.does span{color: #b9cddd}.ask details{border-top: 1px solid var(--line)}.ask details:last-of-type{border-bottom: 1px solid var(--line)}.ask summary{cursor: pointer;font-weight: 600;font-size: 1.15rem;padding: 1.1rem 2rem 1.1rem 0;list-style: none;position: relative}.ask summary::-webkit-details-marker{display: none}.ask summary::after{content: "";position: absolute;right: .3rem;top: 50%;width: .6rem;height: .6rem;border: solid currentColor;border-width: 0 2px 2px 0;transform: translateY(-70%) rotate(45deg)}.ask details[open] summary::after{transform: translateY(-20%) rotate(225deg)}.ask details p{padding-bottom: .3rem}.end{background: var(--night);color: #b9cddd;padding-block: 2.5rem;font-size: .97rem}.end a{color: #e9f2fa;margin-right: 1.4rem}.end p{margin: 0 0 .7rem;max-width: none}@media (min-width: 58rem){.open{grid-template-columns: 1.15fr .85fr}h1{grid-column: 1 / -1}.ground .wrap{grid-template-columns: 1.3fr .7fr}.bands{grid-column: 1 / -1}.next{grid-column: 1 / -1;display: flex;align-items: center;justify-content: space-between;gap: 2rem}.next p{margin: 0}.duo{grid-template-columns: 1fr 1fr}.trio{grid-template-columns: repeat(3,1fr)}.does{grid-template-columns: 1fr 1fr}}@media (max-width: 40rem){.scene{width: 124%;margin-left: -12%;margin-top: 0}.bar{gap: .3rem 1.1rem;font-size: .97rem}.next div{display: flex;flex-wrap: wrap;gap: .6rem}.get + .get{margin-left: 0}.sky{overflow-x: clip}}@media (prefers-reduced-motion: no-preference){.pulse{animation: along 4.5s linear infinite}.pulse:nth-of-type(2){animation-delay: -1.5s}.pulse:nth-of-type(3){animation-delay: -3s}@keyframes along{0%{opacity: 0;transform: translate(0,0)}12%,88%{opacity: 1}100%{opacity: 0;transform: translate(var(--dx),var(--dy))}}.lamp{animation: lamp 2.4s ease-in-out infinite}@keyframes lamp{50%{opacity: .25}}}@media (prefers-color-scheme: dark){:root{--mist: #0f1c28;--ink: #dfeaf3;--line: #2a4053;--link: #8cc8f5}.sizes{background: #132332}td small{color: #9db3c5}}</style>
 </head>
 <body>
+<header class="sky" id="hero">
+  <nav class="bar wrap" aria-label="Site"><a href="https://devvratkalia.github.io/">Dev Studios</a><a href="#app">RF Fresnel Calculator</a><a href="#sizes">Size table</a><a href="#questions">Questions</a></nav>
+  <form class="open wrap" id="tool" onsubmit="return false">
+    <h1>Fresnel zone calculator</h1>
+    <p class="say">My link is <span><label><input id="dist" inputmode="decimal" value="10" aria-label="Link distance"> <b data-len>km</b></label></span> long, on <span><label><input id="freq" inputmode="decimal" value="5.8" aria-label="Frequency in gigahertz"> GHz</label></span>. The spot I’m checking is <span><label><input id="spot" inputmode="decimal" value="5" aria-label="Distance of the spot from one end"> <b data-len>km</b></label></span> from one end.</p>
+    <dl class="read" aria-live="polite">
+      <div class="keep"><dt>to keep clear around the straight line, at that spot</dt><dd id="r6">6.8 m</dd></div>
+      <div><dt>radius of the whole first zone there</dt><dd id="r1">11.4 m</dd></div>
+    </dl>
+  </form>
+  <svg class="scene" viewBox="0 0 1200 520" role="img" aria-label="Two radio towers on hills with the first Fresnel zone drawn between them">
+    <path d="M0 520L0 327.1L20 322.9L40 302.4L60 299.5L80 274.1L100 256.4L120 246.4L140 247.4L160 273.3L180 285.2L200 294.8L220 319.6L240 329.6L260 332.2L280 327.4L300 320.0L320 320.7L340 299.7L360 295.3L380 286.6L400 270.8L420 269.6L440 267.4L460 286.3L480 289.4L500 310.7L520 329.3L540 346.9L560 343.9L580 343.3L600 329.4L620 316.9L640 311.2L660 288.8L680 290.7L700 278.1L720 279.5L740 283.1L760 313.5L780 321.9L800 321.7L820 349.7L840 344.8L860 352.8L880 343.2L900 333.9L920 316.0L940 300.0L960 279.4L980 275.5L1000 260.9L1020 271.2L1040 270.0L1060 282.6L1080 306.0L1100 308.8L1120 315.5L1140 309.6L1160 308.4L1180 300.0L1200 281.9L1200 520Z" fill="#4f7f97"/>
+    <path d="M0 520L0 371.5L20 363.5L40 360.2L60 366.4L80 358.3L100 345.8L120 349.6L140 344.9L160 337.9L180 340.8L200 347.4L220 352.2L240 360.5L260 379.9L280 386.9L300 393.8L320 397.1L340 395.4L360 401.1L380 389.8L400 377.0L420 378.6L440 367.2L460 360.6L480 351.6L500 345.6L520 345.8L540 345.2L560 337.5L580 332.6L600 325.6L620 322.2L640 311.0L660 322.6L680 325.9L700 348.7L720 363.1L740 368.5L760 378.4L780 393.9L800 394.0L820 385.2L840 383.9L860 373.7L880 369.3L900 366.0L920 357.0L940 355.3L960 349.7L980 350.5L1000 351.4L1020 367.8L1040 368.9L1060 373.4L1080 368.1L1100 376.1L1120 385.4L1140 385.4L1160 389.9L1180 377.7L1200 381.1L1200 520Z" fill="#234f6d"/>
+    <path id="z1" class="hit" d="M190.0 232.0L203.7 216.9L217.3 210.6L231.0 205.7L244.7 201.7L258.3 198.1L272.0 195.0L285.7 192.2L299.3 189.6L313.0 187.2L326.7 184.9L340.3 182.9L354.0 180.9L367.7 179.1L381.3 177.4L395.0 175.9L408.7 174.4L422.3 173.0L436.0 171.7L449.7 170.4L463.3 169.3L477.0 168.2L490.7 167.2L504.3 166.3L518.0 165.4L531.7 164.6L545.3 163.9L559.0 163.3L572.7 162.7L586.3 162.1L600.0 161.7L613.7 161.3L627.3 160.9L641.0 160.7L654.7 160.5L668.3 160.3L682.0 160.2L695.7 160.2L709.3 160.3L723.0 160.4L736.7 160.6L750.3 160.9L764.0 161.3L777.7 161.7L791.3 162.2L805.0 162.9L818.7 163.6L832.3 164.4L846.0 165.3L859.7 166.4L873.3 167.6L887.0 169.0L900.7 170.5L914.3 172.2L928.0 174.2L941.7 176.5L955.3 179.1L969.0 182.3L982.7 186.3L996.3 191.8L1010.0 206.0L1010.0 206.0L996.3 221.1L982.7 227.4L969.0 232.3L955.3 236.3L941.7 239.9L928.0 243.0L914.3 245.8L900.7 248.4L887.0 250.8L873.3 253.1L859.7 255.1L846.0 257.1L832.3 258.9L818.7 260.6L805.0 262.1L791.3 263.6L777.7 265.0L764.0 266.3L750.3 267.6L736.7 268.7L723.0 269.8L709.3 270.8L695.7 271.7L682.0 272.6L668.3 273.4L654.7 274.1L641.0 274.7L627.3 275.3L613.7 275.9L600.0 276.3L586.3 276.7L572.7 277.1L559.0 277.3L545.3 277.5L531.7 277.7L518.0 277.8L504.3 277.8L490.7 277.7L477.0 277.6L463.3 277.4L449.7 277.1L436.0 276.7L422.3 276.3L408.7 275.8L395.0 275.1L381.3 274.4L367.7 273.6L354.0 272.7L340.3 271.6L326.7 270.4L313.0 269.0L299.3 267.5L285.7 265.8L272.0 263.8L258.3 261.5L244.7 258.9L231.0 255.7L217.3 251.7L203.7 246.2L190.0 232.0Z" fill="#6fe3b8" fill-opacity=".2" stroke="#6fe3b8" stroke-opacity=".75" stroke-width="2"/>
+    <path id="z6" class="hit" d="M190.0 232.0L203.7 222.8L217.3 218.8L231.0 215.7L244.7 213.1L258.3 210.8L272.0 208.8L285.7 206.9L299.3 205.1L313.0 203.5L326.7 202.0L340.3 200.6L354.0 199.3L367.7 198.0L381.3 196.8L395.0 195.7L408.7 194.6L422.3 193.6L436.0 192.7L449.7 191.8L463.3 190.9L477.0 190.1L490.7 189.3L504.3 188.6L518.0 187.9L531.7 187.3L545.3 186.6L559.0 186.1L572.7 185.5L586.3 185.1L600.0 184.6L613.7 184.2L627.3 183.8L641.0 183.5L654.7 183.2L668.3 182.9L682.0 182.7L695.7 182.5L709.3 182.4L723.0 182.3L736.7 182.2L750.3 182.2L764.0 182.3L777.7 182.4L791.3 182.5L805.0 182.7L818.7 183.0L832.3 183.3L846.0 183.7L859.7 184.1L873.3 184.7L887.0 185.3L900.7 186.1L914.3 186.9L928.0 188.0L941.7 189.2L955.3 190.6L969.0 192.3L982.7 194.5L996.3 197.6L1010.0 206.0L1010.0 206.0L996.3 215.2L982.7 219.2L969.0 222.3L955.3 224.9L941.7 227.2L928.0 229.2L914.3 231.1L900.7 232.9L887.0 234.5L873.3 236.0L859.7 237.4L846.0 238.7L832.3 240.0L818.7 241.2L805.0 242.3L791.3 243.4L777.7 244.4L764.0 245.3L750.3 246.2L736.7 247.1L723.0 247.9L709.3 248.7L695.7 249.4L682.0 250.1L668.3 250.7L654.7 251.4L641.0 251.9L627.3 252.5L613.7 252.9L600.0 253.4L586.3 253.8L572.7 254.2L559.0 254.5L545.3 254.8L531.7 255.1L518.0 255.3L504.3 255.5L490.7 255.6L477.0 255.7L463.3 255.8L449.7 255.8L436.0 255.7L422.3 255.6L408.7 255.5L395.0 255.3L381.3 255.0L367.7 254.7L354.0 254.3L340.3 253.9L326.7 253.3L313.0 252.7L299.3 251.9L285.7 251.1L272.0 250.0L258.3 248.8L244.7 247.4L231.0 245.7L217.3 243.5L203.7 240.4L190.0 232.0Z" fill="#6fe3b8" fill-opacity=".3"/>
+    <path d="M190 232 1010 206" stroke="#eafff7" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" fill="none"/>
+    <g style="--dx: 820px; --dy: -26px" fill="#fff"><circle class="pulse" cx="190" cy="232" r="4.5"/><circle class="pulse" cx="190" cy="232" r="4.5"/><circle class="pulse" cx="190" cy="232" r="4.5"/></g>
+    <path d="M0 520L0 449.3L20 451.8L40 445.7L60 446.1L80 439.0L100 430.7L120 428.8L140 425.3L160 419.3L180 422.4L200 421.6L220 421.5L240 433.1L260 446.7L280 451.8L300 460.3L320 468.9L340 469.1L360 469.9L380 474.5L400 476.2L420 481.8L440 482.4L460 483.8L480 483.4L500 489.9L520 494.2L540 491.0L560 491.7L580 494.6L600 488.6L620 491.1L640 487.0L660 485.4L680 480.9L700 481.5L720 478.0L740 476.9L760 476.9L780 475.1L800 466.6L820 464.7L840 456.4L860 451.4L880 441.2L900 443.4L920 439.3L940 427.9L960 420.1L980 405.2L1000 404.7L1020 404.0L1040 406.2L1060 414.6L1080 420.5L1100 433.3L1120 433.6L1140 432.7L1160 442.2L1180 446.6L1200 454.9L1200 520Z" fill="#0c2539"/>
+    <g fill="none" stroke="#e9f2fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M168 424 186 196h8l18 228M172 372l33-44-26-44 20-40-15-34M207 372l-32-44 25-44-20-40 14-34M168 424l39-52M212 424l-40-52"/>
+      <path d="M987 408 1006 170h8l19 238M991 354l34-46-27-46 21-42-15-36M1029 354l-34-46 27-46-21-42 14-36M987 408l42-54M1033 408l-42-54"/>
+    </g>
+    <circle cx="194" cy="232" r="13" fill="#e9f2fa"/><circle cx="1006" cy="206" r="13" fill="#e9f2fa"/>
+    <circle class="lamp" cx="190" cy="190" r="5" fill="#ff5a3c"/><circle class="lamp" cx="1010" cy="164" r="5" fill="#ff5a3c"/>
+    <g id="mark"><line x1="600" y1="219" x2="600" y2="260" stroke="#fff" stroke-width="3"/><circle class="hit" cx="600" cy="219" r="9" fill="#fff"/><circle cx="600" cy="260" r="4" fill="#fff"/><text x="614" y="250" fill="#fff" font-size="30">11.4 m</text></g>
+  </svg>
+</header>
+<main>
+  <section class="ground" id="controls" aria-label="Calculator controls">
+    <div class="wrap">
+      <label class="slide">Move along the link<input id="slide" type="range" min="10" max="990" value="500"></label>
+      <fieldset class="set"><legend>Units</legend><button type="button" data-u="km" aria-pressed="true">Kilometres, metres</button><button type="button" data-u="mi" aria-pressed="false">Miles, feet</button></fieldset>
+      <fieldset class="set bands"><legend>Common bands</legend><button type="button" data-f="0.433">433 MHz</button><button type="button" data-f="0.9">900 MHz</button><button type="button" data-f="2.4">2.4 GHz</button><button type="button" data-f="5.8" aria-pressed="true">5.8 GHz</button><button type="button" data-f="11">11 GHz</button><button type="button" data-f="24">24 GHz</button><button type="button" data-f="60">60 GHz</button></fieldset>
+      <div class="next">
+        <p>Is yours clear? That depends on the ground in between. The app looks at the real hills between your two sites and tells you.</p>
+        <div><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-page">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Header Navigation -->
-    <header>
-        <div class="header-container">
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="../" id="nav-home">Dev Studios</a>
-                <span class="breadcrumb-sep">/</span>
-                <span style="color: var(--text-primary); font-weight: 700;">RF Fresnel Calculator</span>
-            </nav>
-            <div class="header-actions">
-                <a href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator" target="_blank" rel="noopener" class="btn-header-store" id="btn-header-play">
-                    Google Play
-                </a>
-                <a href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821" target="_blank" rel="noopener" class="btn-header-store" id="btn-header-apple">
-                    App Store
-                </a>
-            </div>
-        </div>
-    </header>
+  <section class="part">
+    <div class="wrap duo">
+      <h2>What is the first Fresnel zone?</h2>
+      <div>
+        <p class="lead">A radio link is not a thin line. It’s a long, wide shape in the air, and the first Fresnel zone is the space around the straight line between two antennas where most of the signal’s strength travels. Picture a very long cigar: thin at each antenna, widest in the middle.</p>
+        <p>Put a hill, a roof or a tree inside it and the link gets weaker, even when you can see one antenna from the other. That is why a link can look perfect through binoculars and still drop out.</p>
+        <p>Two things make the zone wider: a longer link and a lower frequency. Over 10 km, a 900 MHz link needs a radius of about 29 metres in the middle. At 60 GHz, the same path needs 3.5.</p>
+      </div>
+    </div>
+    <div class="wrap trio">
+      <div>
+        <svg viewBox="0 0 360 200" aria-hidden="true"><path fill="#cfe4ee" d="M0 0h360v200H0z"/><path d="M34 84Q180 34 326 84 180 134 34 84Z" fill="#17a77c" fill-opacity=".3"/><path d="M0 200V150q60-14 120-4t130 2 110-8v60Z" fill="#234f6d"/><path d="M34 150V80M326 148V80" stroke="#10283d" stroke-width="5"/><path d="M88 150V96" stroke="#6d4a2c" stroke-width="7"/><circle cx="88" cy="86" r="25" fill="#e0703a"/><circle cx="72" cy="100" r="17" fill="#e0703a"/><circle cx="106" cy="101" r="17" fill="#e0703a"/></svg>
+        <h3>The tree by the mast</h3>
+        <p>The zone is thinner near the ends, but so is your margin. A tree close to one antenna can do more harm than a hill halfway.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 360 200" aria-hidden="true"><path fill="#cfe4ee" d="M0 0h360v200H0z"/><path d="M34 74Q180 8 326 74 180 140 34 74Z" fill="#17a77c" fill-opacity=".3"/><path d="M0 200v-42h360v42Z" fill="#234f6d"/><path d="M34 160V70M326 160V70" stroke="#10283d" stroke-width="5"/><path d="M150 158V92h64v66Z" fill="#e0703a"/><path d="M162 104h12v12h-12zm28 0h12v12h-12zm-28 24h12v12h-12zm28 0h12v12h-12z" fill="#ffe0c9"/><path d="M34 74H326" stroke="#10283d" stroke-width="2" stroke-dasharray="4 6"/></svg>
+        <h3>The roof you can see over</h3>
+        <p>Line of sight is the dashed line. The roof stays below it and still sits inside the zone. You see the other end; the signal feels the roof.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 360 200" aria-hidden="true"><path fill="#cfe4ee" d="M0 0h360v200H0z"/><path d="M24 92Q180 52 336 92 180 132 24 92Z" fill="#17a77c" fill-opacity=".3"/><path d="M0 200v-30Q180 74 360 170v30Z" fill="#e0703a"/><path d="M0 200v-16Q180 100 360 184v16Z" fill="#234f6d"/><path d="M24 164V88M336 164V88" stroke="#10283d" stroke-width="5"/></svg>
+        <h3>The planet itself</h3>
+        <p>On long links the Earth’s own curve rises into the path. Over 20 km it lifts the middle by about 6 metres, before you add a single hill.</p>
+      </div>
+    </div>
+  </section>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="hero" id="hero">
-            <div class="hero-badge">
-                RF Engineering &bull; Link Budget &bull; Line-of-Sight
-            </div>
-            <h1>
-                Master Radio Line of Sight with <span class="highlight">RF Fresnel Calculator</span>
-            </h1>
-            <p class="hero-lead">
-                Plan reliable microwave, WISP, WiFi, and ham radio links. Understand 1st Fresnel zone clearance, earth curvature bulge, and visualize 3D topographic terrain directly on mobile devices.
-            </p>
+  <section class="part sizes" id="sizes">
+    <div class="wrap">
+      <h2>Fresnel zone sizes at a glance</h2>
+      <p>Radius of the first zone at its widest point, halfway along. The smaller figure is the 60% to keep clear.</p>
+      <div class="roll" tabindex="0" role="region" aria-label="Fresnel zone size table"><table><caption>First Fresnel zone radius at mid-path, in metres</caption><thead><tr><th scope=col>Band</th><th scope=col>1 km</th><th scope=col>2 km</th><th scope=col>5 km</th><th scope=col>10 km</th><th scope=col>20 km</th><th scope=col>40 km</th></tr></thead><tbody><tr><th scope=row>433 MHz</th><td>13.2<small>7.9</small></td><td>18.6<small>11.2</small></td><td>29.4<small>17.7</small></td><td>41.6<small>25.0</small></td><td>58.9<small>35.3</small></td><td>83.2<small>49.9</small></td></tr><tr><th scope=row>900 MHz</th><td>9.1<small>5.5</small></td><td>12.9<small>7.7</small></td><td>20.4<small>12.2</small></td><td>28.9<small>17.3</small></td><td>40.8<small>24.5</small></td><td>57.7<small>34.6</small></td></tr><tr><th scope=row>2.4 GHz</th><td>5.6<small>3.4</small></td><td>7.9<small>4.7</small></td><td>12.5<small>7.5</small></td><td>17.7<small>10.6</small></td><td>25.0<small>15.0</small></td><td>35.4<small>21.2</small></td></tr><tr><th scope=row>5.8 GHz</th><td>3.6<small>2.2</small></td><td>5.1<small>3.1</small></td><td>8.0<small>4.8</small></td><td>11.4<small>6.8</small></td><td>16.1<small>9.6</small></td><td>22.7<small>13.6</small></td></tr><tr><th scope=row>11 GHz</th><td>2.6<small>1.6</small></td><td>3.7<small>2.2</small></td><td>5.8<small>3.5</small></td><td>8.3<small>5.0</small></td><td>11.7<small>7.0</small></td><td>16.5<small>9.9</small></td></tr><tr><th scope=row>24 GHz</th><td>1.8<small>1.1</small></td><td>2.5<small>1.5</small></td><td>4.0<small>2.4</small></td><td>5.6<small>3.4</small></td><td>7.9<small>4.7</small></td><td>11.2<small>6.7</small></td></tr><tr><th scope=row>60 GHz</th><td>1.1<small>0.7</small></td><td>1.6<small>0.9</small></td><td>2.5<small>1.5</small></td><td>3.5<small>2.1</small></td><td>5.0<small>3.0</small></td><td>7.1<small>4.2</small></td></tr></tbody></table></div>
+    </div>
+  </section>
 
-            <!-- Official Store Badges -->
-            <div class="cta-store-group">
-                <!-- Google Play -->
-                <a href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator" target="_blank" rel="noopener" class="store-btn" id="btn-hero-playstore">
-                    <svg viewBox="0 0 512 512" fill="currentColor">
-                        <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z" fill="#00d2ff"/>
-                    </svg>
-                    <div class="store-btn-text">
-                        <span class="small">GET IT ON</span>
-                        <span class="big">Google Play</span>
-                    </div>
-                </a>
+  <section class="part app" id="app">
+    <div class="wrap">
+      <h2>When you need the answer, not the radius</h2>
+      <p class="lead" style="margin-top:1.2rem">RF Fresnel Calculator is for people who have to make the link work: wireless internet installers, microwave engineers, radio amateurs, anyone pointing a dish at a far hill.</p>
+      <ul class="does">
+        <li><strong>Clear or blocked, on real ground</strong><span>Pick two places on a map and get a verdict for the terrain between them.</span></li>
+        <li><strong>How much higher to go</strong><span>When something is in the way, it tells you what to raise, and by how many metres.</span></li>
+        <li><strong>The link lying across the hills</strong><span>Turn the map to 3D and see your own path drawn over the ground it crosses. In the Max plan.</span></li>
+        <li><strong>Where a transmitter reaches</strong><span>See the area one site will cover before anything is bolted to a roof.</span></li>
+        <li><strong>A steady hand on the dish</strong><span>Hold the phone to the antenna and it guides you on to the other end. In the Pro plan.</span></li>
+        <li><strong>Work where there is no signal</strong><span>Save what you need before you leave, then plan on the hilltop. In the Max plan.</span></li>
+      </ul>
+      <p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-page">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">Download on the App Store</a></p>
+      <p>Rated 4.3 from 26 ratings on Google Play, as of December 2026.</p>
+    </div>
+  </section>
 
-                <!-- Apple App Store -->
-                <a href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821" target="_blank" rel="noopener" class="store-btn" id="btn-hero-appstore">
-                    <svg viewBox="0 0 170 170" fill="currentColor">
-                        <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-6.3-9.5-11.25-20.2-14.85-32.09-3.6-11.9-5.4-23.23-5.4-34.01 0-14.78 3.73-27.23 11.2-37.34 7.47-10.12 17.07-15.34 28.8-15.66 4.36 0 9.28 1.15 14.75 3.44 5.47 2.29 9.38 3.49 11.73 3.59 2.13 0 6.27-1.25 12.43-3.76 6.16-2.5 11.45-3.6 15.86-3.3 11.53.64 20.89 4.88 28.09 12.72-9.98 6.07-14.86 14.44-14.65 25.1.22 8.4 3.46 15.35 9.72 20.85 6.26 5.51 13.62 8.7 22.09 9.58-2.35 7.15-5.24 14.54-8.67 22.18zM119.22 31.84c0-7.05 2.56-13.78 7.68-20.2 5.12-6.41 11.66-10.66 19.63-12.74-.22 1.94-.48 3.72-.79 5.34-.85 4.9-2.73 9.7-5.63 14.39-2.9 4.7-6.55 8.27-10.95 10.72-4.4 2.44-8.5 3.82-12.3 4.14-.11-.53-.16-1.08-.16-1.65h.52z"/>
-                    </svg>
-                    <div class="store-btn-text">
-                        <span class="small">DOWNLOAD ON</span>
-                        <span class="big">App Store</span>
-                    </div>
-                </a>
-            </div>
-
-            <div class="meta-strip">
-                <span>✓ Android 8.0+ &amp; iOS 14.0+</span>
-                <span>✓ Google Maps GIS Integration</span>
-                <span>✓ Open-Meteo &amp; Mapzen DEM</span>
-                <span>✓ KMZ 3D Export</span>
-            </div>
-        </section>
-
-        <!-- The Fundamentals of RF Fresnel Zones -->
-        <section class="content-section" id="basics">
-            <div class="section-header">
-                <span class="section-tag">Radio Science &bull; Fundamentals</span>
-                <h2>Understanding Fresnel Zones &amp; Line of Sight</h2>
-                <p>
-                    Why an optical line of sight is not enough. The physics of electromagnetic wavefront propagation, boundary ellipsoids, and obstacle clearance.
-                </p>
-            </div>
-
-            <div class="theory-grid">
-                <!-- Concept 1 -->
-                <div class="theory-card">
-                    <span class="theory-num">SECTION 01</span>
-                    <h3>What is a Fresnel Zone?</h3>
-                    <p>
-                        In radio frequency propagation, radio waves do not travel as an infinitely thin laser beam between two antennas. Instead, electromagnetic energy spreads outwards into a series of concentric, prolate ellipsoidal regions surrounding the visual Line of Sight (LOS).
-                    </p>
-                    <p>
-                        These ellipsoidal zones are named after French physicist <strong>Augustin-Jean Fresnel</strong>. The <strong>First Fresnel Zone (F1)</strong> is the innermost ellipse and contains the primary portion of the transmitted radio energy.
-                    </p>
-                </div>
-
-                <!-- Concept 2 -->
-                <div class="theory-card">
-                    <span class="theory-num">SECTION 02</span>
-                    <h3>Phase Cancellation &amp; Interference</h3>
-                    <p>
-                        When a radio signal reflects off an obstacle (such as a hilltop, tree canopy, or roof), the reflected wave travels a longer path than the direct wave.
-                    </p>
-                    <p>
-                        The boundary of the 1st Fresnel zone corresponds to a path difference of <strong>&frac12; wavelength (&lambda;/2)</strong>, which causes a <strong>180&deg; phase shift</strong>. If obstacles penetrate this zone, the reflected waves arrive out-of-phase, causing destructive cancellation and severe signal attenuation.
-                    </p>
-                </div>
-
-                <!-- Concept 3 -->
-                <div class="theory-card">
-                    <span class="theory-num">SECTION 03</span>
-                    <h3>The 60% Clearance Rule</h3>
-                    <p>
-                        Telecom engineering standard practice requires keeping at least <strong>60% of the First Fresnel Zone radius (0.6 F1)</strong> completely free of any physical obstructions.
-                    </p>
-                    <p>
-                        At 60% clearance, the link achieves propagation conditions virtually identical to free-space path loss (0 dB diffraction penalty). If clearance drops below 60%, knife-edge diffraction loss increases rapidly from 6 dB to over 20 dB, causing packet drop or complete link failure.
-                    </p>
-                </div>
-            </div>
-
-            <!-- SVG Visual Diagram of Fresnel Ellipse & 60% Clearance Line -->
-            <div class="svg-diagram-card">
-                <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="gradLOS" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#ff5e1a"/>
-                            <stop offset="100%" stop-color="#00d2ff"/>
-                        </linearGradient>
-                        <radialGradient id="fresnelGlow" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="rgba(0, 210, 255, 0.25)"/>
-                            <stop offset="70%" stop-color="rgba(0, 210, 255, 0.08)"/>
-                            <stop offset="100%" stop-color="rgba(0, 210, 255, 0)"/>
-                        </radialGradient>
-                    </defs>
-
-                    <!-- Background Grid -->
-                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
-                    </pattern>
-                    <rect width="100%" height="100%" fill="url(#grid)" />
-
-                    <!-- Earth Curvature Arc -->
-                    <path d="M 50 280 Q 450 250 850 280" fill="none" stroke="rgba(255, 94, 26, 0.4)" stroke-width="2" stroke-dasharray="5,5"/>
-                    <text x="450" y="272" fill="#ff854d" font-size="12" text-anchor="middle" font-family="'JetBrains Mono', monospace">Earth Curvature Bulge (K = 4/3)</text>
-
-                    <!-- Obstacle / Hill -->
-                    <path d="M 400 280 Q 450 200 500 280 Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-                    <text x="450" y="225" fill="#f3f4f6" font-size="12" text-anchor="middle" font-weight="bold">Terrain Obstacle</text>
-
-                    <!-- Outer 1st Fresnel Ellipse -->
-                    <ellipse cx="450" cy="140" rx="380" ry="100" fill="url(#fresnelGlow)" stroke="#00d2ff" stroke-width="2"/>
-                    <text x="750" y="80" fill="#00d2ff" font-size="12" font-family="'JetBrains Mono', monospace">100% 1st Fresnel Zone (F1)</text>
-
-                    <!-- 60% Inner Clearance Threshold -->
-                    <ellipse cx="450" cy="140" rx="380" ry="60" fill="none" stroke="#eab308" stroke-width="1.8" stroke-dasharray="6,4"/>
-                    <text x="750" y="105" fill="#eab308" font-size="12" font-family="'JetBrains Mono', monospace">60% F1 Clearance Limit</text>
-
-                    <!-- Direct Line of Sight (LOS) Axis -->
-                    <line x1="80" y1="140" x2="820" y2="140" stroke="url(#gradLOS)" stroke-width="3"/>
-                    <text x="450" y="132" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">Direct Line of Sight (LOS)</text>
-
-                    <!-- Antenna Tower Left (Tx) -->
-                    <line x1="80" y1="280" x2="80" y2="140" stroke="#00d2ff" stroke-width="4"/>
-                    <circle cx="80" cy="140" r="6" fill="#00d2ff"/>
-                    <text x="80" y="305" fill="#9ca3af" font-size="12" text-anchor="middle">Tx Tower</text>
-
-                    <!-- Antenna Tower Right (Rx) -->
-                    <line x1="820" y1="280" x2="820" y2="140" stroke="#00d2ff" stroke-width="4"/>
-                    <circle cx="820" cy="140" r="6" fill="#00d2ff"/>
-                    <text x="820" y="305" fill="#9ca3af" font-size="12" text-anchor="middle">Rx Tower</text>
-                </svg>
-                <div class="diagram-caption">
-                    Figure 1: Cross-sectional model of the First Fresnel Zone ($F_1$) showing the direct Line-of-Sight (LOS) axis, the mandatory 60% clearance boundary, and the impact of earth curvature bulge.
-                </div>
-            </div>
-        </section>
-
-        <!-- Mathematical Formulas & Earth Bulge -->
-        <section class="content-section" style="padding-top: 0;">
-            <div class="formula-container">
-                <div class="formula-header">
-                    <span class="section-tag">Engineering Calculations</span>
-                    <h3>The Mathematical Formulas</h3>
-                    <p style="color: #9ca3af;">
-                        Exact formulation used across industry microwave planning tools and implemented inside the RF Fresnel Calculator mobile app:
-                    </p>
-                </div>
-
-                <div class="formula-boxes">
-                    <!-- Metric Formula -->
-                    <div class="formula-box">
-                        <div class="formula-box-label">Metric Units Formula</div>
-                        <div class="math-display">
-                            F₁ = 17.32 × √[ (d₁ · d₂) / (f · D) ]
-                        </div>
-                        <ul class="formula-vars">
-                            <li><code>F₁</code>: 1st Fresnel zone radius in <strong>meters (m)</strong></li>
-                            <li><code>d₁</code>: Distance from transmitter to obstacle (km)</li>
-                            <li><code>d₂</code>: Distance from obstacle to receiver (km)</li>
-                            <li><code>D</code>: Total link distance (km) &bull; <code>D = d₁ + d₂</code></li>
-                            <li><code>f</code>: Operating frequency in <strong>Gigahertz (GHz)</strong></li>
-                        </ul>
-                    </div>
-
-                    <!-- Imperial Formula -->
-                    <div class="formula-box">
-                        <div class="formula-box-label">Imperial Units Formula</div>
-                        <div class="math-display">
-                            F₁ = 72.05 × √[ (d₁ · d₂) / (f · D) ]
-                        </div>
-                        <ul class="formula-vars">
-                            <li><code>F₁</code>: 1st Fresnel zone radius in <strong>feet (ft)</strong></li>
-                            <li><code>d₁, d₂</code>: Distances in <strong>miles (mi)</strong></li>
-                            <li><code>D</code>: Total link distance in <strong>miles (mi)</strong></li>
-                            <li><code>f</code>: Frequency in <strong>Gigahertz (GHz)</strong></li>
-                            <li><code>60% Limit</code>: Benchmark radius is <code>0.60 × F₁</code></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Midpoint Formula & Earth Bulge -->
-                <div style="background: rgba(0, 0, 0, 0.3); border-radius: var(--radius-md); padding: 1.5rem; border: 1px solid rgba(255,255,255,0.08);">
-                    <h4 style="color: #fff; margin-bottom: 0.75rem; font-size: 1.15rem;">
-                        Maximum Midpoint Radius &amp; Earth Bulge ($K = 4/3$)
-                    </h4>
-                    <p style="color: #d1d5db; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1rem;">
-                        The Fresnel zone reaches its maximum thickness exactly at the center of the link ($d_1 = d_2 = D/2$). At the midpoint, the metric equation simplifies to:
-                        <code style="color: var(--accent-cyan); font-family: var(--font-mono); font-weight: 700; background: rgba(0,210,255,0.1); padding: 2px 6px; border-radius: 4px;">F₁max = 8.657 × √(D / f)</code>
-                    </p>
-                    <p style="color: #d1d5db; font-size: 0.95rem; line-height: 1.7;">
-                        For long distance links, the spherical surface of the Earth curves upward into the line of sight path. The apparent earth bulge height ($h$) at any point along the link is given by:
-                        <code style="color: #ff854d; font-family: var(--font-mono); font-weight: 700; background: rgba(255,94,26,0.1); padding: 2px 6px; border-radius: 4px;">h = (d₁ · d₂) / (12.74 · K)</code> (where $K = 1.33$ for standard atmospheric refraction).
-                    </p>
-                </div>
-            </div>
-
-            <!-- Clearance Breakdown -->
-            <div class="clearance-breakdown">
-                <div class="clearance-info">
-                    <span class="section-tag">Field Guidelines</span>
-                    <h3>Practical Guidelines for RF Link Installers</h3>
-                    <p>
-                        When establishing a microwave or wireless internet service provider (WISP) link in the field, multiple real-world factors eat into your clearance margin:
-                    </p>
-
-                    <div class="rule-card">
-                        <h4>1. Account for Tree Growth and Seasonal Foliage</h4>
-                        <p>A link installed in winter with bare trees can completely fail in spring when leaves sprout. Pine trees and dense foliage absorb 5 GHz and 60 GHz signals heavily. Always add 3 to 5 meters of safety buffer above tree lines.</p>
-                    </div>
-
-                    <div class="rule-card" style="background: rgba(0, 210, 255, 0.08); border-color: rgba(0, 210, 255, 0.3);">
-                        <h4 style="color: var(--accent-cyan);">2. Compensate for Sub-Refraction (K &lt; 4/3)</h4>
-                        <p>Under humid morning conditions, thermal inversions or temperature ducting can bend RF rays upward away from the Earth, effectively increasing the earth bulge. High-reliability links plan for K = 2/3 (0.67) minimum clearance.</p>
-                    </div>
-                </div>
-
-                <div class="clearance-info">
-                    <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.75rem;">
-                        <h4 style="color: #fff; margin-bottom: 1rem; font-size: 1.2rem;">Quick Frequency vs. Zone Size Rule</h4>
-                        <p style="color: #9ca3af; font-size: 0.92rem; margin-bottom: 1rem;">
-                            Higher frequencies have shorter wavelengths, resulting in <strong>narrower</strong> Fresnel zones:
-                        </p>
-                        <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; color: #e5e7eb; font-family: var(--font-mono);">
-                            <thead>
-                                <tr style="border-bottom: 1px solid var(--border-subtle); text-align: left; color: var(--accent-cyan);">
-                                    <th style="padding: 8px 4px;">Frequency</th>
-                                    <th style="padding: 8px 4px;">10 km Midpoint F₁</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 8px 4px;">900 MHz (0.9 GHz)</td>
-                                    <td style="padding: 8px 4px;">28.8 meters</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 8px 4px;">2.4 GHz (WiFi)</td>
-                                    <td style="padding: 8px 4px;">17.7 meters</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 8px 4px;">5.8 GHz (WISP)</td>
-                                    <td style="padding: 8px 4px;">11.4 meters</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 8px 4px;">24 GHz (Microwave)</td>
-                                    <td style="padding: 8px 4px;">5.6 meters</td>
-                                </tr>
-                                <tr>
-                                    <td style="padding: 8px 4px;">60 GHz (V-Band)</td>
-                                    <td style="padding: 8px 4px;">3.5 meters</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- App Features Showcase Section -->
-        <section class="app-features-section" id="app-features">
-            <div class="section-header">
-                <span class="section-tag">Mobile Tool Capabilities</span>
-                <h2>How the RF Fresnel Calculator App Solves This</h2>
-                <p>
-                    Rather than manually running formulas, the RF Fresnel Calculator app automates your entire site survey workflow directly from your iPhone, iPad, or Android device.
-                </p>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-card">
-                    <span class="feature-icon-box">🗺️</span>
-                    <h4>Google Maps GIS Integration</h4>
-                    <p>Pin transmitter and receiver tower coordinates directly on interactive Google Maps, search place names, or fly to your live GPS field coordinates.</p>
-                </div>
-
-                <div class="feature-card">
-                    <span class="feature-icon-box">⛰️</span>
-                    <h4>High-Resolution Elevation DEM</h4>
-                    <p>Fetches real topographic terrain profiles along the path using Open-Meteo, Open-Elevation, and Mapzen global digital elevation models.</p>
-                </div>
-
-                <div class="feature-card">
-                    <span class="feature-icon-box">📐</span>
-                    <h4>Dynamic Tower Height Sliders</h4>
-                    <p>Adjust transmitter and receiver tower heights in real-time. Immediately observe how raising antenna height clears hilltops and vegetation.</p>
-                </div>
-
-                <div class="feature-card">
-                    <span class="feature-icon-box">🛰️</span>
-                    <h4>3D Terrain &amp; Google Earth KMZ</h4>
-                    <p>Visualize the link in 3D terrain space. Export full KML / KMZ files to open directly in Google Earth for desktop client presentations.</p>
-                </div>
-
-                <div class="feature-card">
-                    <span class="feature-icon-box">📊</span>
-                    <h4>60% Clearance Line Marker</h4>
-                    <p>Clear visual indicators of the 60% F1 threshold directly overlaid across the terrain profile, ensuring zero guesswork during planning.</p>
-                </div>
-
-                <div class="feature-card">
-                    <span class="feature-icon-box">📄</span>
-                    <h4>Shareable PDF Reports</h4>
-                    <p>Export high-resolution survey snapshots and calculation summaries directly to clients, field technicians, and project managers.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ Section -->
-        <section class="content-section" id="faq">
-            <div class="section-header">
-                <span class="section-tag">Frequently Asked Questions</span>
-                <h2>Common RF Fresnel Questions</h2>
-                <p>Technical guidance for radio planners, ham operators, and network engineers.</p>
-            </div>
-
-            <div class="faq-container">
-                <details class="faq-item" name="rf-faq" open>
-                    <summary class="faq-question">What is a Fresnel Zone in radio frequency propagation?</summary>
-                    <div class="faq-answer">
-                        A Fresnel zone is a series of concentric prolate ellipsoidal regions surrounding the direct line-of-sight path between two antennas. The first Fresnel zone (F1) contains the majority of transmitted radio wave energy. Obstacles that penetrate this zone cause out-of-phase reflections that constructively or destructively interfere with the direct radio wave.
-                    </div>
-                </details>
-
-                <details class="faq-item" name="rf-faq">
-                    <summary class="faq-question">Why is 60% clearance considered the universal standard?</summary>
-                    <div class="faq-answer">
-                        Empirical measurements and electromagnetic theory demonstrate that as long as at least 60% of the First Fresnel Zone radius (0.60 F1) remains unobstructed, the propagation path loss is equal to free space loss (0 dB penalty). When clearance drops below 60%, knife-edge diffraction attenuation increases exponentially.
-                    </div>
-                </details>
-
-                <details class="faq-item" name="rf-faq">
-                    <summary class="faq-question">Does optical line of sight guarantee a working radio link?</summary>
-                    <div class="faq-answer">
-                        No. Optical line of sight only proves that the direct straight-line axis (0% clearance) is not blocked. However, radio waves spread out ellipsoidal into the Fresnel zone. A link can have optical line-of-sight while suffering 15 dB or more attenuation if a building or hilltop encroaches into the lower Fresnel zone.
-                    </div>
-                </details>
-
-                <details class="faq-item" name="rf-faq">
-                    <summary class="faq-question">How does earth curvature affect long-distance radio links?</summary>
-                    <div class="faq-answer">
-                        Due to the curvature of the Earth, the ground between two distant points rises relative to the chord connecting them. For links exceeding 5 km (3 miles), earth curvature can easily block the Fresnel zone. The RF Fresnel Calculator automatically accounts for the Earth bulge using standard 4/3 atmospheric refraction (K = 1.33).
-                    </div>
-                </details>
-
-                <details class="faq-item" name="rf-faq">
-                    <summary class="faq-question">What mobile platforms does the app support?</summary>
-                    <div class="faq-answer">
-                        RF Fresnel Calculator is available for both Android (Google Play) and iOS (Apple App Store for iPhone &amp; iPad). It supports offline operation, cached maps, and field GPS tracking.
-                    </div>
-                </details>
-            </div>
-        </section>
-
-        <!-- Bottom Conversion CTA Banner -->
-        <div class="bottom-banner">
-            <h2>Download RF Fresnel Calculator Today</h2>
-            <p>
-                Eliminate link planning guesswork. Get instant 3D elevation profiling and Fresnel zone calculations in the palm of your hand.
-            </p>
-            <div class="cta-store-group" style="margin-bottom: 0;">
-                <a href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator" target="_blank" rel="noopener" class="store-btn" id="btn-bottom-playstore">
-                    <svg viewBox="0 0 512 512" fill="currentColor">
-                        <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z" fill="#00d2ff"/>
-                    </svg>
-                    <div class="store-btn-text">
-                        <span class="small">GET IT ON</span>
-                        <span class="big">Google Play</span>
-                    </div>
-                </a>
-
-                <a href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821" target="_blank" rel="noopener" class="store-btn" id="btn-bottom-appstore">
-                    <svg viewBox="0 0 170 170" fill="currentColor">
-                        <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-6.3-9.5-11.25-20.2-14.85-32.09-3.6-11.9-5.4-23.23-5.4-34.01 0-14.78 3.73-27.23 11.2-37.34 7.47-10.12 17.07-15.34 28.8-15.66 4.36 0 9.28 1.15 14.75 3.44 5.47 2.29 9.38 3.49 11.73 3.59 2.13 0 6.27-1.25 12.43-3.76 6.16-2.5 11.45-3.6 15.86-3.3 11.53.64 20.89 4.88 28.09 12.72-9.98 6.07-14.86 14.44-14.65 25.1.22 8.4 3.46 15.35 9.72 20.85 6.26 5.51 13.62 8.7 22.09 9.58-2.35 7.15-5.24 14.54-8.67 22.18zM119.22 31.84c0-7.05 2.56-13.78 7.68-20.2 5.12-6.41 11.66-10.66 19.63-12.74-.22 1.94-.48 3.72-.79 5.34-.85 4.9-2.73 9.7-5.63 14.39-2.9 4.7-6.55 8.27-10.95 10.72-4.4 2.44-8.5 3.82-12.3 4.14-.11-.53-.16-1.08-.16-1.65h.52z"/>
-                    </svg>
-                    <div class="store-btn-text">
-                        <span class="small">DOWNLOAD ON</span>
-                        <span class="big">App Store</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-inner">
-            <div>
-                &copy; 2026 Dev Studios / Devvrat Kalia. All rights reserved.
-            </div>
-            <ul class="footer-links">
-                <li><a href="../">Dev Studios Home</a></li>
-                <li><a href="privacy.html">Privacy Policy</a></li>
-                <li><a href="terms.html">Terms of Service</a></li>
-                <li><a href="mailto:wekstuff@gmail.com">Contact Support</a></li>
-            </ul>
-        </div>
-    </footer>
-
+  <section class="part ask" id="questions">
+    <div class="wrap duo">
+      <h2>Questions people bring to the roof</h2>
+      <div>
+        <details><summary>How do I work out the first Fresnel zone by hand?</summary><p>The textbook formula, with distances in kilometres and frequency in gigahertz, gives the radius in metres: r = 17.32 × √(d1 × d2 ÷ (f × D)). D is the whole link, d1 and d2 are the distances from your spot to each end.</p><p>Halfway along a 10 km link at 5.8 GHz that is 17.32 × √(5 × 5 ÷ (5.8 × 10)), or 11.4 metres. For miles and feet, use 72.05 in place of 17.32.</p></details>
+        <details><summary>How much of the zone has to be clear?</summary><p>At least 60% of the radius, at every point along the link. It’s the rule of thumb most installers work to, because beyond that point an obstacle costs the signal almost nothing. For long or important links, planners leave more.</p></details>
+        <details><summary>I can see the other antenna. Isn’t that enough?</summary><p>Not always. Your eye uses a thin line; the radio uses a wide one. A roof or a treetop just below your line of sight can still sit well inside the zone.</p></details>
+        <details><summary>Does this matter for Wi-Fi?</summary><p>Indoors, no. For an outdoor Wi-Fi bridge between two buildings, yes: at 2.4 GHz over 1 km the zone is already 5.6 metres in radius halfway along.</p></details>
+        <details><summary>Do trees count?</summary><p>Yes, and they grow. A link that works in winter can fade when the leaves come back, so leave room above the treetops, not just up to them.</p></details>
+        <details><summary>Is the app free?</summary><p>It’s free to install. You get three link analyses to start with, then one short ad per analysis. Pro and Max are optional monthly or yearly plans that remove the ads and add the larger tools.</p></details>
+        <details><summary>What does the app run on?</summary><p>Android phones, foldables and tablets, and iPhone or iPad with iOS 17 or later. It speaks 17 languages.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="end"><div class="wrap">
+  <p><a href="https://devvratkalia.github.io/">Dev Studios</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:wekstuff@gmail.com">wekstuff@gmail.com</a></p>
+  <p>© 2026 Devvrat Kalia. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+</div></footer>
+<script src="calc.js" defer></script>
 </body>
 </html>

@@ -650,3 +650,13 @@ a:focus-visible {
   .leaves > * { transform-origin: 0 50%; animation: leaf linear both; animation-timeline: view(); animation-range: entry 5% cover 36%; }
   @keyframes leaf { from { opacity: .2; transform: rotateY(-26deg); } }
 } }
+
+/* The shelf beside the title. */
+.title-page { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.shelf { display: block; width: 100%; height: auto; font-family: var(--sb-serif); }
+@media (max-width: 52rem) { .title-page { grid-template-columns: minmax(0, 1fr); } .shelf { max-width: 26rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sp { animation: stand .7s cubic-bezier(.2, .9, .3, 1.15) both; animation-delay: calc(var(--n) * 80ms); }
+  @keyframes stand { from { opacity: 0; transform: translateY(46px); } }
+  .rib { animation: hang .5s .9s both; transform-origin: 54px 300px; } @keyframes hang { from { transform: scaleY(0); } }
+}

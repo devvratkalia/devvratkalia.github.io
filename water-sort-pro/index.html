@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Sort Puzzle: Play One Here, Learn to Beat the Rest</title>
+<meta name="description" content="Tap a glass, pour, and gather every colour. Play a water sort puzzle in your browser, read five tips that work, then get Water Sort Pro for Android.">
+<link rel="canonical" href="https://devvratkalia.github.io/water-sort-pro/">
+<meta name="theme-color" content="#0e0e16">
+<link rel="icon" type="image/webp" href="../home/icon-watersort.webp">
+<link rel="preload" href="fonts/rubik-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devvratkalia.github.io/water-sort-pro/">
+<meta property="og:title" content="Pour until every glass is one colour">
+<meta property="og:description" content="A water sort puzzle you can play right on the page.">
+<meta property="og:image" content="https://devvratkalia.github.io/water-sort-pro/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://devvratkalia.github.io/water-sort-pro/#app","name":"Water Sort Pro","alternateName":"Water Sort Pro: Color Puzzle","operatingSystem":"Android 7.0 or later","applicationCategory":"GameApplication","image":"https://devvratkalia.github.io/home/icon-watersort.webp","url":"https://devvratkalia.github.io/water-sort-pro/","author":{"@type":"Person","name":"Devvrat Kalia"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.devvratkalia.watersort"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dev Studios","item":"https://devvratkalia.github.io/"},{"@type":"ListItem","position":2,"name":"Water Sort Pro","item":"https://devvratkalia.github.io/water-sort-pro/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the rules?","acceptedAnswer":{"@type":"Answer","text":"Pour the top colour of one glass into another. It has to land on the same colour or in an empty glass, and there must be room for it. When every glass holds a single colour, you’re done."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, with ads. An optional monthly subscription removes them."}},{"@type":"Question","name":"Is there a timer?","acceptedAnswer":{"@type":"Answer","text":"No. Nothing counts down and nothing runs out."}},{"@type":"Question","name":"Which phones does it run on?","acceptedAnswer":{"@type":"Answer","text":"Android phones and tablets with Android 7 or later."}},{"@type":"Question","name":"Is this puzzle on the page the same as the app?","acceptedAnswer":{"@type":"Answer","text":"It’s a taste. The app’s levels start gently and end up a good deal harder than the two here."}}]}]}</script>
+<style>@font-face{font-family: Drop;font-weight: 500;font-display: swap;src: url(fonts/rubik-500.woff2) format("woff2")}@font-face{font-family: Drop;font-weight: 700;font-display: swap;src: url(fonts/rubik-700.woff2) format("woff2")}:root{--dark: #0e0e16;--r: #ff2e4e;--y: #ffc61e;--a: #17d9ea;--g: #a855ff;--pink: #ff6fcd}*{box-sizing: border-box}[hidden]{display: none !important}html{-webkit-text-size-adjust: 100%;background: var(--dark)}body{margin: 0;background: var(--dark);color: #f3f1ff;font: 500 1.12rem/1.55 Drop,"Arial Rounded MT Bold",system-ui,sans-serif}.o{width: min(70rem,100% - 2.5rem);margin-inline: auto}a{color: inherit;text-underline-offset: .2em}:focus-visible{outline: 4px solid #fff;outline-offset: 3px;border-radius: 12px}h1,h2,h3{font-weight: 700;margin: 0;letter-spacing: -.03em;text-wrap: balance}h1{font-size: clamp(2.9rem,6.6vw,5.4rem);line-height: 1}h2{font-size: clamp(2.2rem,5vw,4rem);line-height: 1.02}h3{font-size: 1.35rem;line-height: 1.2;letter-spacing: -.015em}p{margin: 0 0 1rem;max-width: 34rem}.nav{display: flex;flex-wrap: wrap;gap: .3rem 1.4rem;padding-block: 1.1rem}.nav a{text-decoration: none}.nav a:hover{text-decoration: underline}.nav a:first-child{font-weight: 700;margin-right: auto}.hero{display: grid;gap: 2rem 3.5rem;align-items: center;padding-block: clamp(1rem,4vw,3rem) clamp(6rem,12vw,10rem)}.hero .say{font-size: 1.25rem;margin: 1.3rem 0 1.5rem}.rack{display: flex;justify-content: center;gap: clamp(.45rem,2.2vw,1.4rem);min-height: 16.5rem;align-items: end;padding-top: 3.5rem}.glass{position: relative;width: clamp(2.9rem,13vw,4.6rem);height: 13.2rem;padding: 0;border: 3px solid rgb(255 255 255 / .55);border-top: 0;border-radius: 0 0 2.3rem 2.3rem;background: rgb(255 255 255 / .06);cursor: pointer;display: flex;flex-direction: column-reverse;overflow: hidden}.glass::before{content: "";position: absolute;inset: 0 auto 1.6rem 16%;width: 9%;border-radius: 9px;background: rgb(255 255 255 / .32);z-index: 1}.glass i{display: block;flex: 0 0 23.5%}.glass.up{transform: translateY(-1.3rem);border-color: #fff}.glass.full{border-color: #fff;box-shadow: 0 0 2.2rem rgb(255 255 255 / .25)}.r{background: var(--r)}.y{background: var(--y)}.a{background: var(--a)}.g{background: var(--g)}.tools{display: flex;flex-wrap: wrap;justify-content: center;align-items: center;gap: .7rem;margin-top: 1.3rem;min-height: 3rem}.tools p{flex-basis: 100%;text-align: center;margin: 0 auto}.tools button{font: inherit;color: #fff;background: rgb(255 255 255 / .12);border: 0;border-radius: 2rem;min-height: 2.9rem;padding: 0 1.2rem;cursor: pointer}.tools button:hover{background: rgb(255 255 255 / .22)}.tools button:disabled{opacity: .4;cursor: default}.get{display: inline-flex;align-items: center;min-height: 3.3rem;padding: .3rem 1.7rem;border-radius: 2rem;background: var(--y);color: #1b1200;font-weight: 700;text-decoration: none}.get:hover{background: #ffd75c}.layer{position: relative;overflow-x: clip;color: #160a22;padding-block: clamp(2.5rem,5vw,4rem) clamp(7rem,13vw,11rem)}.layer>svg{position: absolute;left: 0;bottom: calc(100% - 1px);width: 200%;height: clamp(2.6rem,6vw,5rem);display: block}.l1{background: var(--y)}.l1>svg{fill: var(--y)}.l2{background: var(--a)}.l2>svg{fill: var(--a)}.l3{background: var(--pink)}.l3>svg{fill: var(--pink)}.l4{background: #1b1230;color: #e6dcff;padding-bottom: 2.5rem}.l4>svg{fill: #1b1230}.tips{counter-reset: t;list-style: none;padding: 0;margin: 2.4rem 0 0;display: grid;gap: 2rem 3rem}.tips li{counter-increment: t}.tips p,.has p{margin: .35rem 0 0}.has{display: grid;gap: 1.8rem 3rem;margin: 2.4rem 0}.layer .get{background: #160a22;color: #fff}.layer .get:hover{background: #35194f}details{border-top: 3px solid #160a22}details:last-of-type{border-bottom: 3px solid #160a22}summary{cursor: pointer;padding: 1rem 0;font-size: 1.25rem}.l3 .o{display: grid;gap: 1.6rem 4rem}.l4 a{margin-right: 1.3rem}.l4 p{max-width: none;font-size: 1rem}@media (min-width: 56rem){.hero{grid-template-columns: 1fr 1fr}.tips{grid-template-columns: repeat(3,1fr)}.has{grid-template-columns: repeat(3,1fr)}.l3 .o{grid-template-columns: .7fr 1.3fr}}@media (prefers-reduced-motion: no-preference){.glass{transition: transform .22s cubic-bezier(.3,1.4,.5,1),border-color .2s,box-shadow .4s}.glass.tip{transition: transform .26s ease-in-out;z-index: 3}.glass i.new{animation: rise .3s ease-out}@keyframes rise{from{flex-basis: 0}}.layer>svg{animation: swell 13s linear infinite}.l2>svg{animation-duration: 17s;animation-direction: reverse}.l3>svg{animation-duration: 15s}.l4>svg{animation-duration: 19s;animation-direction: reverse}@keyframes swell{to{transform: translateX(-50%)}}}</style>
+</head>
+<body>
+<nav class="nav o" aria-label="Site"><a href="#app">Water Sort Pro</a><a href="#tips">Tips</a><a href="#app">The game</a><a href="#faq">Questions</a><a href="https://devvratkalia.github.io/">Dev Studios</a></nav>
+<main>
+  <section class="hero o">
+    <div>
+      <h1>Pour until every glass is one colour</h1>
+      <p class="say">That’s the whole game. Tap a glass, then tap where it should go. Water only lands on its own colour, or in an empty glass.</p>
+      <a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.watersort&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Dwatersort-page">Get Water Sort Pro on Google Play</a>
+    </div>
+    <div>
+      <div class="rack" role="group" aria-label="Water sort puzzle"><button type="button" class="glass" aria-label="Glass 1"><i class="a"></i><i class="y"></i><i class="y"></i><i class="r"></i></button><button type="button" class="glass" aria-label="Glass 2"><i class="a"></i><i class="y"></i><i class="r"></i><i class="r"></i></button><button type="button" class="glass" aria-label="Glass 3"><i class="y"></i><i class="r"></i><i class="a"></i><i class="a"></i></button><button type="button" class="glass" aria-label="Glass 4"></button><button type="button" class="glass" aria-label="Glass 5"></button></div>
+      <div class="tools"><p id="msg" aria-live="polite">Turn on JavaScript to play here.</p><button type="button" id="back" hidden>Undo</button><button type="button" id="again" hidden>Start again</button><button type="button" id="more" hidden>A harder one</button></div>
+    </div>
+  </section>
+  <section class="layer l1" id="tips"><svg viewBox="0 0 2400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V44C100 8 200 8 300 44S500 80 600 44 800 8 900 44s200 36 300 0S1400 8 1500 44s200 36 300 0 200-36 300 0 200 36 300 0V80Z"/></svg><div class="o">
+    <h2>How to beat a water sort puzzle</h2>
+    <ul class="tips">
+      <li><h3>Empty a glass first</h3><p>A spare glass is worth more than any clever pour. Go for the colour you can gather in the fewest moves.</p></li>
+      <li><h3>Look at what’s underneath</h3><p>Before you pour, check the layer you’re about to uncover. If it has nowhere to go, wait.</p></li>
+      <li><h3>Start from the bottom</h3><p>The lowest layers move last. Collect a colour in the glass that already has it at the bottom.</p></li>
+      <li><h3>Guard the last empty glass</h3><p>Whatever goes in should be a colour you can finish. Otherwise you’ve only moved the mess.</p></li>
+      <li><h3>Undo more than once</h3><p>The mistake is rarely your last pour. Go back three or four and try the other branch.</p></li>
+      <li><h3>Don’t pour just because you can</h3><p>Two matching colours on top will still match later. Ask what the pour opens up.</p></li>
+    </ul>
+  </div></section>
+  <section class="layer l2" id="app"><svg viewBox="0 0 2400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V44C100 8 200 8 300 44S500 80 600 44 800 8 900 44s200 36 300 0S1400 8 1500 44s200 36 300 0 200-36 300 0 200 36 300 0V80Z"/></svg><div class="o">
+    <h2>A thousand levels, and no clock</h2>
+    <div class="has">
+      <div><h3>Every level can be solved</h3><p>If you’re stuck, there is a way. Take your time and find it.</p></div>
+      <div><h3>A new one every midnight</h3><p>The daily challenge is a hard one. Come back tomorrow and keep your streak.</p></div>
+      <div><h3>Help when you want it</h3><p>Undo a pour, ask for a hint, or add a spare glass by watching a short ad.</p></div>
+      <div><h3>It sounds right</h3><p>Water pours, glass clinks. Turn it off for the bus.</p></div>
+      <div><h3>In 19 languages</h3><p>From Hindi and Arabic to Korean and Vietnamese.</p></div>
+      <div><h3>Easy on the eyes</h3><p>Bright colours on a dark board, picked so that you can tell them apart.</p></div>
+    </div>
+    <a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.watersort&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Dwatersort-page">Get it on Google Play</a>
+  </div></section>
+  <section class="layer l3" id="faq"><svg viewBox="0 0 2400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V44C100 8 200 8 300 44S500 80 600 44 800 8 900 44s200 36 300 0S1400 8 1500 44s200 36 300 0 200-36 300 0 200 36 300 0V80Z"/></svg><div class="o"><h2>Asked between pours</h2><div>
+    <details><summary>What are the rules?</summary><p>Pour the top colour of one glass into another. It has to land on the same colour or in an empty glass, and there must be room for it. When every glass holds a single colour, you’re done.</p></details>
+    <details><summary>Is it free?</summary><p>Yes, with ads. An optional monthly subscription removes them.</p></details>
+    <details><summary>Is there a timer?</summary><p>No. Nothing counts down and nothing runs out.</p></details>
+    <details><summary>Which phones does it run on?</summary><p>Android phones and tablets with Android 7 or later.</p></details>
+    <details><summary>Is this puzzle on the page the same as the app?</summary><p>It’s a taste. The app’s levels start gently and end up a good deal harder than the two here.</p></details>
+  </div></div></section>
+</main>
+<footer class="layer l4"><svg viewBox="0 0 2400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V44C100 8 200 8 300 44S500 80 600 44 800 8 900 44s200 36 300 0S1400 8 1500 44s200 36 300 0 200-36 300 0 200 36 300 0V80Z"/></svg><div class="o">
+  <p><a href="../privacy_policy_watersortpro.html">Privacy policy</a><a href="mailto:wekstuff@gmail.com">wekstuff@gmail.com</a><a href="https://devvratkalia.github.io/">Dev Studios</a></p>
+  <p>© 2026 Devvrat Kalia. Google Play is a trademark of Google LLC.</p>
+</div></footer>
+<script src="pour.js" defer></script>
+</body>
+</html>

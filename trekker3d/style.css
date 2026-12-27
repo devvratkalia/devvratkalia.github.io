@@ -72,7 +72,7 @@ header.bar {
   border-bottom: 1px solid var(--line);
 }
 header.bar nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
-header.bar nav a { color: var(--muted); text-decoration: none; }
+header.bar nav a { color: var(--muted); text-decoration: none; padding-block: 6px; }
 header.bar nav a:hover { color: var(--ink); }
 nav.crumbs { align-items: center; }
 nav.crumbs a.brand { color: var(--ink); font-size: 20px; font-weight: 700; display: inline-flex; gap: 8px; align-items: center; }
@@ -183,3 +183,15 @@ span.store.soon small { font-weight: 500; }
   .features .grid > * { animation: climb linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
   @keyframes climb { from { opacity: 0; transform: translateY(3.5rem); } }
 } }
+
+/* The sheet beside the promise: contours, a route, and the part walked without a fix. */
+section.hero { position: relative; }
+section.hero > * { position: relative; }
+@media (max-width: 899px) { section.hero { display: flex; flex-direction: column; align-items: flex-start; } section.hero img.relief { order: 9; } }
+section.hero img.relief { display: block; width: 100%; height: auto; margin: 26px 0 0; border-radius: 6px; background: #121513; }
+@media (min-width: 900px) {
+  section.hero { min-height: 560px; }
+  section.hero img.relief { position: absolute; right: 0; top: 30px; width: min(54%, 640px); margin: 0; -webkit-mask: linear-gradient(90deg, transparent, #000 32%); mask: linear-gradient(90deg, transparent, #000 32%); background: none; }
+  section.hero p.lead, section.hero p.note { max-width: 27em; }
+}
+@media (prefers-color-scheme: light) and (min-width: 900px) { section.hero img.relief { filter: invert(1) hue-rotate(180deg) saturate(1.6) contrast(1.25); } }
