@@ -1,0 +1,60 @@
+/* AlarmX: the page is one day, told by the clock. The sky behind each hour follows the time. */
+:root { --ink: #111827; --soft: #3d4a5f; --sun: #ffc23d; --blue: #3b5bdb; --night: #0a1028; --paper: #f5f7fb; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.65 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
+a { color: var(--blue); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+.top { position: absolute; inset: 0 0 auto; z-index: 2; }
+.top .wrap { display: flex; align-items: center; gap: .75rem; padding-block: 1.1rem; }
+.top img { border-radius: 9px; }
+.top a { color: #eef1ff; text-decoration: none; }
+.top .name { font-weight: 700; margin-right: auto; }
+.hour { padding-block: clamp(3.5rem, 9vw, 7rem); }
+.hour .wrap { display: grid; gap: 2.5rem; align-items: center; }
+.clock { display: block; font-size: clamp(4.5rem, 15vw, 9rem); font-weight: 100; line-height: 1; letter-spacing: -.03em; margin: 0 0 1rem -.04em; font-variant-numeric: tabular-nums; }
+h1 { font-size: clamp(1.9rem, 5vw, 3.1rem); line-height: 1.12; font-weight: 600; letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; margin: 0 0 .9rem; text-wrap: balance; }
+h3 { font-size: 1.1rem; margin: 1.6rem 0 .3rem; }
+p { max-width: 38rem; margin: 0 0 1rem; }
+.shot { display: block; width: min(19rem, 78vw); height: auto; border-radius: 26px; margin-inline: auto; box-shadow: 0 24px 60px rgb(8 12 34 / .35); }
+.install { display: inline-block; background: var(--sun); color: #2a1c00; font-weight: 700; text-decoration: none; padding: .95rem 1.6rem; border-radius: 999px; }
+.install:hover { background: #ffd069; }
+.fine { font-size: .92rem; opacity: .85; margin-top: .8rem; }
+.dawn { background: linear-gradient(#0a1028, #22306b); color: #eef1ff; padding-top: 7.5rem; }
+.first { background: linear-gradient(#22306b, #5a5597); color: #f3f5ff; }
+.rise { background: linear-gradient(#5a5597, #ee9c7c); color: #fff; }
+.rise p { color: #fff; }
+.noon { background: linear-gradient(#bfe0f7, #eef8fe); }
+.dusk { background: linear-gradient(#33336e, #1b2654); color: #eef1ff; }
+.dawn a:not(.install), .first a, .dusk a:not(.install), .rise a { color: #ffd98a; }
+.missions { list-style: none; padding: 0; margin: 1.2rem 0; display: grid; gap: .1rem 2rem; max-width: 38rem; }
+.missions li { padding: .65rem 0; border-bottom: 1px solid rgb(255 255 255 / .18); }
+.plain { padding-block: clamp(3rem, 7vw, 5rem); background: var(--paper); }
+table { border-collapse: collapse; width: 100%; max-width: 46rem; }
+th, td { text-align: left; vertical-align: top; padding: .75rem .9rem .75rem 0; border-bottom: 1px solid #d9e0eb; }
+details { border-bottom: 1px solid #d9e0eb; max-width: 46rem; }
+summary { cursor: pointer; font-weight: 600; padding: 1rem 0; }
+details p { color: var(--soft); }
+footer { background: var(--night); color: #c3cbe6; padding-block: 2.5rem; font-size: .95rem; }
+footer a { color: #ffd98a; margin-right: 1.25rem; }
+/* Guides */
+.guide header { background: linear-gradient(#0a1028, #22306b); color: #eef1ff; padding: 7rem 0 3rem; }
+.guide header p { color: #c9d1ee; }
+.guide main { padding-block: 2.5rem 4rem; }
+.guide main p, .guide main li { max-width: 42rem; }
+.guide h2 { margin-top: 2.4rem; }
+.card { background: #fff; border: 1px solid #d9e0eb; border-left: 5px solid var(--sun); border-radius: 14px; padding: 1.4rem 1.5rem; margin: 2.2rem 0; max-width: 44rem; }
+@media (min-width: 52rem) {
+  .hour .wrap { grid-template-columns: 1.15fr .85fr; }
+  .hour.flip .shot { order: -1; }
+  .missions { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0b1018; --ink: #e8edf6; --soft: #a9b4c9; --blue: #8fa6ff; }
+  .noon { background: linear-gradient(#17324a, #0f1c2b); }
+  th, td, details { border-color: #252f42; }
+  .card { background: #131924; border-color: #252f42; border-left-color: var(--sun); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
