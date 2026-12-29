@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scanning and automatic links | HF Planner</title>
+<meta name="description" content="Let the radios find the frequency.">
+<link rel="canonical" href="https://devvratkalia.github.io/hf-planner-ham-radio-guide/learn/ale.html">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/webp" href="../../home/icon-hf.webp">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Scanning and automatic links">
+<meta property="og:description" content="Let the radios find the frequency.">
+<meta property="og:image" content="https://devvratkalia.github.io/hf-planner-ham-radio-guide/card.jpg">
+<style>
+@font-face{font-family:Dial;font-weight:500;font-display:swap;src:url(../fonts/oswald-500.woff2) format("woff2")}
+@font-face{font-family:Dial;font-weight:600;font-display:swap;src:url(../fonts/oswald-600.woff2) format("woff2")}
+@font-face{font-family:Copy;font-weight:400;font-display:swap;src:url(../fonts/lato-400.woff2) format("woff2")}
+@font-face{font-family:Copy;font-weight:700;font-display:swap;src:url(../fonts/lato-700.woff2) format("woff2")}
+:root{--hot:#ff7a1a;--glow:#ffb66e;--cream:#fff1e4;--dim:#c9b3a1;--edge:#3b2a1e;--deep:#140c07}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:#000}
+body{margin:0;background:#000;color:var(--cream);font:400 1.125rem/1.65 Copy,"Segoe UI",sans-serif}
+main,nav,footer{width:min(44rem,100% - 2.5rem);margin-inline:auto}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;padding-block:1.1rem;font-size:1.05rem}nav a{color:var(--cream);text-decoration:none}nav a:hover{text-decoration:underline}nav a:first-child{font:600 1.25rem Dial,sans-serif;margin-right:auto}
+a{color:var(--glow);text-underline-offset:.22em}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2{font-family:Dial,"Arial Narrow",sans-serif;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2.6rem,8vw,4.2rem);line-height:1.05;letter-spacing:-.01em;margin:2.5rem 0 1rem}
+h2{font-size:1.75rem;line-height:1.2;margin:2.8rem 0 .7rem}
+p{margin:0 0 1.1rem}.lead{font-size:1.3rem;color:var(--dim)}li{margin-bottom:.6rem}ul{padding-left:1.2rem}li::marker{color:var(--hot)}
+.go{display:inline-flex;align-items:center;min-height:3.1rem;padding:.4rem 1.5rem;margin:.4rem .5rem .4rem 0;background:var(--hot);color:#1d0b00;font-weight:700;text-decoration:none;border-radius:2rem}.go.b{background:none;color:var(--cream);box-shadow:inset 0 0 0 2px var(--hot)}
+.wide{overflow-x:auto;margin:1.4rem 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--edge);vertical-align:top}th{color:var(--dim);font-weight:400}
+figure{margin:1.8rem 0;background:var(--deep);border:1px solid var(--edge);border-radius:.8rem;padding:1rem}canvas{width:100%;display:block}
+figcaption{color:var(--dim);font-size:1rem;margin-top:.7rem}
+figure button,figure select{font:inherit;background:none;color:var(--cream);border:1px solid var(--dim);border-radius:.5rem;padding:.45rem .8rem;margin:.6rem .5rem 0 0}select option{color:#000}
+figure label{display:inline-block;margin-top:.6rem;color:var(--dim)}input[type=range]{accent-color:var(--hot);vertical-align:middle;height:2.5rem}
+.note,footer{color:var(--dim);font-size:1rem}footer{border-top:1px solid var(--edge);margin-top:3.5rem;padding-block:2rem}footer a{margin-right:1.4rem}
+</style>
+</head>
+<body>
+<nav aria-label="Site"><a href="../">HF Planner</a><a href="../#learn">All lessons</a></nav>
+<main>
+<h1>Scanning and automatic links</h1>
+<p class="lead">Let the radios find the frequency.</p>
+<p>In place of an operator who knows the bands, ALE (automatic link establishment) lets the radios work it out. Each one keeps listening to a list of frequencies in turn. To call, a radio tries them one after another until the other answers, and the two settle on one that works.</p>
+<ul><li>It is an open standard, MIL-STD-188-141, so radios from different makers can call each other.</li><li>Second generation ALE is still the most widely used. Amateurs use it too.</li><li>Third generation links faster and with weaker signals. Fourth generation adds channels up to 48 kHz wide.</li></ul>
+<h2>What makes a good list</h2>
+<p>Spread it out. Ten frequencies next to each other open and close together. A few low, a few in the middle and a few high give the radio something to find at any hour. &quot;Radio scans&quot; in the app chooses them that way, and tells you how much of the time at least one is open.</p>
+<h2>Next lesson</h2><p><a href="standards.html">What is public, and what is not</a>. More of military radio is open than most people think.</p>
+<h2>Plan it for your own path</h2>
+<p>HF Planner works out which band reaches a station, every 15 minutes.</p>
+<p><a class="go" href="https://play.google.com/store/apps/details?id=com.devvratkalia.hfplannerhamradioguide&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Dhf-lessons">Google Play</a><a class="go b" href="https://apps.apple.com/app/id6805439912">App Store</a></p>
+<p class="note">The newest tools are on Android first. The iPhone update follows after App Review.</p>
+</main>
+<footer><p>You are responsible for keeping to your licence.</p><p><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms of use</a><a href="https://devvratkalia.github.io/">Dev Studios</a></p></footer>
+
+</body>
+</html>

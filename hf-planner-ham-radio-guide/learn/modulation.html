@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modulation: putting information on a wave | HF Planner</title>
+<meta name="description" content="From Morse to 256QAM.">
+<link rel="canonical" href="https://devvratkalia.github.io/hf-planner-ham-radio-guide/learn/modulation.html">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/webp" href="../../home/icon-hf.webp">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Modulation: putting information on a wave">
+<meta property="og:description" content="From Morse to 256QAM.">
+<meta property="og:image" content="https://devvratkalia.github.io/hf-planner-ham-radio-guide/card.jpg">
+<style>
+@font-face{font-family:Dial;font-weight:500;font-display:swap;src:url(../fonts/oswald-500.woff2) format("woff2")}
+@font-face{font-family:Dial;font-weight:600;font-display:swap;src:url(../fonts/oswald-600.woff2) format("woff2")}
+@font-face{font-family:Copy;font-weight:400;font-display:swap;src:url(../fonts/lato-400.woff2) format("woff2")}
+@font-face{font-family:Copy;font-weight:700;font-display:swap;src:url(../fonts/lato-700.woff2) format("woff2")}
+:root{--hot:#ff7a1a;--glow:#ffb66e;--cream:#fff1e4;--dim:#c9b3a1;--edge:#3b2a1e;--deep:#140c07}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:#000}
+body{margin:0;background:#000;color:var(--cream);font:400 1.125rem/1.65 Copy,"Segoe UI",sans-serif}
+main,nav,footer{width:min(44rem,100% - 2.5rem);margin-inline:auto}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;padding-block:1.1rem;font-size:1.05rem}nav a{color:var(--cream);text-decoration:none}nav a:hover{text-decoration:underline}nav a:first-child{font:600 1.25rem Dial,sans-serif;margin-right:auto}
+a{color:var(--glow);text-underline-offset:.22em}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2{font-family:Dial,"Arial Narrow",sans-serif;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2.6rem,8vw,4.2rem);line-height:1.05;letter-spacing:-.01em;margin:2.5rem 0 1rem}
+h2{font-size:1.75rem;line-height:1.2;margin:2.8rem 0 .7rem}
+p{margin:0 0 1.1rem}.lead{font-size:1.3rem;color:var(--dim)}li{margin-bottom:.6rem}ul{padding-left:1.2rem}li::marker{color:var(--hot)}
+.go{display:inline-flex;align-items:center;min-height:3.1rem;padding:.4rem 1.5rem;margin:.4rem .5rem .4rem 0;background:var(--hot);color:#1d0b00;font-weight:700;text-decoration:none;border-radius:2rem}.go.b{background:none;color:var(--cream);box-shadow:inset 0 0 0 2px var(--hot)}
+.wide{overflow-x:auto;margin:1.4rem 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--edge);vertical-align:top}th{color:var(--dim);font-weight:400}
+figure{margin:1.8rem 0;background:var(--deep);border:1px solid var(--edge);border-radius:.8rem;padding:1rem}canvas{width:100%;display:block}
+figcaption{color:var(--dim);font-size:1rem;margin-top:.7rem}
+figure button,figure select{font:inherit;background:none;color:var(--cream);border:1px solid var(--dim);border-radius:.5rem;padding:.45rem .8rem;margin:.6rem .5rem 0 0}select option{color:#000}
+figure label{display:inline-block;margin-top:.6rem;color:var(--dim)}input[type=range]{accent-color:var(--hot);vertical-align:middle;height:2.5rem}
+.note,footer{color:var(--dim);font-size:1rem}footer{border-top:1px solid var(--edge);margin-top:3.5rem;padding-block:2rem}footer a{margin-right:1.4rem}
+</style>
+</head>
+<body>
+<nav aria-label="Site"><a href="../">HF Planner</a><a href="../#learn">All lessons</a></nav>
+<main>
+<h1>Modulation: putting information on a wave</h1>
+<p class="lead">From Morse to 256QAM.</p>
+<p>A steady radio wave says nothing. To carry a message, something about it has to change: how strong it is, its frequency, or its phase, which is where in its cycle it is. That change is modulation.</p>
+<h2>For the voice and the ear</h2>
+<ul><li>CW: the wave is switched on and off, in Morse. Very narrow, and copied when voice is long gone.</li><li>AM: the strength follows the voice. Simple, and used by broadcasters. It takes twice the width of the sound.</li><li>SSB: AM with the carrier and one of its two copies left out. Half the width, and all the power goes into the voice. The usual voice mode on HF.</li><li>FM: the frequency follows the voice. Clear, but wide, so it belongs mostly on VHF and up.</li></ul>
+<h2>For data: phase shift keying</h2>
+<p>Data modems mostly change the phase. With two phases, called BPSK, each change (a symbol) carries one bit. With four, QPSK, it carries two. With eight, 8PSK, three.</p>
+<figure><canvas role="img" aria-label="Every dot is one received symbol. Turn the noise up and watch neighbours run into each other."></canvas><select id="m" aria-label="Modulation"><option value="2">BPSK</option><option value="4" selected>QPSK</option><option value="8">8PSK</option><option value="16">16QAM</option><option value="64">64QAM</option></select><label>Signal above noise <input id="n" type="range" min="0" max="30" value="16"> <output id="no">16 dB</output></label><figcaption>Every dot is one received symbol. Turn the noise up and watch neighbours run into each other.</figcaption></figure>
+<h2>More bits: QAM</h2>
+<p>QAM changes phase and strength together, which gives more points to choose from. 16QAM carries 4 bits in each symbol, 64QAM carries 6 and 256QAM carries 8.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Modulation</th><th scope="col">Bits per symbol</th><th scope="col">Signal needed, steady channel</th></tr></thead><tbody><tr><td>BPSK</td><td>1</td><td>3 dB (600 bit/s)</td></tr><tr><td>QPSK</td><td>2</td><td>9 dB (3,200 bit/s)</td></tr><tr><td>8PSK</td><td>3</td><td>13 dB (4,800 bit/s)</td></tr><tr><td>16QAM</td><td>4</td><td>16 dB (6,400 bit/s)</td></tr><tr><td>64QAM</td><td>6</td><td>21 dB (9,600 bit/s)</td></tr><tr><td>256QAM</td><td>8</td><td>30 dB (16,000 bit/s)</td></tr></tbody></table></div>
+<p>The points sit closer together as you add more, so a little noise is enough to mistake one for its neighbour. That is the bargain in every modem: more bits, or more strength against noise. The figures are for a 3 kHz channel, from MIL-STD-188-110C.</p>
+<h2>FSK and FT8</h2>
+<p>FSK jumps between tones instead. FT8, the most popular digital mode in amateur radio, uses eight tones in 50 Hz. It sends a 77-bit message in about 13 seconds, and can be copied with the signal far below the noise.</p>
+<h2>Next lesson</h2><p><a href="polarisation.html">Vertical or horizontal?</a>. What the way you hang an antenna changes.</p>
+<h2>Plan it for your own path</h2>
+<p>HF Planner works out which band reaches a station, every 15 minutes.</p>
+<p><a class="go" href="https://play.google.com/store/apps/details?id=com.devvratkalia.hfplannerhamradioguide&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Dhf-lessons">Google Play</a><a class="go b" href="https://apps.apple.com/app/id6805439912">App Store</a></p>
+<p class="note">The newest tools are on Android first. The iPhone update follows after App Review.</p>
+</main>
+<footer><p>You are responsible for keeping to your licence.</p><p><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms of use</a><a href="https://devvratkalia.github.io/">Dev Studios</a></p></footer>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let w,h=300,draw;
+const size=()=>{const d=devicePixelRatio||1;w=c.clientWidth;c.width=w*d;c.height=h*d;c.style.height=h+'px';g.setTransform(d,0,0,d,0,0);g.font='15px system-ui,sans-serif'};
+
+const M=document.getElementById('m'),N=document.getElementById('n'),O=document.getElementById('no');N.oninput=()=>{O.value=N.value+' dB'};
+const pts=m=>{const a=[];if(m<=8){for(let i=0;i<m;i++){const r=2*Math.PI*i/m+(m==4?Math.PI/4:0);a.push([Math.cos(r),Math.sin(r)])}}else{const k=Math.sqrt(m);for(let i=0;i<k;i++)for(let j=0;j<k;j++)a.push([2*i-k+1,2*j-k+1]);const e=Math.sqrt(a.reduce((s,p)=>s+p[0]**2+p[1]**2,0)/m);a.forEach(p=>{p[0]/=e;p[1]/=e})}return a};
+const gs=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());let seen=[];M.onchange=N.onchange=()=>{seen=[]};
+draw=()=>{const P=pts(+M.value),s=Math.sqrt(10**(-N.value/10)/2),R=h/2.9,cx=w/2,cy=h/2;
+for(let i=0;i<14;i++){const p=P[Math.random()*P.length|0];seen.push([p[0]+gs()*s,p[1]+gs()*s])}if(still)while(seen.length<600){const p=P[Math.random()*P.length|0];seen.push([p[0]+gs()*s,p[1]+gs()*s])}
+seen=seen.slice(-600);g.strokeStyle='#5b4130';g.beginPath();g.moveTo(cx-h/2,cy);g.lineTo(cx+h/2,cy);g.moveTo(cx,0);g.lineTo(cx,h);g.stroke();
+g.fillStyle='#ff7a1a';g.globalAlpha=.55;for(const p of seen){g.beginPath();g.arc(cx+p[0]*R,cy-p[1]*R,2,0,7);g.fill()}g.globalAlpha=1;
+g.strokeStyle='#fff1e4';g.lineWidth=1.5;for(const p of P){g.beginPath();g.arc(cx+p[0]*R,cy-p[1]*R,5,0,7);g.stroke()}};
+size();addEventListener('resize',size);const frame=t=>{g.clearRect(0,0,w,h);draw(t/1000)};
+if(still){const once=()=>frame(2000);once();addEventListener('input',once);addEventListener('resize',once)}else{const loop=t=>{if(!document.hidden)frame(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+</script>
+</body>
+</html>
