@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Do Radio Waves Work? From Moving Electrons to Your Receiver</title>
+<meta name="description" content="Watch an antenna shake electrons and send out a wave. What the electric and magnetic parts are, why distance weakens it, and how a receiver catches it.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/radio-waves.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/radio-waves.html">
+<meta property="og:title" content="How a radio wave works">
+<meta property="og:description" content="Watch an antenna shake electrons and send out a wave. What the electric and magnetic parts are, why distance weakens it, and how a receiver catches it.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "How a radio wave works", "description": "Watch an antenna shake electrons and send out a wave. What the electric and magnetic parts are, why distance weakens it, and how a receiver catches it.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/radio-waves.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "How a radio wave works", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/radio-waves.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>How a radio wave works</h1>
+<form onsubmit="return false">
+<p class="try">My transmitter runs on <label><input id="f" inputmode="decimal" value="100" data-min="0.1" data-max="100000" data-q="" aria-label="Frequency in megahertz"> <b>MHz</b></label>, and the listener is <label><input id="d" inputmode="decimal" value="10" data-min="0.001" data-max="400000" data-q="km" aria-label="Distance"> <b>km</b></label> away.</p>
+
+<p class="units"><button type="button" data-u="km" aria-pressed="true">Metric</button><button type="button" data-u="us" aria-pressed="false">Feet and miles</button></p>
+</form>
+<dl class="answer" aria-live="polite"><div><dt>length of each wave</dt><dd id="len">&nbsp;</dd></div><div><dt>to get there</dt><dd id="time">&nbsp;</dd></div><div><dt>waves in the air between the two</dt><dd id="fits">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><path fill="#0b2138" d="M0 330V300H1200V330Z"/><path stroke="#e9f2fa" stroke-width="7" stroke-linecap="round" d="M110 60V270"/><g id="e" fill="#ff9b5e"></g><g id="arrows" stroke="#6fe3b8" stroke-width="2.5"></g><path id="ew" fill="none" stroke="#6fe3b8" stroke-width="4"/><path id="hw" fill="none" stroke="#ffcf9e" stroke-width="3" stroke-dasharray="7 6"/><text x="1110" y="40" text-anchor="end">electric</text><text x="1110" y="290" text-anchor="end" style="fill:#ffcf9e">magnetic</text></svg>
+</header>
+<main class="in body">
+<p>Push electrons up and down a wire and the space around it feels it. The disturbance does not stay near the wire. It lets go and travels outwards at the speed of light. That is a radio wave.</p>
+<h2>What is it made of?</h2>
+<p>Two fields, tied together. A changing electric field makes a magnetic one, and a changing magnetic field makes an electric one. Each keeps the other going, so the wave needs no air or wire to carry it. That is why it crosses empty space.</p>
+<p>In the picture the magnetic wave is drawn leaning. Really it points straight in and out of your screen.</p>
+<ul><li>The <b>electric field</b> swings in line with the antenna wire.</li><li>The <b>magnetic field</b> swings at a right angle to it.</li><li>Both are at a right angle to the way the wave travels, and they rise and fall together.</li></ul>
+<h2>Four things describe any wave</h2>
+<ul><li><b>Frequency:</b> how many swings each second. One a second is a hertz, a million is a megahertz.</li><li><b>Wavelength:</b> how far it travels during one swing.</li><li><b>Amplitude:</b> how big the swing is, which is its strength.</li><li><b>Phase:</b> where in its swing it is at this moment. It sounds like a detail, but it decides whether two waves help or cancel each other.</li></ul>
+<p>To carry speech or data, a transmitter changes one or more of these. That is modulation.</p>
+<h2>Why it gets weaker</h2>
+<p>Nothing eats the wave in open air. It spreads out, like light from a bulb. Twice as far away, the same power covers four times the area, so you catch a quarter of it. This is the <b>inverse square law</b>.</p>
+<h2>Catching it again</h2>
+<p>A receiver runs the film backwards. The passing wave pushes the electrons in its antenna up and down, a tiny current flows, and the radio amplifies it. The power caught is often less than a millionth of a millionth of what was sent, and that is plenty.</p>
+<p>An antenna that sends well in some direction also hears well from that direction. This is called reciprocity.</p>
+<aside class="app">
+<h2>Follow a wave across real country</h2>
+<p>RF Fresnel Calculator draws the path between two places, with the hills on it. Checking a link is free with ads.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="on-the-way.html">What happens to a wave on its way</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+let speed = 1;
+Lesson.start((v, show) => {
+  const m = 299.792458 / v.f, s = v.d * 1000 / 299792458, n = v.d * 1000 / m;
+  put('#len', metres(m));
+  put('#time', s < 1e-6 ? (s * 1e9).toPrecision(3) + ' ns' : s < 1e-3 ? +(s * 1e6).toPrecision(3) + ' µs' : s < 1 ? +(s * 1e3).toPrecision(3) + ' ms' : +s.toPrecision(3) + ' s');
+  put('#fits', n < 1 ? 'less than one' : Math.round(+n.toPrecision(3)).toLocaleString('en'));
+});
+const L = 260, amp = x => 95 * Math.sqrt(150 / Math.max(150, x)) , ph = (x, t) => 2 * Math.PI * ((x - 110) / L - t * .5);
+moving(t => {
+  const E = x => 165 + amp(x) * Math.sin(ph(x, t));
+  $('#ew').setAttribute('d', line(120, 1180, E));
+  // The magnetic field points out of the page, so it is drawn leaning.
+  let h = '', stems = '';
+  for (let x = 120; x <= 1180; x += 6) { const m = .5 * amp(x) * Math.sin(ph(x, t)), q = `${(x - m).toFixed(1)} ${(165 - m * .55).toFixed(1)}`; h += (h ? 'L' : 'M') + q; if (x % 30 === 0) stems += `M${x} 165L${q}`; }
+  $('#hw').setAttribute('d', h);
+  let a = ''; for (let x = 150; x < 1180; x += 30) a += `M${x} 165V${E(x).toFixed(1)}`;
+  $('#arrows').innerHTML = `<path d="${a}" opacity=".55"/><path d="${stems}" stroke="#ffcf9e" opacity=".5"/>`;
+  $('#e').innerHTML = [0, 1, 2, 3, 4].map(i => `<circle cx="110" cy="${85 + i * 40 + 22 * Math.sin(ph(110, t))}" r="8"/>`).join('');
+});
+</script>
+</body>
+</html>

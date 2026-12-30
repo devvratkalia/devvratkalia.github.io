@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Antenna Gain? dBi, Beam Width and EIRP</title>
+<meta name="description" content="Turn up the gain and watch the beam squeeze. What dBi really measures, how gain and beam width trade off and what EIRP means.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/antenna-gain.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/antenna-gain.html">
+<meta property="og:title" content="Antenna gain: more signal from the same power">
+<meta property="og:description" content="Turn up the gain and watch the beam squeeze. What dBi really measures, how gain and beam width trade off and what EIRP means.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Antenna gain: more signal from the same power", "description": "Turn up the gain and watch the beam squeeze. What dBi really measures, how gain and beam width trade off and what EIRP means.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/antenna-gain.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "Antenna gain: more signal from the same power", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/antenna-gain.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>Antenna gain: more signal from the same power</h1>
+<form onsubmit="return false">
+<p class="try">I feed <label><input id="p" inputmode="decimal" value="1" data-min="0.001" data-max="1000" data-q="" aria-label="Transmitter power in watts"> <b>watt</b></label> into an antenna.</p>
+<label class="drag">Its gain<input type="range" id="g" min="0" max="30" step="0.5" value="12"></label>
+
+</form>
+<dl class="answer" aria-live="polite"><div><dt>as strong, in its best direction</dt><dd id="x">&nbsp;</dd></div><div><dt>would be needed from an all-round antenna</dt><dd id="eirp">&nbsp;</dd></div><div><dt>rough width of the beam</dt><dd id="w">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><circle cx="300" cy="165" r="60" fill="none" stroke="#e9f2fa" stroke-width="2.5" stroke-dasharray="8 7"/><path id="lobe" fill="#6fe3b8" fill-opacity=".4" stroke="#6fe3b8" stroke-width="4"/><circle cx="300" cy="165" r="7" fill="#ff9b5e"/><text x="300" y="265" text-anchor="middle">all round</text></svg>
+</header>
+<main class="in body">
+<p>An antenna has no battery. It cannot make a signal stronger. What it can do is stop wasting it on directions nobody is in.</p>
+<p>Think of a bare bulb and a torch. The same bulb, with a mirror behind it, lights one spot far more brightly and leaves the rest dark. Gain tells you how much brighter that spot is.</p>
+<h2>Compared with what?</h2>
+<ul><li><b>dBi</b> compares with an imaginary antenna that sends equally in every direction.</li><li><b>dBd</b> compares with a real dipole, which already has 2.15 dBi. Some sellers quote whichever number is larger, so check the letter.</li></ul>
+<h2>Gain costs you width</h2>
+<p>Every time the gain goes up 3 dB, the beam covers about half the sky it did before. At 30 dBi it is around 5 degrees wide. The mast must not sway more than that, and you must <a href="aiming-dishes.html">aim it with care</a>. For someone moving about, less gain is often better.</p>
+<h2>Where gain comes from</h2>
+<p>Size, measured in wavelengths. Twice the width of a dish gives 6 dB more. So does the same dish at twice the frequency. No small antenna has high gain at a low frequency, whatever the box says.</p>
+<p>It works in both directions. The same gain that sends your signal further also helps you hear, and it is deaf to noise from the side.</p>
+<h2>EIRP: what the law looks at</h2>
+<p class="sum">EIRP = transmitter power − cable loss + antenna gain</p>
+<p>It means effective isotropic radiated power: how strong an all-round transmitter would have to be to match yours in its best direction. 1 watt into 20 dBi is 100 watts EIRP. Many licences limit this figure, so a bigger antenna may mean turning the power down.</p>
+<h2>Gain is not the whole story</h2>
+<p>An antenna also turns some power into heat. Gain already counts that. <b>Directivity</b> does not. The ratio of the two is the <b>efficiency</b>.</p>
+<aside class="app">
+<h2>Give the gain something to do</h2>
+<p>Put your antenna’s gain into the app’s link budget and see how much signal is left at the far end, hills and rain included. Part of Pro.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="beam-steering.html">Antenna arrays and beam steering</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+Lesson.start(v => {
+  const g = 10 ** (v.g / 10), W = v.p * g, w = Math.min(360, Math.sqrt(29000 / g));
+  put('#x', g < 10 ? +g.toFixed(1) + ' \u00d7' : Math.round(+g.toPrecision(3)).toLocaleString('en') + ' \u00d7', 'good');
+  put('#eirp', W >= 1000 ? +(W / 1000).toPrecision(3) + ' kW' : W >= 1 ? +W.toPrecision(3) + ' W' : +(W * 1000).toPrecision(3) + ' mW');
+  put('#w', v.g < 3 ? 'very wide' : 'about ' + (w < 10 ? w.toFixed(1) : Math.round(w)) + '°');
+  document.querySelector('.drag').firstChild.textContent = 'Its gain: ' + v.g + ' dBi';
+  // Drawn so the green shape keeps the area of the dashed circle.
+  const k = v.g / 30, len = 60 + 780 * k ** 1.15, fat = 3600 / len;
+  $('#lobe').setAttribute('d', v.g < .3 ? 'M240 165A60 60 0 1 0 360 165A60 60 0 1 0 240 165Z' : `M${300 - 60 * (1 - k)} 165C${300 - 60 * (1 - k)} ${165 - fat * 1.32} ${300 + len} ${165 - fat * 1.32} ${300 + len} 165S${300 - 60 * (1 - k)} ${165 + fat * 1.32} ${300 - 60 * (1 - k)} 165Z`);
+});
+</script>
+</body>
+</html>

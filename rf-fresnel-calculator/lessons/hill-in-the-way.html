@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Link Blocked by a Hill: What Actually Fixes It</title>
+<meta name="description" content="See how much signal one hill costs a radio link, and which of the four fixes is worth trying: a taller mast, another frequency, a relay or a drone.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/hill-in-the-way.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/hill-in-the-way.html">
+<meta property="og:title" content="There’s a hill in the way. Now what?">
+<meta property="og:description" content="See how much signal one hill costs a radio link, and which of the four fixes is worth trying: a taller mast, another frequency, a relay or a drone.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "There’s a hill in the way. Now what?", "description": "See how much signal one hill costs a radio link, and which of the four fixes is worth trying: a taller mast, another frequency, a relay or a drone.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/hill-in-the-way.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "There’s a hill in the way. Now what?", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/hill-in-the-way.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>There’s a hill in the way. Now what?</h1>
+<form onsubmit="return false">
+<p class="try">The top of the hill is <label><input id="h" inputmode="decimal" value="15" data-min="-100" data-max="500" data-q="m" aria-label="How far the hill stands above the straight line"> <b>m</b></label> above the straight line between my antennas. It’s <label><input id="a" inputmode="decimal" value="2" data-min="0.05" data-max="99" data-q="km" aria-label="Distance from me to the hill"> <b>km</b></label> from me, on a link of <label><input id="d" inputmode="decimal" value="6" data-min="0.1" data-max="100" data-q="km" aria-label="Link length"> <b>km</b></label>, at <label><input id="f" inputmode="decimal" value="2.4" data-min="0.05" data-max="90" data-q="" aria-label="Frequency in gigahertz"> <b>GHz</b></label>.</p>
+
+<p class="units"><button type="button" data-u="km" aria-pressed="true">Metric</button><button type="button" data-u="us" aria-pressed="false">Feet and miles</button></p>
+</form>
+<dl class="answer" aria-live="polite"><div><dt>lost at the hill</dt><dd id="loss">&nbsp;</dd></div><div><dt>of the power gets past it</dt><dd id="left">&nbsp;</dd></div><div><dt>to raise both antennas for a clear path</dt><dd id="mast">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><path id="land" fill="#0b2138"/><path id="zone" fill="#6fe3b8" fill-opacity=".28"/><path id="ray" stroke="#e9f2fa" stroke-width="2.5" stroke-dasharray="9 7" fill="none"/><path id="poles" stroke="#ff9b5e" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+</header>
+<main class="in body">
+<p>Type a minus figure for a hill that stays below the line. You will see that it still costs something until 60% of the Fresnel zone is free.</p>
+<p>A hill does not cut a signal off like a switch. Some of it bends over the top, which is called diffraction. A hill that just touches the line takes about 6 dB, three quarters of the power. After that every metre hurts.</p>
+<h2>Four ways past it, cheapest first</h2>
+<ol><li><b>Move an antenna.</b> A few metres sideways can go around a roof or a single tree. It costs nothing, so try it first.</li>
+<li><b>Go higher.</b> Good when you are short by a few metres. When the answer is a hundred metres, it is the wrong fix.</li>
+<li><b>Put a relay on the hill.</b> The hill that blocks the link is usually the best place on the map to see both ends. A small solar relay up there often beats two big masts.</li>
+<li><b>Lift a repeater by drone.</b> Good for an afternoon, a search or an event. It lasts as long as the battery, and many countries need a permit above about 120 m (400 ft).</li></ol>
+<h2>Does changing frequency help?</h2>
+<p>It depends on whether the two antennas can see each other.</p>
+<ul><li><b>They can,</b> but the hill sits inside the zone: a higher frequency has a narrower zone and may slip past.</li><li><b>They can’t:</b> a higher frequency makes it worse, because short waves bend less. A lower one gets more over the top. Try 0.4 and then 5.8 in the sentence above.</li></ul>
+<p class="src">The loss uses the single knife-edge method in Recommendation ITU-R P.526. A real, rounded hill usually costs more.</p>
+<aside class="app">
+<h2>Let the app find the way round</h2>
+<p>When a link is blocked, RF Fresnel Calculator tells you which fix would work on your real terrain: how much taller, which band, or where a relay or drone should go. Reading the advice is free with ads. Placing a relay needs the Max plan.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="link-budget.html">Will the signal be strong enough?</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+const s = Lesson.start((v, show) => {
+  if (v.a > v.d * .98) v.a = v.d * .98;
+  const b = v.d - v.a, z = zone(v.a, b, v.f), n = v.h / z * Math.SQRT2;
+  const J = n > -.78 ? Math.max(0, 6.9 + 20 * log10(Math.sqrt((n - .1) ** 2 + 1) + n - .1)) : 0;
+  const share = 100 * 10 ** (-J / 10), up = v.h + .6 * z;
+  put('#loss', J.toFixed(1) + ' dB', J < 1.5 ? 'good' : 'bad');
+  put('#left', share >= 1 ? Math.round(share) + '%' : share >= .01 ? share.toFixed(2) + '%' : 'under 0.01%');
+  put('#mast', up > 0 ? show(up, 'm') : 'already clear', up > 0 ? '' : 'good');
+  const k = 85 / Math.max(Math.abs(v.h), z, 1), x = 120 + 960 * v.a / v.d, y = 150 - v.h * k, w = 210;
+  $('#land').setAttribute('d', `M0 330V292H${x - w}C${x - w * .45} 292 ${x - w * .3} ${y} ${x} ${y}S${x + w * .45} 292 ${x + w} 292H1200V330Z`);
+  let top = '', low = '';
+  for (let i = 0; i <= 60; i++) { const p = v.d * i / 60, e = i % 60 ? .6 * zone(p, v.d - p, v.f) * k : 0, X = 120 + 16 * i; top += (i ? 'L' : 'M') + X + ' ' + (150 - e); low = 'L' + X + ' ' + (150 + e) + low; }
+  $('#zone').setAttribute('d', top + low + 'Z');
+  $('#zone').setAttribute('fill', up > 0 ? '#ff9b5e' : '#6fe3b8');
+  $('#ray').setAttribute('d', 'M120 150H1080');
+  $('#poles').setAttribute('d', 'M120 292V150M1080 292V150');
+});
+</script>
+</body>
+</html>

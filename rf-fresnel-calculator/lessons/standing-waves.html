@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standing Waves and SWR Explained, With a Live Calculator</title>
+<meta name="description" content="Change the antenna’s impedance and watch the wave on the cable stand still. What SWR means, how much power comes back and when to worry.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/standing-waves.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/standing-waves.html">
+<meta property="og:title" content="Standing waves and SWR">
+<meta property="og:description" content="Change the antenna’s impedance and watch the wave on the cable stand still. What SWR means, how much power comes back and when to worry.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Standing waves and SWR", "description": "Change the antenna’s impedance and watch the wave on the cable stand still. What SWR means, how much power comes back and when to worry.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/standing-waves.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "Standing waves and SWR", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/standing-waves.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>Standing waves and SWR</h1>
+<form onsubmit="return false">
+<p class="try">My cable is <label><input id="z" inputmode="decimal" value="50" data-min="1" data-max="1000" data-q="" aria-label="Cable impedance in ohms"> <b>ohms</b></label>. My antenna looks like <label><input id="r" inputmode="decimal" value="150" data-min="0" data-max="5000" data-q="" aria-label="Antenna resistance in ohms"> <b>ohms</b></label>, with <label><input id="x" inputmode="decimal" value="0" data-min="-5000" data-max="5000" data-q="" aria-label="Antenna reactance in ohms"> <b>ohms</b></label> of reactance.</p>
+
+
+</form>
+<dl class="answer" aria-live="polite"><div><dt>standing wave ratio</dt><dd id="swr">&nbsp;</dd></div><div><dt>of the power is sent back</dt><dd id="back">&nbsp;</dd></div><div><dt>return loss</dt><dd id="rl">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><path id="env" fill="#6fe3b8" fill-opacity=".16"/><path id="fwd" fill="none" stroke="#e9f2fa" stroke-width="2.5"/><path id="rev" fill="none" stroke="#ffcf9e" stroke-width="2.5"/><path id="tot" fill="none" stroke="#6fe3b8" stroke-width="5"/><path stroke="#ff9b5e" stroke-width="9" stroke-linecap="round" d="M1130 60V270"/><text x="100" y="34">radio</text><text x="1110" y="34" text-anchor="end">antenna</text><text x="100" y="318">forward</text><text x="270" y="318" style="fill:#ffcf9e">reflected</text><text x="455" y="318" style="fill:#6fe3b8">the two together</text></svg>
+</header>
+<main class="in body">
+<p>Shake a rope tied to a wall and the shake comes back. A cable does the same when the antenna at its end does not match it. Part of the wave turns round and heads home.</p>
+<p>Now two waves run through the same cable in opposite directions. Where they agree the voltage is high, where they disagree it is low, and those places <b>do not move</b>. That is a standing wave. Set the antenna to 50 ohms and no reactance and it disappears: everything flows one way.</p>
+<h2>SWR in one line</h2>
+<p class="sum">SWR = highest voltage on the cable ÷ lowest voltage</p>
+<p>1 is perfect. With no reactance it is just the ratio of the two impedances: a 100 ohm antenna on 50 ohm cable gives 2. So does a 25 ohm one.</p>
+<div class="roll" tabindex="0" role="region" aria-label="SWR table"><table><thead><tr><th scope="col">SWR</th><th scope="col">Power sent back</th><th scope="col">Return loss</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row">1.2</th><td>0.8%</td><td>21 dB</td><td>Nothing. Go and use it</td></tr><tr><th scope="row">1.5</th><td>4.0%</td><td>14 dB</td><td>Good</td></tr><tr><th scope="row">2</th><td>11.1%</td><td>10 dB</td><td>Fine for most radios</td></tr><tr><th scope="row">3</th><td>25.0%</td><td>6 dB</td><td>Find out why</td></tr><tr><th scope="row">10</th><td>66.9%</td><td>2 dB</td><td>Don’t transmit</td></tr></tbody></table></div>
+<h2>Impedance, quickly</h2>
+<p>Impedance is how much voltage it takes to push a certain current. The <b>resistance</b> part is useful: it is where the power goes out. The <b>reactance</b> part only stores energy and hands it back. An antenna that is too long shows positive reactance, one that is too short shows negative. At resonance it is zero.</p>
+<h2>What a bad SWR really does</h2>
+<ul><li>It does not throw away all of the reflected power. Much of it bounces back up from the radio’s end. But each trip costs a little more in the cable.</li><li>Most modern transmitters turn themselves down above an SWR of 2 or 3, to protect themselves. That is usually the real loss.</li><li>A <b>low</b> SWR does not prove the antenna is good. A resistor has a perfect SWR and sends nothing. A long lossy cable hides a bad antenna too, so measure at the antenna if you can.</li></ul>
+<h2>Putting it right</h2>
+<p>Check the connectors for water first. Then trim or lengthen the antenna. If its resistance is simply different, use a matching network or transformer. A tuner at the radio keeps the radio happy but leaves the standing wave on the cable.</p>
+<aside class="app">
+<h2>Next: is the link itself any good?</h2>
+<p>With the antenna matched, RF Fresnel Calculator tells you whether the ground in between will let the signal through. Checking a link is free with ads.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="polarization.html">What is polarization?</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+let g = .5, a = 0;
+Lesson.start(v => {
+  const n = [v.r - v.z, v.x], d = [v.r + v.z, v.x], q = d[0] ** 2 + d[1] ** 2, re = (n[0] * d[0] + n[1] * d[1]) / q, im = (n[1] * d[0] - n[0] * d[1]) / q;
+  g = Math.min(.9999, Math.hypot(re, im)); a = Math.atan2(im, re);
+  const s = (1 + g) / (1 - g);
+  put('#swr', s > 99 ? 'over 99' : s.toFixed(s < 10 ? 2 : 0), s <= 2 ? 'good' : 'bad');
+  put('#back', (100 * g * g).toFixed(g * g < .1 ? 1 : 0) + '%');
+  put('#rl', g < .001 ? 'over 60 dB' : (-20 * log10(g)).toFixed(1) + ' dB');
+});
+const K = 2 * Math.PI / 400, U = x => K * (1130 - x), A = 58;
+moving(t => {
+  const w = 2 * Math.PI * t * .5, peak = x => A * Math.sqrt(1 + g * g + 2 * g * Math.cos(2 * U(x) - a));
+  $('#env').setAttribute('d', line(40, 1130, x => 165 - peak(x)) + line(-1130, -40, x => 165 + peak(-x)).replace('M', 'L').replace(/L-/g, 'L') + 'Z');
+  $('#fwd').setAttribute('d', line(40, 1130, x => 165 - A * Math.cos(w + U(x))));
+  $('#rev').setAttribute('d', line(40, 1130, x => 165 - A * g * Math.cos(w - U(x) + a)));
+  $('#tot').setAttribute('d', line(40, 1130, x => 165 - A * (Math.cos(w + U(x)) + g * Math.cos(w - U(x) + a))));
+});
+</script>
+</body>
+</html>

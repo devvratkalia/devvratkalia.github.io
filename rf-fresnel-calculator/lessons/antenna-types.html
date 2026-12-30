@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Types of Antennas and How They Work: Dipole, Yagi, Patch, Dish</title>
+<meta name="description" content="Compare nine kinds of antenna: how each one works, where it sends its signal, its usual gain and what it is good for.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/antenna-types.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/antenna-types.html">
+<meta property="og:title" content="Types of antenna, and how each one works">
+<meta property="og:description" content="Compare nine kinds of antenna: how each one works, where it sends its signal, its usual gain and what it is good for.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Types of antenna, and how each one works", "description": "Compare nine kinds of antenna: how each one works, where it sends its signal, its usual gain and what it is good for.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/antenna-types.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "Types of antenna, and how each one works", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/antenna-types.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>Types of antenna, and how each one works</h1>
+<form onsubmit="return false">
+<p class="try">Pick an antenna and see where its signal goes.</p>
+<div class="pick" role="group" aria-label="Antenna"><span>Antenna</span><button type="button" data-k="k" data-v="dipole">Dipole, upright</button><button type="button" data-k="k" data-v="whip">Whip</button><button type="button" data-k="k" data-v="collinear">Collinear</button><button type="button" data-k="k" data-v="loop">Small loop</button><button type="button" data-k="k" data-v="yagi">Yagi</button><button type="button" data-k="k" data-v="patch">Patch</button><button type="button" data-k="k" data-v="helix">Helix</button><button type="button" data-k="k" data-v="horn">Horn</button><button type="button" data-k="k" data-v="dish">Dish</button></div>
+
+</form>
+<dl class="answer" aria-live="polite"><div><dt>usual gain</dt><dd id="gain">&nbsp;</dd></div><div><dt>where it sends</dt><dd id="beam">&nbsp;</dd></div><div><dt>good for</dt><dd id="job">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><g id="pic" transform="translate(35 0)" stroke="#e9f2fa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"></g><g id="pol"></g><text x="560" y="318" text-anchor="middle">seen from above</text><text x="960" y="318" text-anchor="middle">seen from the side</text></svg>
+</header>
+<main class="in body">
+<p>Every antenna does one job: it turns current in a wire into a wave, and back. They differ in where they send it. No antenna adds power. It can only take it from some directions and give it to others.</p>
+<h2>Wires and whips</h2>
+<p><b>Dipole.</b> Two arms, half a wave from tip to tip. Current sloshing between them makes the wave. Level, it favours its two broad sides. Upright, it covers all round.</p>
+<p><b>Quarter-wave whip.</b> Half a dipole, with a car roof or a few radial wires acting as a mirror for the other half. Simple, and needs that surface underneath.</p>
+<p><b>Collinear.</b> Several dipoles stacked in one tube and fed in step. They squeeze the signal down from the sky and up from the ground, out to the horizon. This is the white stick on repeaters and LoRa gateways.</p>
+<p><b>Small loop.</b> A ring much smaller than a wave. It works with the magnetic field. Handy for receiving and for finding direction, because it has two sharp blind spots.</p>
+<h2>Antennas that point</h2>
+<p><b>Yagi.</b> Only one element is connected. A slightly longer rod behind it pushes the wave forward, and slightly shorter ones in front pull it along. Each re-sends what it picks up a moment late, and the delays add up in one direction. This is the classic roof TV antenna.</p>
+<p><b>Patch, or panel.</b> A flat metal square over a metal sheet. The wave leaks out round its edges, away from the sheet. Thin, cheap and easy to print, so it is in phones, GPS receivers and Wi-Fi panels.</p>
+<p><b>Helix.</b> A wire wound like a spring, about a wave around each turn. It sends a corkscrew wave out of its end, which suits satellites.</p>
+<p><b>Horn.</b> A metal pipe that opens out gently, so the wave slides into the air instead of bouncing back. Very predictable, so it is used to measure other antennas and to feed dishes.</p>
+<p><b>Dish.</b> A mirror. Its curve is a parabola, which sends everything from one point out in parallel. The bigger it is compared with the wave, the tighter the beam. Links, satellites and radio telescopes use it.</p>
+<h2>Which one do I want?</h2>
+<ul><li>People all around you, or you move about: a whip or a collinear.</li><li>One fixed place far away: a Yagi below about 1 GHz, a panel or dish above.</li><li>A satellite passing overhead: something circular, such as a helix.</li></ul>
+<p>The shapes in the picture are simplified. A real antenna’s data sheet has its measured pattern.</p>
+<aside class="app">
+<h2>Try your antenna on a real map</h2>
+<p>RF Fresnel Calculator’s coverage view shows the area an all-round antenna reaches over real hills. With the Max plan you can set the direction and beam width of a sector antenna too.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="antenna-gain.html">Antenna gain: more signal from the same power</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+const G = (w, s = .1, b = .06) => a => { const q = Math.abs(((a + 540) % 360) - 180); return Math.max(Math.exp(-2.77 * (q / w) ** 2), q > w ? s * Math.abs(Math.cos(q * Math.PI / 40)) : 0, b); };
+const S = a => Math.abs(Math.sin(a * Math.PI / 180)), C = a => Math.abs(Math.cos(a * Math.PI / 180)), sky = f => a => { const e = ((a % 360) + 360) % 360; return e > 180 ? 0 : f(e > 90 ? 180 - e : e); };
+const T = {
+  dipole: ['2.15 dBi', 'all round', 'simple, all purposes', () => 1, C, 'M190 60V155M190 175V270M190 165H280'],
+  whip: ['0 to 5 dBi', 'all round, upwards a little', 'cars, handhelds', () => 1, sky(e => Math.cos(Math.PI / 2 * Math.sin(e * Math.PI / 180)) / Math.max(.02, Math.cos(e * Math.PI / 180))), 'M190 70V235M110 240H270M190 240L130 285M190 240L250 285'],
+  collinear: ['5 to 9 dBi', 'all round, flat to the horizon', 'repeaters, LoRa gateways', () => 1, a => Math.max(Math.exp(-2.77 * (((a + 90) % 180 - 90) / 18) ** 2), .08), 'M190 40V95M190 110V165M190 180V235M190 250V290'],
+  loop: ['below 0 dBi', 'two sides, two blind spots', 'direction finding', C, () => 1, 'M190 80A75 75 0 1 1 189 80M175 230V285M205 230V285'],
+  yagi: ['7 to 15 dBi', 'one way, about 30 to 60° wide', 'TV, long links below 1 GHz', G(44, .1, .05), G(56, .1, .05), 'M70 165H320M80 90V240M130 100V155M130 175V230M180 108V222M230 112V218M280 116V214'],
+  patch: ['6 to 9 dBi', 'forward, 60 to 90° wide', 'phones, GPS, Wi-Fi panels', G(75, .06, .04), G(75, .06, .04), 'M110 80H270V250H110ZM145 118H235V212H145Z'],
+  helix: ['10 to 15 dBi', 'one way, corkscrew', 'satellites', G(42, .1, .05), G(42, .1, .05), 'M80 90V240M80 165C95 90 125 90 130 165S165 240 170 165S205 90 210 165S245 240 250 165S285 90 290 165'],
+  horn: ['10 to 25 dBi', 'one way, clean', 'measuring, feeding dishes', G(24, .04, .03), G(24, .04, .03), 'M70 145H150L300 80V250L150 185H70Z'],
+  dish: ['20 to 50 dBi', 'a pencil beam, a few degrees', 'radio links, satellites', G(7, .06, .03), G(7, .06, .03), 'M130 60Q30 165 130 270M68 165H200M130 60L200 165L130 270M80 200V290']};
+const polar = (x, f) => { let d = ''; for (let a = 0; a <= 360; a += 1.5) { const r = 12 + 118 * f(a), q = a * Math.PI / 180; d += (d ? 'L' : 'M') + (x + r * Math.cos(q)).toFixed(1) + ' ' + (150 - r * Math.sin(q)).toFixed(1); } return `<circle cx="${x}" cy="150" r="130" fill="none" stroke="#e9f2fa" stroke-opacity=".3"/><path d="${d}Z" fill="#6fe3b8" fill-opacity=".4" stroke="#6fe3b8" stroke-width="3"/><circle cx="${x}" cy="150" r="5" fill="#ff9b5e"/>`; };
+Lesson.start(v => {
+  const t = T[v.k];
+  put('#gain', t[0]); put('#beam', t[1], 'word'); put('#job', t[2], 'word');
+  $('#pic').innerHTML = `<path d="${t[5]}"/>`;
+  $('#pol').innerHTML = polar(560, t[3]) + polar(960, t[4]);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Electromagnetic Spectrum, Explained With a Slider</title>
+<meta name="description" content="Slide from the longest radio waves through light to gamma rays. See the wavelength, the band’s name and what each part is used for.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/em-spectrum.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/em-spectrum.html">
+<meta property="og:title" content="The electromagnetic spectrum">
+<meta property="og:description" content="Slide from the longest radio waves through light to gamma rays. See the wavelength, the band’s name and what each part is used for.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "The electromagnetic spectrum", "description": "Slide from the longest radio waves through light to gamma rays. See the wavelength, the band’s name and what each part is used for.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/em-spectrum.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "The electromagnetic spectrum", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/em-spectrum.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>The electromagnetic spectrum</h1>
+<form onsubmit="return false">
+<p class="try">Radio, heat, light and X-rays are all the same thing: electromagnetic waves. Only the frequency differs.</p>
+<label class="drag">Frequency<input type="range" id="l" min="3.5" max="20.5" step="0.01" value="8"></label>
+
+</form>
+<dl class="answer" aria-live="polite"><div><dt>from one crest to the next</dt><dd id="wave">&nbsp;</dd></div><div><dt>swings every second</dt><dd id="freq">&nbsp;</dd></div><div><dt>what we call it</dt><dd id="band">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><g id="strip"></g><path id="w" fill="none" stroke="#6fe3b8" stroke-width="4"/><path id="mark" stroke="#ff9b5e" stroke-width="5"/><text id="use" x="600" y="318" text-anchor="middle"></text></svg>
+</header>
+<main class="in body">
+<p>Slide to the right and the waves get shorter and faster. That one change turns a signal that follows the ground for hundreds of kilometres into light, and then into rays that pass through your hand.</p>
+<h2>One rule ties it together</h2>
+<p class="sum">wavelength = speed of light ÷ frequency</p>
+<p>Every one of these waves travels at the same speed in empty space: about 300,000 km a second. So if you know the frequency, you know the length. A handy form for radio: <b>300 divided by the frequency in MHz gives the wavelength in metres.</b> At 100 MHz, in the FM band, that is 3 metres.</p>
+<h2>The radio part, by name</h2>
+<div class="roll" tabindex="0" role="region" aria-label="Radio bands"><table class="words"><thead><tr><th scope="col">Band</th><th scope="col">Frequency</th><th scope="col">Wavelength</th><th scope="col">Where you meet it</th></tr></thead><tbody>
+<tr><th scope="row">LF</th><td>30 to 300 kHz</td><td>10 to 1 km</td><td class="w">Time signals, long wave</td></tr>
+<tr><th scope="row">MF</th><td>0.3 to 3 MHz</td><td>1 km to 100 m</td><td class="w">AM broadcast</td></tr>
+<tr><th scope="row">HF</th><td>3 to 30 MHz</td><td>100 to 10 m</td><td class="w">Short wave, ships, amateurs</td></tr>
+<tr><th scope="row">VHF</th><td>30 to 300 MHz</td><td>10 to 1 m</td><td class="w">FM radio, aircraft, marine</td></tr>
+<tr><th scope="row">UHF</th><td>0.3 to 3 GHz</td><td>1 m to 10 cm</td><td class="w">Phones, TV, LoRa, GPS, Wi-Fi</td></tr>
+<tr><th scope="row">SHF</th><td>3 to 30 GHz</td><td>10 to 1 cm</td><td class="w">Fast Wi-Fi, radar, satellites, links</td></tr>
+<tr><th scope="row">EHF</th><td>30 to 300 GHz</td><td>10 to 1 mm</td><td class="w">Millimetre waves, car radar</td></tr></tbody></table></div>
+<h2>Why the length matters so much</h2>
+<ul><li><b>Antennas are sized to it.</b> A good simple antenna is about half a wavelength long.</li><li><b>Obstacles are measured against it.</b> A wave takes little notice of things much smaller than itself, and is blocked or reflected by things much larger.</li><li><b>Higher means more room.</b> There is far more spectrum between 5 and 6 GHz than in everything below 300 MHz, which is why fast data moved up.</li></ul>
+<p>Radio waves do not have the energy to break up atoms, however strong they are. That begins in the ultraviolet. A powerful transmitter can still heat you, so keep away from its antenna.</p>
+<aside class="app">
+<h2>See what your band does on real ground</h2>
+<p>Pick a frequency in RF Fresnel Calculator and see how it copes with the hills between two places. Checking a link is free with ads.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="radio-waves.html">How a radio wave works</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+const BANDS = [[3e3, 'VLF radio', 'submarines'], [3e4, 'LF radio', 'time signals'], [3e5, 'MF radio', 'AM broadcast'], [3e6, 'HF radio', 'short wave round the world'], [3e7, 'VHF radio', 'FM radio and aircraft'], [3e8, 'UHF radio', 'phones, TV, GPS and Wi-Fi'], [3e9, 'SHF, microwaves', 'radar, satellites and radio links'], [3e10, 'EHF, millimetre waves', 'car radar and very fast links'], [3e11, 'infrared', 'heat and remote controls'], [4e14, 'visible light', 'everything you see'], [7.9e14, 'ultraviolet', 'sunburn'], [3e16, 'X-rays', 'seeing bones'], [3e19, 'gamma rays', 'radioactivity and cancer treatment']];
+const at = l => 60 + 1080 * (l - 3.5) / 17.3, INK = ['#1f4f75', '#2a6a8f', '#1f4f75', '#2a6a8f', '#1f4f75', '#2a6a8f', '#1f4f75', '#2a6a8f', '#8a4b45', 'url(#rain)', '#5b4a8a', '#45608a', '#33475f'];
+$('#strip').innerHTML = '<defs><linearGradient id="rain"><stop offset="0" stop-color="#e5503c"/><stop offset=".4" stop-color="#f3d34a"/><stop offset=".65" stop-color="#4fc36a"/><stop offset="1" stop-color="#5a5ae0"/></linearGradient></defs>' + BANDS.map((b, i) => { const a = at(Math.log10(b[0])), z = at(i + 1 < BANDS.length ? Math.log10(BANDS[i + 1][0]) : 20.8); return `<rect x="${a}" y="30" width="${z - a}" height="70" fill="${INK[i]}"/>`; }).join('') + '<text x="310" y="74" text-anchor="middle">radio</text><text x="660" y="74" text-anchor="middle">heat</text><text x="960" y="74" text-anchor="middle">X, gamma</text>';
+let len = 60;
+Lesson.start(v => {
+  const f = 10 ** v.l, b = BANDS.filter(x => x[0] <= f * 1.0001).pop();
+  put('#wave', metres(299792458 / f));
+  const [k, u] = f < 1e6 ? [1e3, 'kHz'] : f < 1e9 ? [1e6, 'MHz'] : f < 1e12 ? [1e9, 'GHz'] : f < 1e15 ? [1e12, 'THz'] : f < 1e18 ? [1e15, 'PHz'] : [1e18, 'EHz'];
+  put('#freq', +(f / k).toPrecision(3) + ' ' + u);
+  put('#band', b[1], 'good');
+  $('#use').textContent = b[2];
+  $('#mark').setAttribute('d', `M${at(v.l)} 20V110`);
+  len = 420 * (14 / 420) ** ((v.l - 3.5) / 17);
+});
+moving(t => $('#w').setAttribute('d', line(60, 1140, x => 205 - 62 * Math.sin(2 * Math.PI * (x / len - t * .6)), Math.min(6, len / 12))));
+</script>
+</body>
+</html>

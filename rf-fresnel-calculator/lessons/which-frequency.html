@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Frequency for a Point-to-Point Link? 2.4 to 60 GHz Compared</title>
+<meta name="description" content="Compare 2.4, 5.8, 11, 18, 24 and 60 GHz for your distance: how much space each needs, what rain takes, and which are worth considering.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/which-frequency.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/which-frequency.html">
+<meta property="og:title" content="Which frequency should I use?">
+<meta property="og:description" content="Compare 2.4, 5.8, 11, 18, 24 and 60 GHz for your distance: how much space each needs, what rain takes, and which are worth considering.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Which frequency should I use?", "description": "Compare 2.4, 5.8, 11, 18, 24 and 60 GHz for your distance: how much space each needs, what rain takes, and which are worth considering.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/which-frequency.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "Which frequency should I use?", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/which-frequency.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>Which frequency should I use?</h1>
+<form onsubmit="return false">
+<p class="try">My link is <label><input id="d" inputmode="decimal" value="5" data-min="0.1" data-max="60" data-q="km" aria-label="Link length"> <b>km</b></label> long, and in a downpour it rains <label><input id="R" inputmode="decimal" value="42" data-min="0" data-max="200" data-q="" aria-label="Rain rate in millimetres an hour"> <b>mm an hour</b></label>.</p>
+
+<p class="units"><button type="button" data-u="km" aria-pressed="true">Metric</button><button type="button" data-u="us" aria-pressed="false">Feet and miles</button></p>
+</form>
+<dl class="answer" aria-live="polite"><div><dt>to keep clear in the middle at 2.4 GHz</dt><dd id="low">&nbsp;</dd></div><div><dt>to keep clear in the middle at 60 GHz</dt><dd id="high">&nbsp;</dd></div><div><dt>loses more than 20 dB to that rain</dt><dd id="stop">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><g id="bars"></g></svg>
+</header>
+<main class="in body">
+<p>Low frequencies are forgiving. High frequencies are fast. Almost every choice comes down to that.</p>
+<h2>What changes as you go up</h2>
+<ul><li><b>The zone gets thinner,</b> so the link fits through smaller gaps and over lower roofs.</li><li><b>There is more room for data,</b> because the channels are wider.</li><li><b>Dishes get sharper.</b> The same dish has more gain, and is harder to aim.</li><li><b>Obstacles get harder.</b> Below 1 GHz some signal bends round a hill or gets through a few trees. At 24 GHz one leafy tree can end the link.</li><li><b>Rain starts to matter</b> at about 10 GHz, and rules above 20.</li></ul>
+<h2>A place to start</h2>
+<div class="roll" tabindex="0" role="region" aria-label="Frequency guide"><table class="words"><thead><tr><th scope="col">Band</th><th scope="col">Often used for</th><th scope="col">Watch out for</th></tr></thead><tbody>
+<tr><th scope="row">Below 1 GHz</th><td class="w">Sensors, LoRa, telemetry, long reach with little data</td><td class="w">A wide zone, slow data</td></tr>
+<tr><th scope="row">2.4 GHz</th><td class="w">Cheap links, Wi-Fi bridges</td><td class="w">Crowded in towns</td></tr>
+<tr><th scope="row">5 GHz</th><td class="w">Internet links over a few to tens of kilometres</td><td class="w">Needs a clear view, and gives way to radar on some channels</td></tr>
+<tr><th scope="row">11 to 24 GHz</th><td class="w">Fast, dependable links between masts</td><td class="w">Rain, and usually a licence</td></tr>
+<tr><th scope="row">60 GHz</th><td class="w">Very fast links across a street or a campus</td><td class="w">The air itself absorbs it: about 15 dB for every kilometre</td></tr></tbody></table></div>
+<h2>Rain, on a 5 km link</h2>
+<div class="roll" tabindex="0" role="region" aria-label="Rain and zone table"><table><caption>In rain of 42 mm an hour, with vertical antennas</caption><thead><tr><th scope="col">Band</th><th scope="col">Zone radius, middle</th><th scope="col">Lost to rain</th></tr></thead><tbody><tr><th scope="row">2.4 GHz</th><td>12.5 m</td><td>0.0 dB</td></tr><tr><th scope="row">5.8 GHz</th><td>8.0 m</td><td>0.6 dB</td></tr><tr><th scope="row">11 GHz</th><td>5.8 m</td><td>5.4 dB</td></tr><tr><th scope="row">18 GHz</th><td>4.6 m</td><td>12.7 dB</td></tr><tr><th scope="row">24 GHz</th><td>4.0 m</td><td>18.7 dB</td></tr><tr><th scope="row">60 GHz</th><td>2.5 m</td><td>47.0 dB</td></tr></tbody></table></div>
+<p>Which bands you may use, and how strongly, is up to your country’s regulator. Look that up before you buy anything.</p>
+<p class="src">Rain loss follows Recommendations ITU-R P.838 and P.530.</p>
+<aside class="app">
+<h2>Compare bands on your own path</h2>
+<p>In RF Fresnel Calculator you can switch the band on a link you have checked and see at once whether it still clears the ground. Live switching is part of Pro.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="lora-range.html">How far will LoRa or Meshtastic really go?</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+const RAIN = {"2.4": [0.000137, 0.996419], "5.8": [0.000401, 1.585113], "11": [0.017307, 1.161706], "18": [0.077076, 1.002505], "24": [0.14044, 0.956086], "60": [0.85152, 0.748565]};
+Lesson.start((v, show) => {
+  const lose = Object.entries(RAIN).map(([f, [k, a]]) => {
+    if (!v.R) return [+f, 0];
+    const q = .477 * v.d ** .633 * v.R ** (.073 * a) * f ** .123 - 10.579 * (1 - Math.exp(-.024 * v.d));
+    return [+f, k * v.R ** a * v.d * (q > .4 ? Math.min(2.5, 1 / q) : 2.5)];
+  }).sort((x, y) => x[0] - y[0]);
+  put('#low', show(.6 * zone(v.d / 2, v.d / 2, 2.4), 'm'));
+  put('#high', show(.6 * zone(v.d / 2, v.d / 2, 60), 'm'));
+  const gone = lose.filter(x => x[1] > 20).map(x => x[0]);
+  put('#stop', gone.length ? gone[0] + ' GHz' + (gone.length > 1 ? ' and up' : '') : 'none', gone.length ? 'bad' : 'good');
+  $('#bars').innerHTML = lose.map(([f, dB], i) => {
+    const x = 130 + i * 170, h = Math.min(150, dB * 3), z = 62 * Math.sqrt(2.4 / f);
+    return `<ellipse cx="${x + 45}" cy="66" rx="68" ry="${z / 1.4}" fill="#6fe3b8" fill-opacity=".35"/><rect x="${x + 20}" y="${290 - h}" width="50" height="${h}" fill="${dB > 20 ? '#ff9b5e' : '#e9f2fa'}"/><text x="${x + 45}" y="318" text-anchor="middle">${f} GHz</text><text x="${x + 45}" y="${280 - h}" text-anchor="middle">${dB < .5 ? 'dry' : dB.toFixed(0) + ' dB'}</text>`;
+  }).join('');
+});
+</script>
+</body>
+</html>

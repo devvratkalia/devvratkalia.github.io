@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How High Should My Antenna Be? Mast Height for a Radio Link</title>
+<meta name="description" content="Type in the length of your radio link and see how high both antennas must be over flat ground, with the Earth’s curve and the Fresnel zone included.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/antenna-height.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/antenna-height.html">
+<meta property="og:title" content="How high does my antenna need to be?">
+<meta property="og:description" content="Type in the length of your radio link and see how high both antennas must be over flat ground, with the Earth’s curve and the Fresnel zone included.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "How high does my antenna need to be?", "description": "Type in the length of your radio link and see how high both antennas must be over flat ground, with the Earth’s curve and the Fresnel zone included.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/antenna-height.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "How high does my antenna need to be?", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/antenna-height.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>How high does my antenna need to be?</h1>
+<form onsubmit="return false">
+<p class="try">My link is <label><input id="d" inputmode="decimal" value="10" data-min="0.1" data-max="100" data-q="km" aria-label="Link length"> <b>km</b></label> long, on <label><input id="f" inputmode="decimal" value="2.4" data-min="0.05" data-max="90" data-q="" aria-label="Frequency in gigahertz"> <b>GHz</b></label>. One antenna is <label><input id="a" inputmode="decimal" value="10" data-min="0" data-max="1000" data-q="m" aria-label="Height of the first antenna"> <b>m</b></label> up, the other <label><input id="b" inputmode="decimal" value="10" data-min="0" data-max="1000" data-q="m" aria-label="Height of the second antenna"> <b>m</b></label>. The ground between is flat.</p>
+
+<p class="units"><button type="button" data-u="km" aria-pressed="true">Metric</button><button type="button" data-u="us" aria-pressed="false">Feet and miles</button></p>
+</form>
+<dl class="answer" aria-live="polite"><div><dt>height needed at both ends</dt><dd id="need">&nbsp;</dd></div><div><dt>at the tightest spot</dt><dd id="room">&nbsp;</dd></div><div><dt>the furthest these two could see each other</dt><dd id="see">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><path id="land" fill="#0b2138"/><path id="zone" fill="#6fe3b8" fill-opacity=".28"/><path id="ray" stroke="#e9f2fa" stroke-width="2.5" stroke-dasharray="9 7" fill="none"/><path id="poles" stroke="#ff9b5e" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+</header>
+<main class="in body">
+<p>Higher than most people expect, even with nothing in the way. Two things eat the height you have.</p>
+<h2>The Earth gets in the way first</h2>
+<p>The ground between two antennas is not flat. It is a very shallow hill, and it is highest halfway. Over 10 km it rises about 1.5 m. Over 40 km it is more than 23 m. It grows with the square of the distance, so doubling the link makes it four times as tall.</p>
+<p>Air bends radio waves slightly downwards, which helps. The figures here use the ordinary amount of bending, which engineers call k = 4/3. On some nights it bends less, so leave something to spare.</p>
+<h2>Then the signal needs elbow room</h2>
+<p>A link also needs space around the straight line, called the <a href="../#hero">Fresnel zone</a>. Keep 60% of its radius clear. On short links this is the larger part of the height, and it shrinks as the frequency goes up.</p>
+<div class="roll" tabindex="0" role="region" aria-label="Antenna height table"><table><caption>Height needed at both ends over flat, empty ground</caption><thead><tr><th scope="col">Link</th><th scope="col">900 MHz</th><th scope="col">2.4 GHz</th><th scope="col">5.8 GHz</th></tr></thead><tbody><tr><th scope="row">1 km</th><td>5.5 m</td><td>3.4 m</td><td>2.2 m</td></tr><tr><th scope="row">5 km</th><td>12.6 m</td><td>7.9 m</td><td>5.2 m</td></tr><tr><th scope="row">10 km</th><td>18.8 m</td><td>12.1 m</td><td>8.3 m</td></tr><tr><th scope="row">20 km</th><td>30.4 m</td><td>20.9 m</td><td>15.5 m</td></tr><tr><th scope="row">40 km</th><td>58.2 m</td><td>44.8 m</td><td>37.2 m</td></tr></tbody></table></div>
+<h2>Where to spend your money</h2>
+<ul><li>Raising both ends a little beats raising one end a lot when the trouble is in the middle.</li><li>If the obstacle is close to one end, raise that end.</li><li>Standing on a hill is free height. A 5 m pole on a 40 m rise beats a 30 m mast in the valley.</li></ul>
+<p>Trees and roofs come on top of all this, and trees grow.</p>
+<aside class="app">
+<h2>Now try it on real ground</h2>
+<p>Your ground isn’t flat. RF Fresnel Calculator draws the real hills between your two sites and tells you whether the link clears them. Checking a link is free with ads.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="hill-in-the-way.html">There’s a hill in the way. Now what?</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+Lesson.start((v, show) => {
+  const N = 80, h = i => v.a + (v.b - v.a) * i / N;
+  let worst = 1e9;
+  for (let i = 1; i < N; i++) { const x = v.d * i / N; worst = Math.min(worst, h(i) - bulge(x, v.d - x) - .6 * zone(x, v.d - x, v.f)); }
+  const need = bulge(v.d / 2, v.d / 2) + .6 * zone(v.d / 2, v.d / 2, v.f);
+  put('#need', show(need, 'm'));
+  put('#room', show(Math.abs(worst), 'm') + (worst >= 0 ? ' to spare' : ' short'), worst >= 0 ? 'good' : 'bad');
+  put('#see', show(4.12 * (Math.sqrt(v.a) + Math.sqrt(v.b)), 'km'));
+  const mid = bulge(v.d / 2, v.d / 2), z = zone(v.d / 2, v.d / 2, v.f), k = 210 / Math.max(v.a, v.b, mid + z, need, 1);
+  const X = i => 120 + 960 * i / N, Y = m => 285 - m * k;
+  let land = 'M0 330V' + Y(0), top = '', low = '';
+  for (let i = 0; i <= N; i++) { const x = v.d * i / N, e = x * (v.d - x) ? .6 * zone(x, v.d - x, v.f) : 0; land += 'L' + X(i) + ' ' + Y(bulge(x, v.d - x)); top += (i ? 'L' : 'M') + X(i) + ' ' + Y(h(i) + e); low = 'L' + X(i) + ' ' + Y(h(i) - e) + low; }
+  $('#land').setAttribute('d', land + 'L1200 ' + Y(0) + 'V330Z');
+  $('#zone').setAttribute('d', top + low + 'Z');
+  $('#zone').setAttribute('fill', worst >= 0 ? '#6fe3b8' : '#ff9b5e');
+  $('#ray').setAttribute('d', `M${X(0)} ${Y(v.a)}L${X(N)} ${Y(v.b)}`);
+  $('#poles').setAttribute('d', `M${X(0)} ${Y(0)}V${Y(v.a)}M${X(N)} ${Y(0)}V${Y(v.b)}`);
+});
+</script>
+</body>
+</html>

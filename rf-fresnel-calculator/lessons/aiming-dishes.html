@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Aim a Point-to-Point Dish: Beam Width, Bearing and Tilt</title>
+<meta name="description" content="See how wide your dish’s beam is at the far end, work out the tilt, and avoid the two mistakes that leave a link 20 dB short.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/aiming-dishes.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/aiming-dishes.html">
+<meta property="og:title" content="Pointing two dishes at each other">
+<meta property="og:description" content="See how wide your dish’s beam is at the far end, work out the tilt, and avoid the two mistakes that leave a link 20 dB short.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Pointing two dishes at each other", "description": "See how wide your dish’s beam is at the far end, work out the tilt, and avoid the two mistakes that leave a link 20 dB short.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/aiming-dishes.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "Pointing two dishes at each other", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/aiming-dishes.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>Pointing two dishes at each other</h1>
+<form onsubmit="return false">
+<p class="try">My dish is <label><input id="s" inputmode="decimal" value="40" data-min="5" data-max="400" data-q="cm" aria-label="Dish diameter"> <b>cm</b></label> across, on <label><input id="f" inputmode="decimal" value="5.8" data-min="0.9" data-max="90" data-q="" aria-label="Frequency in gigahertz"> <b>GHz</b></label>. The other end is <label><input id="d" inputmode="decimal" value="5" data-min="0.05" data-max="100" data-q="km" aria-label="Distance"> <b>km</b></label> away and <label><input id="h" inputmode="decimal" value="40" data-min="-3000" data-max="3000" data-q="m" aria-label="How much higher the other end is"> <b>m</b></label> higher than me.</p>
+
+<p class="units"><button type="button" data-u="km" aria-pressed="true">Metric</button><button type="button" data-u="us" aria-pressed="false">Feet and miles</button></p>
+</form>
+<dl class="answer" aria-live="polite"><div><dt>width of the beam</dt><dd id="beam">&nbsp;</dd></div><div><dt>covered by it at the far end</dt><dd id="spot">&nbsp;</dd></div><div><dt>tilt from level</dt><dd id="tilt">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><path id="cone" fill="#ff9b5e" fill-opacity=".3"/><path id="mid" stroke="#e9f2fa" stroke-width="2.5" stroke-dasharray="9 7"/><path fill="#0b2138" d="M0 330V300H1200V330Z"/><path id="near" stroke="#ff9b5e" stroke-width="8" stroke-linecap="round" fill="none"/><path id="far" stroke="#6fe3b8" stroke-width="8" stroke-linecap="round" fill="none"/></svg>
+</header>
+<main class="in body">
+<p>The bigger the dish and the higher the frequency, the narrower the beam. That is where its gain comes from, and why it is fussy to aim. The width here is where the signal has dropped to half.</p>
+<h2>Do it in this order</h2>
+<ol><li><b>Work out the bearing and tilt first,</b> on the map, for both ends. Write them down.</li><li><b>Set the bearing with a compass, then correct it.</b> A compass points to magnetic north and a map to true north. In some places they differ by 10 degrees or more, which is wider than many beams. Steel masts pull the needle too, so stand a few metres away.</li><li><b>Set the tilt.</b> It is nearly always smaller than it feels. Most links are within a degree or two of level.</li><li><b>Swing slowly from side to side</b> while someone reads the signal at the other end. Go right past the peak on both sides, then come back to the middle.</li><li><b>Do the same up and down,</b> then the same at the other end.</li><li><b>Tighten, and read it again.</b> Bolts move dishes.</li></ol>
+<h2>The false peak</h2>
+<p>A dish also has weak side beams. Lock on to one and the link comes up, looks fine, and is 20 dB or so weaker than it should be. So compare the reading with your <a href="link-budget.html">link budget</a>. If they are far apart, you are probably on a side beam, or one dish is <a href="polarization.html">a quarter turn round</a>.</p>
+<h2>Before you climb</h2>
+<p>Stay clear of power lines, use a harness, and never work on a mast in wind or with thunder about. Keep out of the front of a dish while it is transmitting.</p>
+<p class="src">Beam width uses the usual estimate for a dish: 70 degrees times the wavelength, divided by the diameter.</p>
+<aside class="app">
+<h2>The bearing, already corrected</h2>
+<p>The app gives the true bearing, the magnetic bearing and the tilt for both ends of a link, free with ads. Pro adds a live compass and level, so the phone shows how far off you are.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="em-spectrum.html">The electromagnetic spectrum</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+Lesson.start((v, show) => {
+  const bw = Math.min(180, 70 * .299792 / v.f / (v.s / 100)), tilt = Math.atan2(v.h - bulge(v.d / 2, v.d / 2) * 4, v.d * 1000) * 180 / Math.PI;
+  const wide = 2 * v.d * Math.tan(Math.min(89, bw / 2) * Math.PI / 180);
+  put('#beam', bw.toFixed(1) + '°');
+  put('#spot', wide >= 1 ? show(wide, 'km') : show(wide * 1000, 'm'));
+  put('#tilt', Math.abs(tilt) < .05 ? 'level' : Math.abs(tilt).toFixed(1) + '° ' + (tilt > 0 ? 'up' : 'down'));
+  const a = Math.max(-14, Math.min(14, tilt)) * Math.PI / 180, y0 = 180 , e = Math.min(140, 900 * Math.tan(Math.min(60, bw / 2) * Math.PI / 180)), y1 = y0 - 900 * Math.tan(a) * .55;
+  $('#cone').setAttribute('d', `M150 ${y0}L1050 ${y1 - e}V${y1 + e}Z`);
+  $('#mid').setAttribute('d', `M150 ${y0}L1050 ${y1}`);
+  $('#near').setAttribute('d', `M150 300V${y0}M162 ${y0 - 26}Q138 ${y0} 162 ${y0 + 26}`);
+  $('#far').setAttribute('d', `M1050 300V${y1}M1038 ${y1 - 26}Q1062 ${y1} 1038 ${y1 + 26}`);
+});
+</script>
+</body>
+</html>

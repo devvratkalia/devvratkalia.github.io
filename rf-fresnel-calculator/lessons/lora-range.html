@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoRa and Meshtastic Range: Why Height Beats Power</title>
+<meta name="description" content="Your LoRa radio could cross a thousand kilometres of empty space. See what stops it, and where to put a node so the mesh reaches further.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/lora-range.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/lora-range.html">
+<meta property="og:title" content="How far will LoRa or Meshtastic really go?">
+<meta property="og:description" content="Your LoRa radio could cross a thousand kilometres of empty space. See what stops it, and where to put a node so the mesh reaches further.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "How far will LoRa or Meshtastic really go?", "description": "Your LoRa radio could cross a thousand kilometres of empty space. See what stops it, and where to put a node so the mesh reaches further.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/lora-range.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "How far will LoRa or Meshtastic really go?", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/lora-range.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>How far will LoRa or Meshtastic really go?</h1>
+<form onsubmit="return false">
+<p class="try">My node is <label><input id="a" inputmode="decimal" value="1.5" data-min="0.2" data-max="1000" data-q="m" aria-label="Height of my node"> <b>m</b></label> above the ground and my friend’s is <label><input id="b" inputmode="decimal" value="1.5" data-min="0.2" data-max="1000" data-q="m" aria-label="Height of the other node"> <b>m</b></label>, on <label><input id="f" inputmode="decimal" value="868" data-min="100" data-max="1000" data-q="" aria-label="Frequency in megahertz"> <b>MHz</b></label>. The ground is flat.</p>
+
+<p class="units"><button type="button" data-u="km" aria-pressed="true">Metric</button><button type="button" data-u="us" aria-pressed="false">Feet and miles</button></p>
+</form>
+<dl class="answer" aria-live="polite"><div><dt>the radio could manage in empty space</dt><dd id="sky">&nbsp;</dd></div><div><dt>before the Earth itself gets in the way</dt><dd id="see">&nbsp;</dd></div><div><dt>before the ground starts taking some of the signal</dt><dd id="good">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><path id="land" fill="#0b2138"/><path id="zone" fill="#6fe3b8" fill-opacity=".28"/><path id="ray" stroke="#e9f2fa" stroke-width="2.5" stroke-dasharray="9 7" fill="none"/><path id="poles" stroke="#ff9b5e" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+</header>
+<main class="in body">
+<p>LoRa is astonishingly good at hearing faint signals. Meshtastic’s usual setting, LongFast, can lose 153 dB on the way and still get through. In empty space that would be over a thousand kilometres.</p>
+<p>Down here the planet stops it long before that. So the question is almost never “is my radio strong enough?”. It is “what is in the way?”.</p>
+<h2>Height beats everything else</h2>
+<p>Raise one node from 1.5 m to 30 m in the sentence above and watch the distances grow. No setting and no antenna does that.</p>
+<ul><li>One node on a hilltop, a water tower or a tall roof can serve a whole valley of handhelds.</li><li>At head height, houses, trees and people take most of the signal. A few kilometres in the open and a few hundred metres in a town are ordinary.</li><li>Get the antenna outside. Out of the bag is better than in it, and outside the window is better than behind the glass.</li></ul>
+<h2>Then the slower settings</h2>
+<p>Slower settings hear fainter signals. Each step up in spreading factor adds about 2.5 dB and doubles the time every message spends on the air. In a busy mesh that means more collisions, so slower is not always further.</p>
+<h2>Where to put the next node</h2>
+<ol><li>Find the high ground that sees both groups you want to join.</li><li>Check the path from there to each of them, not just the distance.</li><li>Prefer one well placed node to three poor ones. Each repeat uses air time.</li></ol>
+<p>Every country has its own LoRa band, power and air-time limits. Set your region in the radio before you transmit.</p>
+<p class="src">Figures for LongFast and spreading factor: <a href="https://meshtastic.org/docs/overview/radio-settings/">Meshtastic’s radio settings</a>. Meshtastic and LoRa belong to their owners, who have no part in this page or the app.</p>
+<aside class="app">
+<h2>Check a spot before you climb</h2>
+<p>Pick two places on the map and RF Fresnel Calculator shows whether a LoRa link between them clears the real hills. It’s free with ads, and it works anywhere in the world.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="aiming-dishes.html">Pointing two dishes at each other</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+Lesson.start((v, show) => {
+  const f = v.f / 1000, far = 10 ** ((153 - 92.45 - 20 * log10(f)) / 20), see = 4.12 * (Math.sqrt(v.a) + Math.sqrt(v.b));
+  const ok = d => { for (let i = 1; i < 60; i++) { const x = d * i / 60; if (v.a + (v.b - v.a) * i / 60 < bulge(x, d - x) + .6 * zone(x, d - x, f)) return false; } return true; };
+  let lo = 0, hi = see; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; ok(m) ? lo = m : hi = m; }
+  put('#sky', show(Math.round(far / 10) * 10, 'km')); put('#see', show(see, 'km')); put('#good', lo < 1 ? show(lo * 1000, 'm') : show(lo, 'km'), 'good');
+  const N = 80, k = 200 / Math.max(v.a, v.b, bulge(see / 2, see / 2), 1), X = i => 120 + 960 * i / N, Y = m => 285 - m * k;
+  let land = 'M0 330V' + Y(0);
+  for (let i = 0; i <= N; i++) { const x = see * i / N; land += 'L' + X(i) + ' ' + Y(bulge(x, see - x)); }
+  $('#land').setAttribute('d', land + 'L1200 ' + Y(0) + 'V330Z');
+  $('#zone').setAttribute('d', '');
+  $('#ray').setAttribute('d', `M${X(0)} ${Y(v.a)}L${X(N)} ${Y(v.b)}`);
+  $('#poles').setAttribute('d', `M${X(0)} ${Y(0)}V${Y(v.a)}M${X(N)} ${Y(0)}V${Y(v.b)}`);
+});
+</script>
+</body>
+</html>

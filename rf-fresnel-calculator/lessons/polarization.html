@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antenna Polarization Explained: Vertical, Horizontal and Circular</title>
+<meta name="description" content="See a wave swing up and down, sideways or in a corkscrew, choose the receiving antenna and find out how much signal is lost if they don’t match.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/polarization.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/polarization.html">
+<meta property="og:title" content="What is polarization?">
+<meta property="og:description" content="See a wave swing up and down, sideways or in a corkscrew, choose the receiving antenna and find out how much signal is lost if they don’t match.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "What is polarization?", "description": "See a wave swing up and down, sideways or in a corkscrew, choose the receiving antenna and find out how much signal is lost if they don’t match.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/polarization.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "What is polarization?", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/polarization.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>What is polarization?</h1>
+<form onsubmit="return false">
+<p class="try">Choose how the wave swings, then the antenna that catches it.</p>
+<div class="pick" role="group" aria-label="The wave is"><span>The wave is</span><button type="button" data-k="tx" data-v="v">Vertical</button><button type="button" data-k="tx" data-v="h">Horizontal</button><button type="button" data-k="tx" data-v="s">Slanted 45°</button><button type="button" data-k="tx" data-v="r">Circular, right-hand</button><button type="button" data-k="tx" data-v="l">Circular, left-hand</button></div><div class="pick" role="group" aria-label="The receiving antenna is"><span>The receiving antenna is</span><button type="button" data-k="rx" data-v="v">Vertical</button><button type="button" data-k="rx" data-v="h">Horizontal</button><button type="button" data-k="rx" data-v="s">Slanted 45°</button><button type="button" data-k="rx" data-v="r">Circular, right-hand</button><button type="button" data-k="rx" data-v="l">Circular, left-hand</button></div>
+
+</form>
+<dl class="answer" aria-live="polite"><div><dt>lost to the mismatch</dt><dd id="loss">&nbsp;</dd></div><div><dt>of the power is caught</dt><dd id="left">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><path stroke="#e9f2fa" stroke-opacity=".5" stroke-width="2" d="M110 240L1010 110"/><g id="sp" stroke="#6fe3b8" stroke-width="2" opacity=".45"></g><path id="tip" fill="none" stroke="#6fe3b8" stroke-width="5"/><g id="rx" stroke="#ff9b5e" stroke-width="10" stroke-linecap="round" fill="none"></g><text x="1112" y="310" text-anchor="end">receiver</text></svg>
+</header>
+<main class="in body">
+<p>Polarization is the direction the electric field swings in as the wave travels. The antenna sets it. An upright wire makes an upright swing, a level wire makes a level one.</p>
+<h2>The three kinds</h2>
+<ul><li><b>Vertical.</b> Cars, handhelds, LoRa nodes, mobile radio. An upright whip sends equally all round.</li><li><b>Horizontal.</b> Most TV and long-distance VHF. Phone masts often use two slanted ones at 45 degrees, crossed.</li><li><b>Circular.</b> The field turns like a corkscrew, once every wavelength. It is right-handed or left-handed. Satellites use it because nobody has to line anything up as they tumble or pass over. So does GPS.</li></ul>
+<h2>Match the other end</h2>
+<p>A wire is pushed only by the part of the swing that runs along it. If two straight antennas differ by an angle, the voltage falls with the cosine of it. At 45 degrees half the power is gone. At 90 degrees, in theory, all of it.</p>
+<p>In practice no antenna is that pure, so expect a loss of around 20 dB, which still cuts the range in open air to a tenth.</p>
+<div class="roll" tabindex="0" role="region" aria-label="Mismatch table"><table><thead><tr><th scope="col">Sent</th><th scope="col">Received with</th><th scope="col">Loss</th></tr></thead><tbody><tr><th scope="row">Vertical</th><td>Vertical</td><td>0 dB</td></tr><tr><th scope="row">Vertical</th><td>Slanted 45°</td><td>3 dB</td></tr><tr><th scope="row">Vertical</th><td>Horizontal</td><td>About 20 dB</td></tr><tr><th scope="row">Vertical</th><td>Circular, either hand</td><td>3 dB</td></tr><tr><th scope="row">Right-hand</th><td>Left-hand</td><td>About 20 dB</td></tr></tbody></table></div>
+<h2>Putting it to work</h2>
+<ul><li><b>Two links on one mast.</b> Make one vertical and one horizontal, and the mismatch keeps them apart. Many microwave links send both on one frequency to carry twice the data.</li><li><b>A bounce changes it.</b> A reflection can turn the swing, and it flips right-hand into left-hand. That is why GPS antennas reject much of what bounces off buildings.</li><li><b>Rain prefers one.</b> Falling drops are wider than they are tall, so they take more from a horizontal wave. It matters from about 10 GHz.</li></ul>
+<div class="roll" tabindex="0" role="region" aria-label="Rain by polarization"><table><caption>Lost to rain of 42 mm an hour over 5 km</caption><thead><tr><th scope="col">Band</th><th scope="col">Vertical</th><th scope="col">Horizontal</th></tr></thead><tbody><tr><th scope="row">5.8 GHz</th><td>0.6 dB</td><td>0.9 dB</td></tr><tr><th scope="row">11 GHz</th><td>5.4 dB</td><td>6.5 dB</td></tr><tr><th scope="row">18 GHz</th><td>12.7 dB</td><td>15.1 dB</td></tr><tr><th scope="row">24 GHz</th><td>18.7 dB</td><td>22.6 dB</td></tr></tbody></table></div>
+<p class="src">Rain loss follows Recommendations ITU-R P.838 and P.530.</p>
+<aside class="app">
+<h2>Compare them on your own link</h2>
+<p>For a clear link, the app sets vertical and horizontal side by side: rain, range and reflections from the ground. It is part of Pro.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="antenna-types.html">Types of antenna, and how each one works</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+const J = {v: [1, 0, 0], h: [0, 1, 0], s: [Math.SQRT1_2, Math.SQRT1_2, 0], r: [Math.SQRT1_2, 0, -Math.SQRT1_2], l: [Math.SQRT1_2, 0, Math.SQRT1_2]};
+let now = 'v';
+Lesson.start(v => {
+  now = v.tx;
+  // Each antenna as (up, sideways real, sideways imaginary); power caught is |receiver* . wave|^2.
+  const a = J[v.tx], b = J[v.rx], re = a[0] * b[0] + a[1] * b[1] + a[2] * b[2], im = b[1] * a[2] - b[2] * a[1], p = re * re + im * im, dB = -10 * log10(Math.max(p, .01));
+  put('#loss', (p < .011 ? 'about 20' : Math.abs(dB).toFixed(0)) + ' dB', dB < 1 ? 'good' : 'bad');
+  put('#left', p < .011 ? 'about 1%' : Math.round(100 * p) + '%');
+  const spiral = 'M1080 205C1110 195 1110 165 1080 165S1045 125 1080 118S1110 85 1080 75';
+  $('#rx').innerHTML = `<path d="${{v: 'M1080 70V230', h: 'M1030 175L1130 125', s: 'M1040 215L1120 85', r: spiral, l: spiral}[v.rx]}"${v.rx === 'l' ? ' transform="translate(2160 0) scale(-1 1)"' : ''}/><path stroke-width="4" d="M1080 230V275"/>`;
+});
+moving(t => {
+  let d = '', s = '';
+  for (let i = 0; i <= 180; i++) {
+    const u = i / 180, q = 2 * Math.PI * (u * 3 - t * .4), j = J[now], up = 80 * j[0] * Math.cos(q), side = 80 * (j[1] * Math.cos(q) - j[2] * Math.sin(q));
+    // Seen from one side: across the path is drawn to the right and up a little.
+    const x = 110 + 900 * u + side * .62, y = 240 - 130 * u - up - side * .32;
+    d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    if (i % 5 === 0) s += `M${110 + 900 * u} ${240 - 130 * u}L${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  $('#tip').setAttribute('d', d); $('#sp').innerHTML = `<path d="${s}"/>`;
+});
+</script>
+</body>
+</html>

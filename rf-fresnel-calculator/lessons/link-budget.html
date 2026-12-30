@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Budget Explained, With a Live Calculator</title>
+<meta name="description" content="Add up a radio link in one sentence: transmitter power, antenna gain, distance and receiver sensitivity, and see how much signal you have to spare.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/link-budget.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/link-budget.html">
+<meta property="og:title" content="Will the signal be strong enough?">
+<meta property="og:description" content="Add up a radio link in one sentence: transmitter power, antenna gain, distance and receiver sensitivity, and see how much signal you have to spare.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Will the signal be strong enough?", "description": "Add up a radio link in one sentence: transmitter power, antenna gain, distance and receiver sensitivity, and see how much signal you have to spare.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/link-budget.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "Will the signal be strong enough?", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/link-budget.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>Will the signal be strong enough?</h1>
+<form onsubmit="return false">
+<p class="try">I send <label><input id="p" inputmode="decimal" value="20" data-min="-20" data-max="60" data-q="" aria-label="Transmitter power in dBm"> <b>dBm</b></label> into a <label><input id="g" inputmode="decimal" value="16" data-min="-5" data-max="60" data-q="" aria-label="Gain of my antenna"> <b>dBi</b></label> antenna. <label><input id="d" inputmode="decimal" value="5" data-min="0.01" data-max="1000" data-q="km" aria-label="Distance"> <b>km</b></label> away, at <label><input id="f" inputmode="decimal" value="5.8" data-min="0.03" data-max="90" data-q="" aria-label="Frequency in gigahertz"> <b>GHz</b></label>, a <label><input id="r" inputmode="decimal" value="16" data-min="-5" data-max="60" data-q="" aria-label="Gain of the other antenna"> <b>dBi</b></label> antenna picks it up. Its radio needs <label><input id="n" inputmode="decimal" value="-75" data-min="-150" data-max="0" data-q="" aria-label="Weakest signal the receiver can use"> <b>dBm</b></label>.</p>
+
+<p class="units"><button type="button" data-u="km" aria-pressed="true">Metric</button><button type="button" data-u="us" aria-pressed="false">Feet and miles</button></p>
+</form>
+<dl class="answer" aria-live="polite"><div><dt>arrives at the other radio</dt><dd id="got">&nbsp;</dd></div><div><dt>lost by spreading out on the way</dt><dd id="fsl">&nbsp;</dd></div><div><dt>more than it needs</dt><dd id="spare">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><path id="steps" fill="none" stroke="#e9f2fa" stroke-width="5" stroke-linejoin="round"/><path id="floor" stroke="#ff9b5e" stroke-width="3" stroke-dasharray="10 8"/><g id="tags"></g></svg>
+</header>
+<main class="in body">
+<p>A link budget is a shopping bill. Start with what you send, add what the antennas give you, take off what the distance costs, and see whether enough is left.</p>
+<h2>Why everything is in dB</h2>
+<p>Radio powers run from watts down to millionths of a billionth of a watt. Decibels turn those into small numbers you can add up.</p>
+<ul><li>3 dB more is twice the power. 10 dB more is ten times.</li><li>dBm is power compared with one milliwatt: 0 dBm is 1 mW, 20 dBm is 100 mW, 30 dBm is 1 W.</li><li>dBi is how much an antenna concentrates the signal in its best direction.</li></ul>
+<h2>Twice the distance costs 6 dB</h2>
+<p>Every time. Going from 1 km to 2 km costs the same 6 dB as going from 10 km to 20 km. Turn that round and it is good news: 6 dB more antenna gain doubles your range in open air.</p>
+<h2>How much should be left over?</h2>
+<p>Zero is not enough, because signals fade. As a planning habit, 10 dB is thin, 20 dB is comfortable, and a link people depend on deserves more. Rain needs its own allowance above about 10 GHz.</p>
+<p><b>Spend on antennas before power.</b> A better antenna helps in both directions and hears better too. More power helps only what you send, and the law limits it. Many licences cap the power and the antenna together, so check yours.</p>
+<p class="src">This is the bill for empty space. A hill, trees and cables all take their share on top.</p>
+<aside class="app">
+<h2>Do the whole bill at once</h2>
+<p>The app adds the hills on your path, trees, gases, rain and cable loss to this sum. The link budget is part of Pro.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="which-frequency.html">Which frequency should I use?</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+Lesson.start(v => {
+  const L = spaceLoss(v.d, v.f), got = v.p + v.g - L + v.r, spare = got - v.n;
+  put('#got', got.toFixed(0).replace('-', '−') + ' dBm');
+  put('#fsl', L.toFixed(0) + ' dB');
+  put('#spare', (spare < 0 ? '\u2212' : '') + Math.abs(spare).toFixed(0) + ' dB', spare >= 10 ? 'good' : 'bad');
+  document.querySelector('#spare').parentNode.querySelector('dt').textContent = spare >= 0 ? 'more than it needs' : 'less than it needs, so no link';
+  const lv = [v.p, v.p + v.g, v.p + v.g - L, got], hi = Math.max(...lv, v.n) + 8, lo = Math.min(...lv, v.n) - 14;
+  const Y = x => 40 + 270 * (hi - x) / (hi - lo), X = [120, 340, 560, 860, 1080];
+  $('#steps').setAttribute('d', `M${X[0]} ${Y(lv[0])}H${X[1]}V${Y(lv[1])}H${X[2]}L${X[3]} ${Y(lv[2])}V${Y(lv[3])}H${X[4]}`);
+  $('#floor').setAttribute('d', `M120 ${Y(v.n)}H1080`);
+  const at = [[X[0], Y(lv[0]) - 14, 'sent', 'start'], [X[1] + 14, Y(lv[1]) - 14, 'my antenna', 'start'], [(X[2] + X[3]) / 2 + 30, (Y(lv[1]) + Y(lv[2])) / 2 - 8, 'the distance', 'start'], [X[4], Y(lv[3]) - 14, 'received', 'end'], [120, Y(v.n) - 12, 'needed', 'start']];
+  $('#tags').innerHTML = at.map(t => `<text x="${t[0]}" y="${t[1]}" text-anchor="${t[3]}">${t[2]}</text>`).join('');
+});
+</script>
+</body>
+</html>

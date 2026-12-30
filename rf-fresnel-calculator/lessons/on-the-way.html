@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflection, Refraction, Diffraction and Multipath in Radio</title>
+<meta name="description" content="Waves bounce, bend, scatter and get absorbed. Shift an echo by half a wavelength and watch two signals cancel each other out.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/on-the-way.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/on-the-way.html">
+<meta property="og:title" content="What happens to a wave on its way">
+<meta property="og:description" content="Waves bounce, bend, scatter and get absorbed. Shift an echo by half a wavelength and watch two signals cancel each other out.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "What happens to a wave on its way", "description": "Waves bounce, bend, scatter and get absorbed. Shift an echo by half a wavelength and watch two signals cancel each other out.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/on-the-way.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "What happens to a wave on its way", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/on-the-way.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>What happens to a wave on its way</h1>
+<form onsubmit="return false">
+<p class="try">An echo off a wall reaches me too. It travelled <label><input id="p" inputmode="decimal" value="0.5" data-min="0" data-max="50" data-q="" aria-label="Extra distance of the echo in wavelengths"> <b>wavelengths</b></label> further than the direct signal, and it is <label><input id="s" inputmode="decimal" value="80" data-min="0" data-max="100" data-q="" aria-label="Strength of the echo in percent"> <b>%</b></label> as strong.</p>
+
+
+</form>
+<dl class="answer" aria-live="polite"><div><dt>compared with the direct signal alone</dt><dd id="sum">&nbsp;</dd></div><div><dt>what the two do together</dt><dd id="what">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><path id="a" fill="none" stroke="#e9f2fa" stroke-width="3"/><path id="b" fill="none" stroke="#ffcf9e" stroke-width="3"/><path id="c" fill="none" stroke="#6fe3b8" stroke-width="5"/><text x="100" y="48">direct</text><text x="100" y="130" style="fill:#ffcf9e">echo</text><text x="100" y="253" style="fill:#6fe3b8">together</text></svg>
+</header>
+<main class="in body">
+<p>In empty space a wave simply goes straight on. Near the ground it meets things, and one of five things happens.</p>
+<ul><li><b>Reflection.</b> It bounces off something large and smooth compared with its wavelength: a lake, a metal roof, a glass building.</li><li><b>Refraction.</b> It bends as it passes between layers of different air, as light bends in water. Ordinary air bends radio slightly downwards, so it reaches a little past the horizon you see.</li><li><b>Diffraction.</b> It bends round an edge into the shadow behind. Long waves do this well, short ones hardly at all.</li><li><b>Scattering.</b> Rough ground, leaves and rain break it up and send bits of it in every direction.</li><li><b>Absorption.</b> Some of it turns into heat, in walls, wet leaves, bodies and heavy rain.</li></ul>
+<h2>When a wave meets its own echo</h2>
+<p>Your antenna hears the direct signal and its reflections together. This is <b>multipath</b>. If the echo has travelled a whole number of wavelengths further, crest meets crest and the signal grows. If it is half a wavelength out, crest meets trough and they cancel.</p>
+<p>At 2.4 GHz half a wavelength is 6 cm. So moving a radio by the width of your hand can bring a dead spot back to life. Try 0.5 and then 1 in the sentence above. (Some reflections also flip the wave over, which swaps the two cases.)</p>
+<h2>Which way will my signal go?</h2>
+<div class="roll" tabindex="0" role="region" aria-label="Ways a signal travels"><table class="words"><thead><tr><th scope="col">Way</th><th scope="col">Mostly at</th><th scope="col">Reach</th></tr></thead><tbody>
+<tr><th scope="row">Along the ground</th><td class="w">Below about 3 MHz</td><td class="w">Hundreds of kilometres, further over the sea</td></tr>
+<tr><th scope="row">Back from the upper air</th><td class="w">3 to 30 MHz</td><td class="w">Across continents</td></tr>
+<tr><th scope="row">Straight, in view</th><td class="w">Above about 30 MHz</td><td class="w">To the horizon, or a little beyond</td></tr></tbody></table></div>
+<p>Reflections are not only a nuisance. Indoors they are how the signal reaches you at all, and modern Wi-Fi and phones use several echoes at once to carry more data.</p>
+<aside class="app">
+<h2>Find the echo off a mountain</h2>
+<p>When a mountain blocks the direct way, the app can look for a rock face that would bounce the signal across. This is experimental, and part of Pro.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="decibels.html">Decibels without the headache</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+let p = .5, s = .8;
+Lesson.start(v => {
+  p = v.p; s = v.s / 100;
+  const r = Math.hypot(1 + s * Math.cos(2 * Math.PI * p), s * Math.sin(2 * Math.PI * p)), dB = 20 * log10(Math.max(r, 1e-3));
+  put('#sum', dB <= -40 ? 'gone' : (dB >= 0 ? '+' : '\u2212') + Math.abs(dB).toFixed(1) + ' dB', dB >= -1 ? 'good' : 'bad');
+  put('#what', dB > 1 ? 'help each other' : dB < -1 ? 'cancel each other' : 'little change', dB >= -1 ? 'good' : 'bad');
+});
+moving(t => {
+  const w = (x, q) => Math.sin(2 * Math.PI * ((x - 270) / 210 - t * .5 - q));
+  $('#a').setAttribute('d', line(270, 1170, x => 40 - 26 * w(x, 0)));
+  $('#b').setAttribute('d', line(270, 1170, x => 122 - 26 * s * w(x, p)));
+  $('#c').setAttribute('d', line(270, 1170, x => 245 - 38 * (w(x, 0) + s * w(x, p))));
+});
+</script>
+</body>
+</html>

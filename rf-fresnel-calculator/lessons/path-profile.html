@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is a Radio Path Profile, and How Do You Read One?</title>
+<meta name="description" content="A path profile is a side view of the ground between two antennas. Change the land and the masts and learn to read one in a minute.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/path-profile.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/path-profile.html">
+<meta property="og:title" content="What is a path profile?">
+<meta property="og:description" content="A path profile is a side view of the ground between two antennas. Change the land and the masts and learn to read one in a minute.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "What is a path profile?", "description": "A path profile is a side view of the ground between two antennas. Change the land and the masts and learn to read one in a minute.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/path-profile.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "What is a path profile?", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/path-profile.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>What is a path profile?</h1>
+<form onsubmit="return false">
+<p class="try">Two masts, <label><input id="a" inputmode="decimal" value="15" data-min="0" data-max="1000" data-q="m" aria-label="Height of the left mast"> <b>m</b></label> and <label><input id="b" inputmode="decimal" value="15" data-min="0" data-max="1000" data-q="m" aria-label="Height of the right mast"> <b>m</b></label> high, stand <label><input id="d" inputmode="decimal" value="12" data-min="1" data-max="100" data-q="km" aria-label="Distance"> <b>km</b></label> apart, on <label><input id="f" inputmode="decimal" value="2.4" data-min="0.05" data-max="90" data-q="" aria-label="Frequency in gigahertz"> <b>GHz</b></label>.</p>
+<div class="pick" role="group" aria-label="The land between them is"><span>The land between them is</span><button type="button" data-k="g" data-v="hills">Rolling hills</button><button type="button" data-k="g" data-v="ridge">One ridge</button><button type="button" data-k="g" data-v="valley">A valley</button><button type="button" data-k="g" data-v="sea">Open sea</button></div>
+<p class="units"><button type="button" data-u="km" aria-pressed="true">Metric</button><button type="button" data-u="us" aria-pressed="false">Feet and miles</button></p>
+</form>
+<dl class="answer" aria-live="polite"><div><dt>the short answer</dt><dd id="ans">&nbsp;</dd></div><div><dt>at the tightest spot</dt><dd id="room">&nbsp;</dd></div><div><dt>from the left mast, where that is</dt><dd id="where">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><path id="zone" fill-opacity=".3"/><path id="land" fill="#0b2138" stroke="#e9f2fa" stroke-width="2.5"/><path id="ray" stroke="#e9f2fa" stroke-width="3" stroke-dasharray="9 7"/><path id="poles" stroke="#ff9b5e" stroke-width="6" stroke-linecap="round"/><circle id="hot" r="9" fill="#ff9b5e"/></svg>
+</header>
+<main class="in body">
+<p>Cut the land along the straight line between two antennas, as if with a knife, and look at the cut from the side. That is a path profile. It is the first thing to look at when you plan a link, because above about 30 MHz most signals go more or less straight.</p>
+<h2>How to read it, left to right</h2>
+<ol><li><b>The ground.</b> Distance runs along the bottom, height above sea level up the side.</li><li><b>The two masts,</b> standing on the ground at each end.</li><li><b>The straight line</b> between the antenna tops. Does it touch the ground? Then the two cannot see each other.</li><li><b>The shape around the line.</b> The signal needs some room, not just a line. Keep the ground out of it.</li><li><b>The tightest spot,</b> marked here with a dot. That is the place to go and look at, or to build over.</li></ol>
+<h2>Three things that fool people</h2>
+<ul><li><b>The hills look far too steep.</b> The height is stretched, often fifty times or more, or you would see nothing at all.</li><li><b>Flat land looks like a hill.</b> The Earth is round, so the middle of a long path rises. Choose “open sea” and 50 km above.</li><li><b>Trees and houses are missing.</b> Most height maps show the bare ground, or a rough average. Add the trees yourself.</li></ul>
+<h2>Where do the heights come from?</h2>
+<p>Mostly from space. Radar satellites and a Space Shuttle flight in 2000 measured nearly all of the land. One height every 30 metres or so is typical, and a few metres of error is normal. So don’t trust a link that clears by one metre. Go and look, or leave more room.</p>
+<h2>Then what?</h2>
+<p>If the profile is clear, work out whether the signal is <a href="link-budget.html">strong enough</a>. If it isn’t, see <a href="hill-in-the-way.html">what to do about a hill</a>.</p>
+<aside class="app">
+<h2>Draw one for any two places on Earth</h2>
+<p>Tap two points on the map and RF Fresnel Calculator draws the path profile from real heights, and says whether the link is clear. Checking a link is free with ads.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="antenna-height.html">How high does my antenna need to be?</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+const LAND = {
+  hills: u => 60 + 26 * Math.sin(5 * u + .4) + 15 * Math.sin(13 * u) + 5 * Math.sin(31 * u),
+  ridge: u => 40 + 85 * Math.exp(-(((u - .62) / .09) ** 2)) + 6 * Math.sin(17 * u),
+  valley: u => 150 - 125 * Math.exp(-(((u - .5) / .27) ** 2)) + 6 * Math.sin(19 * u),
+  sea: u => u < .02 || u > .98 ? 4 : 0};
+Lesson.start((v, show) => {
+  const n = 160, G = [...Array(n + 1)].map((_, i) => LAND[v.g](i / n) + bulge(v.d * i / n, v.d * (1 - i / n))), A = G[0] + v.a, B = G[n] + v.b;
+  const L = i => A + (B - A) * i / n, E = i => .6 * zone(v.d * i / n, v.d * (1 - i / n), v.f);
+  let room = 1e9, at = 0, see = true;
+  for (let i = 1; i < n; i++) { const r = L(i) - G[i] - E(i); if (r < room) { room = r; at = i; } if (L(i) <= G[i]) see = false; }
+  put('#ans', room >= 0 ? 'Clear' : see ? 'In view, but tight' : 'Blocked', room >= 0 ? 'good' : 'bad');
+  put('#room', show(Math.abs(room), 'm') + (room >= 0 ? ' to spare' : ' short'));
+  put('#where', show(v.d * at / n, 'km'));
+  let hi = Math.max(A, B); for (let i = 0; i <= n; i++) hi = Math.max(hi, G[i], L(i) + E(i));
+  const lo = Math.min(...G), k = 245 / Math.max(20, hi - lo), X = i => 80 + 1040 * i / n, Y = m => 290 - (m - lo) * k;
+  let land = 'M-5 335V' + Y(G[0]), up = '', dn = '';
+  for (let i = 0; i <= n; i++) { land += `L${X(i)} ${Y(G[i])}`; up += (i ? 'L' : 'M') + X(i) + ' ' + Y(L(i) + (i % n ? E(i) : 0)); dn = `L${X(i)} ${Y(L(i) - (i % n ? E(i) : 0))}` + dn; }
+  $('#land').setAttribute('d', land + 'H1205V335Z');
+  $('#zone').setAttribute('d', up + dn + 'Z'); $('#zone').setAttribute('fill', room >= 0 ? '#6fe3b8' : '#ff9b5e');
+  $('#ray').setAttribute('d', `M${X(0)} ${Y(A)}L${X(n)} ${Y(B)}`);
+  $('#poles').setAttribute('d', `M${X(0)} ${Y(G[0])}V${Y(A)}M${X(n)} ${Y(G[n])}V${Y(B)}`);
+  $('#hot').setAttribute('cx', X(at)); $('#hot').setAttribute('cy', Y(G[at]));
+});
+</script>
+</body>
+</html>

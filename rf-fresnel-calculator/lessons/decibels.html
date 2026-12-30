@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is a Decibel? dB, dBm, dBi and dBd Made Simple</title>
+<meta name="description" content="Type in any number of dB and see what it does to power and range. A pocket table for dBm and watts, and what dBi and dBd mean.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/decibels.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/decibels.html">
+<meta property="og:title" content="Decibels without the headache">
+<meta property="og:description" content="Type in any number of dB and see what it does to power and range. A pocket table for dBm and watts, and what dBi and dBd mean.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Decibels without the headache", "description": "Type in any number of dB and see what it does to power and range. A pocket table for dBm and watts, and what dBi and dBd mean.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/decibels.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "Decibels without the headache", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/decibels.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>Decibels without the headache</h1>
+<form onsubmit="return false">
+<p class="try">I start with <label><input id="w" inputmode="decimal" value="10" data-min="0.001" data-max="100000" data-q="" aria-label="Starting power in watts"> <b>watts</b></label> and change it by <label><input id="b" inputmode="decimal" value="3" data-min="-200" data-max="100" data-q="" aria-label="Change in decibels"> <b>dB</b></label>.</p>
+
+
+</form>
+<dl class="answer" aria-live="polite"><div><dt>is what I have now</dt><dd id="now">&nbsp;</dd></div><div><dt>the power I had</dt><dd id="x">&nbsp;</dd></div><div><dt>the range, in open air</dt><dd id="r">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><g id="bars"></g></svg>
+</header>
+<main class="in body">
+<p>A decibel is not an amount. It is a comparison: how many times bigger or smaller. Learn two of them and you can do most radio sums in your head.</p>
+<p class="sum">+3 dB is twice the power. +10 dB is ten times.</p>
+<p>Minus goes the other way: −3 dB is half, −10 dB is a tenth. The rest you get by adding. 13 dB is 10 + 3, so ten times and then twice: 20 times. 20 dB is 10 + 10, a hundred times.</p>
+<h2>Why radio people love them</h2>
+<p>A transmitter may send 100 watts and the receiver may catch 0.000000000001 of a watt. With decibels that huge gap is just 140 dB. Better still, multiplying turns into adding. Amplifier, cable, antenna and distance each add or take away a number.</p>
+<h2>The letters after dB say “compared with what”</h2>
+<ul><li><b>dBm:</b> compared with one milliwatt. This one is a real amount of power.</li><li><b>dBW:</b> compared with one watt. 0 dBW is 30 dBm.</li><li><b>dBi:</b> an antenna compared with an imaginary one that sends equally in all directions.</li><li><b>dBd:</b> an antenna compared with a dipole. Add 2.15 to turn dBd into dBi.</li></ul>
+<div class="roll" tabindex="0" role="region" aria-label="dBm table"><table><caption>dBm in everyday terms</caption><thead><tr><th scope="col">dBm</th><th scope="col">Power</th><th scope="col">For example</th></tr></thead><tbody>
+<tr><th scope="row">50</th><td>100 W</td><td>An amateur HF radio</td></tr>
+<tr><th scope="row">37</th><td>5 W</td><td>A walkie-talkie</td></tr>
+<tr><th scope="row">20</th><td>100 mW</td><td>A Wi-Fi router</td></tr>
+<tr><th scope="row">0</th><td>1 mW</td><td>A small Bluetooth gadget</td></tr>
+<tr><th scope="row">−60</th><td>1 nW</td><td>Good Wi-Fi at your laptop</td></tr>
+<tr><th scope="row">−100</th><td>0.1 pW</td><td>A weak phone signal</td></tr>
+<tr><th scope="row">−130</th><td>0.0001 pW</td><td>GPS at your phone, roughly</td></tr></tbody></table></div>
+<h2>Two traps</h2>
+<ul><li>Never add dBm to dBm. 20 dBm and 20 dBm make 23, not 40. You may add dB to dBm.</li><li>Range grows slower than power. In open air you need four times the power, 6 dB, to go twice as far.</li></ul>
+<aside class="app">
+<h2>Let the app do the adding</h2>
+<p>A link budget is a sum in dB. RF Fresnel Calculator fills in the distance, the hills and the rain. The link budget is part of Pro.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="dipole-length.html">How long should a dipole be?</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+const watt = w => w >= 1e6 ? +(w / 1e6).toPrecision(3) + ' MW' : w >= 1000 ? +(w / 1000).toPrecision(3) + ' kW' : w >= 1 ? +w.toPrecision(3) + ' W' : w >= 1e-3 ? +(w * 1e3).toPrecision(3) + ' mW' : w >= 1e-6 ? +(w * 1e6).toPrecision(3) + ' µW' : w >= 1e-9 ? +(w * 1e9).toPrecision(3) + ' nW' : w >= 1e-15 ? +(w * 1e12).toPrecision(3) + ' pW' : 'almost nothing';
+const times = x => x >= 1e6 ? 'over a million \u00d7' : x >= .01 ? Number(x.toPrecision(3)).toLocaleString('en') + ' \u00d7' : 'under 0.01 \u00d7';
+Lesson.start(v => {
+  const x = 10 ** (v.b / 10);
+  put('#now', watt(v.w * x)); put('#x', times(x), x >= 1 ? 'good' : 'bad'); put('#r', times(10 ** (v.b / 20)), x >= 1 ? 'good' : 'bad');
+  const big = Math.max(1, x), bar = (y, n, t, c) => `<rect x="100" y="${y}" width="${Math.max(3, 1000 * n / big)}" height="70" fill="${c}"/><text x="100" y="${y - 14}">${t}</text>`;
+  $('#bars').innerHTML = bar(60, 1, 'before: ' + watt(v.w), '#e9f2fa') + bar(200, x, 'after: ' + watt(v.w * x), x >= 1 ? '#6fe3b8' : '#ff9b5e');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phased Arrays and Beam Steering, Explained With a Live Pattern</title>
+<meta name="description" content="Line up small antennas, delay each one a little and the beam turns with nothing moving. Try it with your own number, spacing and angle.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/beam-steering.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/beam-steering.html">
+<meta property="og:title" content="Antenna arrays and beam steering">
+<meta property="og:description" content="Line up small antennas, delay each one a little and the beam turns with nothing moving. Try it with your own number, spacing and angle.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Antenna arrays and beam steering", "description": "Line up small antennas, delay each one a little and the beam turns with nothing moving. Try it with your own number, spacing and angle.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/beam-steering.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "Antenna arrays and beam steering", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/beam-steering.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>Antenna arrays and beam steering</h1>
+<form onsubmit="return false">
+<p class="try">I put <label><input id="n" inputmode="decimal" value="8" data-min="1" data-max="64" data-q="" aria-label="Number of antennas"> <b>small antennas</b></label> in a row, <label><input id="s" inputmode="decimal" value="0.5" data-min="0.1" data-max="3" data-q="" aria-label="Spacing in wavelengths"> <b>wavelengths</b></label> apart.</p>
+<label class="drag">Point the beam<input type="range" id="t" min="-75" max="75" step="1" value="25"></label>
+
+</form>
+<dl class="answer" aria-live="polite"><div><dt>delay from each to the next, as part of a cycle</dt><dd id="step">&nbsp;</dd></div><div><dt>more signal than one alone</dt><dd id="gain">&nbsp;</dd></div><div><dt>width of the main beam</dt><dd id="wide">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><path id="pat" fill="#6fe3b8" fill-opacity=".4" stroke="#6fe3b8" stroke-width="3"/><path id="aim" stroke="#e9f2fa" stroke-width="2.5" stroke-dasharray="9 7"/><g id="wv" fill="none" stroke="#ffcf9e" stroke-width="2"></g><g id="el" fill="#ff9b5e"></g></svg>
+</header>
+<main class="in body">
+<p>One small antenna sends weakly in many directions. Put several side by side and feed them the same signal, and something useful happens. Straight ahead, their waves arrive in step and add up. Off to the side they arrive out of step and cancel. You have made a beam.</p>
+<h2>Turning it without moving it</h2>
+<p>Now give each antenna its signal slightly later than its neighbour. The place where all the waves agree swings to one side. Change the delays and the beam points somewhere else, in millionths of a second, with no motor. This is a <b>phased array</b>, and turning it this way is <b>beam steering</b>.</p>
+<p class="sum">phase step = 360° × spacing in wavelengths × sin(angle)</p>
+<h2>What the numbers do</h2>
+<ul><li><b>More antennas:</b> a narrower beam and more gain. Doubling the number adds 3 dB. If each one also has its own amplifier, the total power grows as well.</li><li><b>Spacing:</b> half a wavelength is the usual choice. Try 1 or more above, and full-size extra beams appear in wrong directions. They are called <b>grating lobes</b>.</li><li><b>Angle:</b> steer far to the side and the beam gets fatter and weaker, because from there the row looks shorter. Flat panels are usually good to about 60 degrees.</li></ul>
+<p>The small bumps beside the main beam are <b>side lobes</b>. Feeding the outer antennas a little less makes them smaller, for a slightly wider beam.</p>
+<h2>Three ways to build it</h2>
+<ul><li><b>Analogue:</b> one radio, with a phase shifter at each antenna. Simple, one beam at a time.</li><li><b>Digital:</b> a radio behind every antenna, and the delays are done in software. Many beams at once, but costly and power hungry.</li><li><b>Hybrid:</b> groups of antennas share a radio. Much 5G equipment at millimetre waves does this.</li></ul>
+<h2>Where you meet it</h2>
+<p>Satellite internet dishes that lie still while the satellites race over. 5G masts that follow a phone. Radars on ships and aircraft. Wi-Fi routers that favour your laptop. A receiver can use the same trick backwards: put a blind spot, a <b>null</b>, on someone who is interfering.</p>
+<p><b>MIMO</b> uses the same row of antennas differently. It sends separate streams of data over different echoes at the same time.</p>
+<aside class="app">
+<h2>From one beam to a covered area</h2>
+<p>In RF Fresnel Calculator’s coverage view, the Max plan lets you place several sector antennas and see which hills they light up.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="path-profile.html">What is a path profile?</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+let N = 8, S = .5, TH = 0;
+const X = 600, Y = 285;
+Lesson.start(v => {
+  N = v.n = Math.round(v.n); S = v.s; TH = v.t * Math.PI / 180;
+  document.querySelector('.drag').firstChild.textContent = 'Point the beam ' + (v.t ? Math.abs(v.t) + '° to the ' + (v.t > 0 ? 'right' : 'left') : 'straight ahead');
+  const step = 360 * S * Math.sin(TH), grate = N > 1 && S * (1 + Math.abs(Math.sin(TH))) >= 1, w = 50.8 / (N * S * Math.cos(TH));
+  put('#step', N > 1 ? Math.abs(step).toFixed(0) + '°' : 'none');
+  put('#gain', '+' + (10 * log10(N)).toFixed(1) + ' dB', 'good');
+  put('#wide', N < 3 || w > 90 ? 'very wide' : grate ? 'extra beams!' : 'about ' + w.toFixed(w < 10 ? 1 : 0) + '°', grate ? 'bad' : '');
+  let d = `M${X} ${Y}`;
+  for (let a = -90; a <= 90; a += .5) {
+    const q = a * Math.PI / 180, p = Math.PI * S * (Math.sin(q) - Math.sin(TH)), f = Math.abs(Math.sin(p)) < 1e-6 ? 1 : Math.abs(Math.sin(N * p) / (N * Math.sin(p))), r = 265 * f * Math.sqrt(Math.max(0, Math.cos(q)));
+    d += `L${(X + r * Math.sin(q)).toFixed(1)} ${(Y - r * Math.cos(q)).toFixed(1)}`;
+  }
+  $('#pat').setAttribute('d', d + 'Z');
+  $('#aim').setAttribute('d', `M${X} ${Y}L${X + 275 * Math.sin(TH)} ${Y - 275 * Math.cos(TH)}`);
+  const g = Math.min(60, 700 / N);
+  $('#el').innerHTML = [...Array(N)].map((_, i) => `<circle cx="${X + (i - (N - 1) / 2) * g}" cy="${Y + 14}" r="${Math.min(9, g / 2.4)}"/>`).join('');
+});
+moving(t => {
+  // Wave fronts leaving on the side, so they do not hide the pattern.
+  let d = ''; for (let i = 0; i < 6; i++) { const r = 40 + ((i / 6 + t * .25) % 1) * 250, x = X + r * Math.sin(TH), y = Y - r * Math.cos(TH), c = 34 * Math.cos(TH), s = 34 * Math.sin(TH); if (y > 8) d += `M${x - c} ${y - s}L${x + c} ${y + s}`; }
+  $('#wv').innerHTML = `<path d="${d}"/>`;
+});
+</script>
+</body>
+</html>

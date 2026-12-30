@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dipole Antenna Length Calculator, and Why It’s Half a Wave</title>
+<meta name="description" content="Type in a frequency and get the length of a half-wave dipole and a quarter-wave whip. Why half a wave works, how to feed it and how to trim it.">
+<link rel="canonical" href="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/dipole-length.html">
+<meta name="apple-itunes-app" content="app-id=6768409821">
+<meta name="theme-color" content="#0a1d33">
+<link rel="icon" type="image/webp" href="../../home/icon-rf.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://devvratkalia.github.io/rf-fresnel-calculator/lessons/dipole-length.html">
+<meta property="og:title" content="How long should a dipole be?">
+<meta property="og:description" content="Type in a frequency and get the length of a half-wave dipole and a quarter-wave whip. Why half a wave works, how to feed it and how to trim it.">
+<meta property="og:image" content="https://devvratkalia.github.io/rf-fresnel-calculator/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lesson.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "How long should a dipole be?", "description": "Type in a frequency and get the length of a half-wave dipole and a quarter-wave whip. Why half a wave works, how to feed it and how to trim it.", "url": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/dipole-length.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Lesson", "author": {"@type": "Person", "name": "Devvrat Kalia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fresnel zone calculator", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/"}, {"@type": "ListItem", "position": 2, "name": "How long should a dipole be?", "item": "https://devvratkalia.github.io/rf-fresnel-calculator/lessons/dipole-length.html"}]}]}</script>
+</head>
+<body>
+<header class="dusk">
+<div class="in">
+<nav class="crumbs" aria-label="Site"><a href="../">Fresnel zone calculator</a><a href="./">All lessons</a></nav>
+<h1>How long should a dipole be?</h1>
+<form onsubmit="return false">
+<p class="try">I want a dipole for <label><input id="f" inputmode="decimal" value="145" data-min="0.1" data-max="100000" data-q="" aria-label="Frequency in megahertz"> <b>MHz</b></label>.</p>
+
+<p class="units"><button type="button" data-u="km" aria-pressed="true">Metric</button><button type="button" data-u="us" aria-pressed="false">Feet and miles</button></p>
+</form>
+<dl class="answer" aria-live="polite"><div><dt>tip to tip</dt><dd id="all">&nbsp;</dd></div><div><dt>for each of the two arms</dt><dd id="arm">&nbsp;</dd></div><div><dt>a full wavelength in space</dt><dd id="full">&nbsp;</dd></div></dl>
+<noscript><p>The live figures need JavaScript. The lesson below reads fine without it.</p></noscript>
+</div>
+<svg class="view" viewBox="0 0 1200 330" aria-hidden="true"><path id="cur" fill="#ff9b5e" fill-opacity=".3" stroke="#ff9b5e" stroke-width="3"/><path id="vol" fill="none" stroke="#6fe3b8" stroke-width="3" stroke-dasharray="8 7"/><path stroke="#e9f2fa" stroke-width="9" stroke-linecap="round" d="M160 165H585M615 165H1040"/><path stroke="#e9f2fa" stroke-width="4" fill="none" d="M590 165V320M610 165V320"/><text x="640" y="310">to the radio</text><text x="600" y="40" text-anchor="middle" style="fill:#ffb482">current</text><text x="1110" y="60" text-anchor="end" style="fill:#6fe3b8">voltage</text></svg>
+</header>
+<main class="in body">
+<p>A dipole is the simplest good antenna: two equal wires in a line, fed in the middle. Almost every other antenna is built from it or compared with it.</p>
+<p class="sum">Length in metres = 142.5 ÷ frequency in MHz<br>Length in feet = 468 ÷ frequency in MHz</p>
+<h2>Why half a wavelength?</h2>
+<p>Think of a guitar string. It rings when a whole pattern fits between its ends. Electrons in a wire do the same. They run to the end, can go no further, and turn back. When the wire is half a wave long, each return arrives just in time for the next push, and the current builds up. The antenna is <b>resonant</b>.</p>
+<ul><li>The <b>current</b> is greatest in the middle and nothing at the tips. The middle does most of the radiating.</li><li>The <b>voltage</b> is the other way round: highest at the tips. Never let anyone touch them while you transmit.</li><li>In the middle it looks like about 73 ohms, close enough to ordinary 50 ohm cable.</li></ul>
+<h2>Why it comes out a little short</h2>
+<p>Half a wave in space is 150 ÷ MHz. A real wire acts as if it were a few percent longer than it is, so you cut it about 5% shorter. Thick rods, insulation and nearby ground shift it again.</p>
+<p><b>So cut it long, then trim.</b> Measure where it resonates. If that is too low in frequency, the wire is too long: take the same amount off both ends. You can’t add wire back.</p>
+<h2>Half of it will do</h2>
+<p>Stand one arm upright over a metal roof or a few wires on the ground, and the ground acts as the missing half. That is the <b>quarter-wave whip</b> on cars and handhelds. Without something under it, it works poorly.</p>
+<div class="roll" tabindex="0" role="region" aria-label="Dipole lengths"><table><caption>A starting length for common frequencies</caption><thead><tr><th scope="col">Frequency</th><th scope="col">Band</th><th scope="col">Dipole</th><th scope="col">Whip</th></tr></thead><tbody><tr><th scope="row">3.65 MHz</th><td class="w">80 m</td><td>39.01 m</td><td>19.51 m</td></tr><tr><th scope="row">7.1 MHz</th><td class="w">40 m</td><td>20.06 m</td><td>10.03 m</td></tr><tr><th scope="row">14.2 MHz</th><td class="w">20 m</td><td>10.03 m</td><td>5.01 m</td></tr><tr><th scope="row">28.5 MHz</th><td class="w">10 m</td><td>5.00 m</td><td>2.50 m</td></tr><tr><th scope="row">98 MHz</th><td class="w">FM radio</td><td>1.45 m</td><td>72.7 cm</td></tr><tr><th scope="row">145 MHz</th><td class="w">2 m</td><td>98.2 cm</td><td>49.1 cm</td></tr><tr><th scope="row">433 MHz</th><td class="w">70 cm</td><td>32.9 cm</td><td>16.4 cm</td></tr><tr><th scope="row">868 MHz</th><td class="w">LoRa, Europe and India</td><td>16.4 cm</td><td>8.2 cm</td></tr><tr><th scope="row">915 MHz</th><td class="w">LoRa, Americas</td><td>15.6 cm</td><td>7.8 cm</td></tr><tr><th scope="row">2450 MHz</th><td class="w">Wi-Fi</td><td>5.8 cm</td><td>2.9 cm</td></tr></tbody></table></div>
+<h2>Where does it send?</h2>
+<p>Strongest out to its sides, nothing off its ends, like a ring doughnut with the wire through the hole. Hang it level and it favours two directions. Stand it up and it sends equally all round.</p>
+<aside class="app">
+<h2>Built it? See where it reaches</h2>
+<p>Type your antenna’s height and frequency into RF Fresnel Calculator and check the way to the other station. Checking a link is free with ads.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.devvratkalia.rffresnelcalculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Drf-lessons">Get it on Google Play</a><a class="get" href="https://apps.apple.com/app/rf-fresnel-calculator/id6768409821">App Store</a></p>
+<small>Version 3.5, with the newest tools, is on Android first. The iPhone and iPad update follows once Apple has reviewed it.</small>
+</aside>
+<p class="on">Next lesson: <a href="standing-waves.html">Standing waves and SWR</a></p>
+</main>
+<footer class="foot"><div class="in"><a href="../">RF Fresnel Calculator</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://devvratkalia.github.io/">Dev Studios</a></div></footer>
+<script src="lesson.js"></script>
+<script>
+Lesson.start((v, show) => {
+  const l = 142.4 / v.f, say = m => show(1, 'm').includes('ft') ? (m > .3 ? show(m, 'm') : show(m * 100, 'cm')) : metres(m);
+  put('#all', say(l), 'good'); put('#arm', say(l / 2)); put('#full', say(299.792 / v.f));
+});
+moving(t => {
+  const c = Math.cos(2 * Math.PI * t * .45), s = Math.sin(2 * Math.PI * t * .45), u = x => (x - 160) / 880;
+  $('#cur').setAttribute('d', line(160, 1040, x => 165 - 105 * c * Math.sin(Math.PI * u(x)), 8) + 'L160 165Z');
+  $('#vol').setAttribute('d', line(160, 1040, x => 165 - 90 * s * Math.cos(Math.PI * u(x)), 8));
+});
+</script>
+</body>
+</html>
